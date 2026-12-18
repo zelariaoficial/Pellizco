@@ -211,13 +211,13 @@ textarea.field{min-height:120px;resize:vertical}
     <div id="pane-foto" data-pane="foto" hidden>
       <label class="drop" id="drop" for="fileInput">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="10" fill="#0f3b2e"/><path d="M22 16l4-7h12l4 7z" fill="#0a2a20"/><circle cx="32" cy="35" r="12" fill="#f7f2e7"/><circle cx="32" cy="35" r="7" fill="#c9a24a"/><circle cx="49" cy="24" r="2.5" fill="#c9a24a"/></svg>
-        <strong class="fun" style="font-size:21px;font-weight:600">Hazle una foto (o a varios)</strong>
-        <span class="mute" style="font-size:14px">Con buena luz y el número bien visible. Puedes elegir muchos décimos de golpe.</span>
+        <strong class="fun" style="font-size:21px;font-weight:600">Hazle una foto y listo</strong>
+        <span class="mute" style="font-size:14px">Uno o varios décimos a la vez. Leemos el número solos.</span>
       </label>
       <input type="file" id="fileInput" accept="image/*" capture="environment" multiple hidden>
       <div id="photoList"></div>
       <div class="row" id="photoActions" hidden><button class="btn red" id="photoCheck">Comprobar seleccionados</button></div>
-      <p class="hint">Las fotos se leen en tu propio móvil y no se suben a ningún sitio. Revisa el número que detectamos.</p>
+      <p class="hint">Haz la foto y nosotros leemos el número y lo comprobamos solos. La foto solo se usa para leer el número y no se guarda.</p>
     </div>
 
     <div id="pane-varios" data-pane="varios" hidden>
@@ -398,6 +398,7 @@ const CONFIG={
   RESULTS_URL:'resultados.json',  // JSON con los resultados, en el mismo sitio que la web
   ADMIN_URL:'https://zelaria.app.n8n.cloud/webhook/pellizco/publicar', // flujo de n8n «Pellizco · Premios en directo»
   ADMIN_PIN:'2212',               // PIN de la pantalla del panel (la seguridad real es el token del servidor)
+  OCR_URL:'https://zelaria.app.n8n.cloud/webhook/pellizco/leer', // lector de décimos con IA (n8n + Gemini)
   GA4_ID:'',                      // p. ej. G-XXXXXXXXXX
   PLAUSIBLE_DOMAIN:'',            // opcional, analítica sin cookies
   DRAW_START:'2026-12-22T08:00:00Z', // 9:00 hora peninsular
@@ -745,8 +746,8 @@ async function handleFiles(files){
     renderPhotos();
   }
 }
-$('#fileInput').addEventListener('change',e=>{handleFiles(e.target.files);e.target.value=''});
-const drop=$('#drop');['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+$('#fileInput').addEventListener('change',e=>{readPhotos(e.target.files);e.target.value=''});
+const drop=$('#drop');['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>readPhotos(e.dataTransfer.files));
 $('#photoCheck').onclick=()=>{const l=photos.flatMap(p=>p.sel.map(num=>({num,amount:p.amount})));if(!l.length){toast('Marca al menos un número, que leer mentes aún no sé.');return}check(l,'photo')};
 
 /* ======================= MIS DÉCIMOS ======================= */
@@ -999,6 +1000,35 @@ function render(res,milestone){
   if(win){countUp();confetti(gross>=6000?320:gross>=100?160:70)}
   touched=false;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(()=>{if(!touched){const p=$('#resPromos');if(p){p.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});track('promo_autoscroll',{verdict:v})}}},win?3400:2600);
+}
+/* ======================= FOTO: lectura con IA (Gemini vía n8n) y respaldo en el móvil ======================= */
+async function shrink(file){
+  const img=await createImageBitmap(file),sc=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return {img,url:c.toDataURL('image/jpeg',.82)};
+}
+async function readAI(dataUrl){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(CONFIG.OCR_URL,{method:'POST',body:new URLSearchParams({img:dataUrl}),signal:ctl.signal});if(!r.ok)throw r.status;const j=await r.json();return (j.decimos||[]).filter(d=>/^\d{5}$/.test(d.numero))}finally{clearTimeout(to)}
+}
+async function readLocal(img){const w=await getWorker();const {data:{text}}=await w.recognize(prep(img));return {nums:candidates(text),amount:detectAmount(text)}}
+async function readPhotos(files){
+  const list=[...files].filter(f=>f.type.startsWith('image/'));if(!list.length)return;
+  track('ocr_upload',{n:list.length});
+  const fresh=list.map(f=>({url:URL.createObjectURL(f),file:f,msg:'Mirando tu décimo con lupa…',prog:.15,cands:[],sel:[],amount:20}));
+  photos.push(...fresh);renderPhotos();
+  await Promise.all(fresh.map(async p=>{
+    try{
+      const {img,url}=await shrink(p.file);p.prog=.45;renderPhotos();
+      let ok=false;
+      if(CONFIG.OCR_URL){try{const ds=await readAI(url);if(ds.length){p.cands=ds.map(d=>d.numero);p.sel=[...p.cands];p.amount=ds[0].importe||20;ok=true;track('ocr_result',{via:'ia',found:ds.length})}}catch(e){track('ocr_error',{via:'ia'})}}
+      if(!ok){p.msg='La IA está tímida, lo intento con el móvil…';p.prog=.7;renderPhotos();try{const r=await readLocal(img);p.cands=r.nums;p.sel=r.nums.slice(0,1);p.amount=r.amount;ok=r.nums.length>0;track('ocr_result',{via:'movil',found:r.nums.length})}catch(e){}}
+      p.prog=1;p.msg=ok?(p.cands.length>1?`¡Pillados ${p.cands.length} décimos! Desmarca el que no sea tuyo.`:'¡Pillado! Si no es este, toca y corrígelo.'):'No lo veo claro. Escríbelo aquí abajo:';
+    }catch(e){p.prog=1;p.msg='La foto me ha salido borrosa (o yo sin gafas). Escríbelo aquí abajo:'}
+    renderPhotos();
+  }));
+  const sel=fresh.flatMap(p=>p.sel.map(num=>({num,amount:p.amount})));
+  if(sel.length){toast(sel.length>1?`¡Leídos ${sel.length} décimos! Comprobando…`:`¡Leído el ${sel[0].num}! Comprobando…`);setTimeout(()=>check(sel,'photo'),700)}
 }
 
 /* ======================= ARRANQUE ======================= */

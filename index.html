@@ -89,7 +89,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 @keyframes spin{to{transform:rotate(360deg)}}
 .d-num .dg.p{animation:print .45s cubic-bezier(.2,1.4,.4,1)}
 .d-num .dg.p::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgb(201 162 74/.6),transparent 60%);animation:spark .55s ease-out forwards;pointer-events:none}
-@keyframes print{0%{transform:translateY(-15%) scale(1.6);opacity:0;filter:blur(4px)}55%{transform:scale(.93);opacity:1;filter:none}}
+@keyframes print{0%{transform:translateY(-70%) scale(1.9) rotate(-14deg);opacity:0;filter:blur(3px)}55%{transform:translateY(5%) scale(.9) rotate(2deg);opacity:1;filter:none}78%{transform:translateY(-3%) scale(1.05)}100%{transform:none}}
 @keyframes spark{to{transform:scale(1.9);opacity:0}}
 .d-t{font-family:'Archivo Black','Arial Black',sans-serif;font-size:max(8px,4.4cqi);margin-top:1.4cqi;line-height:1.02;color:var(--org);-webkit-text-stroke:.35px #8d4f1f;letter-spacing:.04em;text-transform:uppercase;margin-top:.4cqi}
 .d-date{font-size:max(7px,3.1cqi);font-weight:600;color:#2a2016;margin-top:.8cqi}
@@ -144,6 +144,18 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 @media(max-width:860px){.promos3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.promos3 .promo{scroll-snap-align:start;min-height:200px}.promos3 h3.ph3{grid-column:auto;display:none}}
 .acts .btn{white-space:normal;text-align:center;line-height:1.2}
 
+.numwrap .decimo{grid-template-columns:18% minmax(0,1fr) 15%;gap:0 3cqi}
+.numwrap .d-num{font-size:min(150px,17cqi);color:#000;text-shadow:none;gap:.3cqi}
+.numwrap .d-num .dg{min-width:.7em}
+.numwrap .d-num .dg.e svg{opacity:.7;width:.62em;height:.62em;margin:.17em 0 .16em}
+.numwrap .d-t{font-size:max(9px,4cqi)}
+.decimo.bump{animation:bump .28s ease-out}
+@keyframes bump{40%{transform:scale(.975) rotate(-.4deg)}100%{transform:none}}
+.hintrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.hintrow .numhint{margin:0}
+.mutebtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.mutebtn svg{width:22px;height:22px}.mutebtn[aria-pressed=true]{background:var(--soft);color:var(--mute)}
+
 .lbl{font-size:13px;color:var(--mute);margin:16px 2px 8px;display:block;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#f1e2b6;border-color:var(--red)}
 .field{width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:50px;padding:10px 14px;font-size:16px}.field:focus{border-color:var(--gold);outline:none}
@@ -185,7 +197,7 @@ textarea.field{min-height:120px;resize:vertical}
 
     <form id="pane-manual" data-pane="manual" autocomplete="off">
       
-      <div class="numwrap" id="numWrap"><div id="numTicket"></div><input id="numInput" class="numhide" inputmode="none" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Número del décimo, 5 cifras"></div><p class="numhint" id="numHint">Toca aquí y escribe tus 5 cifras</p>
+      <div class="numwrap" id="numWrap"><div id="numTicket"></div><input id="numInput" class="numhide" inputmode="none" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Número del décimo, 5 cifras"></div><div class="hintrow"><p class="numhint" id="numHint">Toca aquí y escribe tus 5 cifras</p><button type="button" class="mutebtn" id="muteBtn" aria-pressed="false" aria-label="Silenciar sonido"></button></div>
       <div class="keypad" id="keypad" aria-label="Teclado de números"></div>
       <span class="lbl">¿Cuánto juegas en este número?</span>
       <div class="chips" id="amountChips"></div>
@@ -881,7 +893,7 @@ function decimo(o){
   const num=o.num||'';
   const digits=Array.from({length:5},(_,i)=>{const d=num[i];return d?`<span class="dg ${o.fresh===i?'p':''}">${esc(d)}</span>`:`<span class="dg e ${o.next===i?'n':''}">${BOMBO_()}</span>`}).join('');
   const amt=o.amount, pv=o.prize?o.prize:(amt===200?'200':(Math.round(amt*100)/100).toLocaleString('de-DE')), pl=o.prize?'Premio':amt===200?'Billete':amt===20||amt==null?'Precio':'Juegas';
-  return `<div class="decimo ${o.sm?'sm':''} ${o.gold?'gold':''} ${o.shine?'shine':''}" ${o.aria?`role="img" aria-label="${esc(o.aria)}"`:''}>
+  return `<div class="decimo ${o.sm?'sm':''} ${o.gold?'gold':''} ${o.shine?'shine':''} ${o.bump?'bump':''}" ${o.aria?`role="img" aria-label="${esc(o.aria)}"`:''}>
   <div class="d-paint">${PAINT()}</div>
   <div class="d-mid"><div class="d-num">${digits}</div>
     <div class="d-t">${esc(o.t1||'Lotería de Navidad')}</div>
@@ -900,18 +912,23 @@ var lastLen=0;
 function slots(){
   const v=$('#numInput').value;
   const fresh=v.length>lastLen?v.length-1:-1,done=v.length===5&&lastLen<5;lastLen=v.length;
-  $('#numTicket').innerHTML=decimo({num:v,next:v.length<5?v.length:-1,fresh,shine:done,amount,label:$('#labelInput')?.value.trim()||'',aria:'Décimo '+(v||'sin número')});
+  $('#numTicket').innerHTML=decimo({num:v,next:v.length<5?v.length:-1,fresh,shine:done,bump:fresh>=0,amount,label:$('#labelInput')?.value.trim()||'',aria:'Décimo '+(v||'sin número')});
   $('#numWrap').classList.toggle('full',v.length===5);$('#numHint').textContent=HINT[v.length];
   const go=$('#keypad .go');if(go)go.classList.toggle('ready',v.length===5);
   if(fresh>=0){feel('tick',fresh);if(done)setTimeout(()=>feel('done'),140)}
 }
 /* sensaciones: vibración y un clic suave */
-var AC=null;
+var AC=null,MUTED=!!LS.get('mht_mute',false);
+const SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function muteUI(){const b=$('#muteBtn');b.innerHTML=MUTED?SPK_OFF:SPK_ON;b.setAttribute('aria-pressed',MUTED);b.setAttribute('aria-label',MUTED?'Activar sonido':'Silenciar sonido')}
+$('#muteBtn').onclick=()=>{MUTED=!MUTED;LS.set('mht_mute',MUTED);muteUI();toast(MUTED?'Silencio total. Ni los niños de San Ildefonso.':'¡Sonido activado! Que suene la suerte.');if(!MUTED)feel('tick',2);track('mute',{on:MUTED})};
+muteUI();
 function tone(f,t,dur,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
 function knock(t,vol){const n=AC.sampleRate*.03,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;g.gain.value=vol;s.buffer=buf;s.connect(f).connect(g).connect(AC.destination);s.start(t)}
 const SCALE=[523.25,587.33,659.25,783.99,880];
 function feel(kind,i){
   try{navigator.vibrate&&navigator.vibrate(kind==='done'?[14,50,30]:kind==='del'?6:12)}catch{}
+  if(MUTED)return;
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.005;
     if(kind==='tick'){const f=SCALE[Math.max(0,Math.min(4,i||0))];knock(t,.18);tone(f,t,.35,.09);tone(f*2,t,.18,.03);tone(f*2.76,t,.12,.015)}
     else if(kind==='del'){knock(t,.12);tone(330,t,.16,.05,'triangle');tone(262,t+.05,.18,.04,'triangle')}

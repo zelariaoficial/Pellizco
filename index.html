@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pellizco · ¿Te ha tocado la Lotería de Navidad?</title>
+<meta name="claude:search" content="Pellizco es un comprobador festivo de décimos de la Lotería de Navidad 2026: escribes el número o le haces una foto al décimo y te dice al momento cuánto te ha tocado, con resultados en directo el día del sorteo. Diseño alegre en rojo navidad con bolas doradas y confeti, frases graciosas para premiados y no premiados, guía rápida de bienvenida y lista de décimos guardados. Similar a un buscador de lotería o comprobador de premios.">
+<meta name="description" content="Comprueba tus décimos de la Lotería de Navidad 2026 en un segundo: con foto o a mano, varios a la vez y en directo el 22 de diciembre.">
+<meta property="og:title" content="Pellizco · ¿Te ha tocado?">
+<meta property="og:description" content="Hazle una foto a tu décimo y descubre al momento si te ha tocado el Gordo.">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23f3df9f'/%3E%3Cstop offset='.5' stop-color='%23c9a24a'/%3E%3Cstop offset='1' stop-color='%238a6a24'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='32' text-anchor='middle' fill='%230f3b2e'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f2e7,#0b1a15);--card:light-dark(#fffdf7,#12261f);--soft:light-dark(#efe6d2,#173229);--ink:light-dark(#18231e,#f4eedf);--mute:light-dark(#6b6a5c,#b3b9a8);--line:light-dark(#e2d6bb,#24443a);--red:#0f3b2e;--red2:#0a2a20;--wine:#7a1f2b;--gold:#c9a24a;--gold2:light-dark(#a8812c,#e0c27a);--foil:linear-gradient(135deg,#8a6a24,#e6cd85 35%,#b8913c 55%,#f1dc9c 80%,#a07c2e);--green:light-dark(#1f6b4a,#5fcf98);--greensoft:light-dark(#e6efe6,#16332a);--r:20px;--sh:0 1px 2px rgb(20 30 20/.05),0 14px 40px rgb(20 40 30/.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.fun{font-family:'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;line-height:1.05;letter-spacing:-.01em;margin:0}h2{font-size:clamp(32px,5vw,48px);font-weight:600}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;font-size:16px}.btn:active{transform:scale(.96)}
+.btn.red{background:var(--foil);color:#1d1606;box-shadow:0 6px 18px rgb(150 110 30/.28),inset 0 1px 0 rgb(255 255 255/.5)}.btn.gold{background:linear-gradient(180deg,#ffd75e,var(--gold));color:#5a1a00;box-shadow:0 6px 18px rgb(255 197 49/.45)}.btn.ghost{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.4}
+:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#0a2a20 92%,transparent);border-bottom:1px solid rgb(201 162 74/.35);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.01em;color:#f1e2b6}
+.logo svg{width:36px;height:36px;filter:drop-shadow(0 2px 4px rgb(0 0 0/.3))}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-8deg)}}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px;font-weight:600}nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
+.how{white-space:nowrap;border:1px solid rgb(201 162 74/.5);background:transparent;color:#f1e2b6;border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgb(255 255 255/.08);border:1px solid rgb(201 162 74/.35);white-space:nowrap}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--gold)}.pill.live b{background:#e05a5a;animation:pulse 1.2s infinite}.pill.final b{background:#5dffa8}
+@keyframes pulse{50%{opacity:.2}}
+@media(max-width:820px){nav ul{display:none}.how{margin-left:auto}}.logo{white-space:nowrap}
+@media(max-width:600px){nav .pill{display:none}}
+.demo{background:var(--foil);color:#1d1606;font-size:14px;text-align:center;padding:8px 16px;font-weight:700;display:none}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Pellizco, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3df9f"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg)"/><circle cx="32" cy="32" r="25" fill="#0f3b2e"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#c9a24a" stroke-width="1" stroke-dasharray="1.5 2.2"/><text x="32" y="42" font-family="Playfair Display,Georgia" font-weight="700" font-size="27" text-anchor="middle" fill="#e9d08a">P</text></svg>Pellizco</a>
+  <ul><li><a href="#comprobar">Comprobar</a></li><li><a href="#directo">Resultados</a></li><li><a href="#mis-decimos">Mis décimos</a></li><li><a href="#premios">Premios</a></li></ul>
+  <button class="how" id="howBtn">¿Cómo va?</button>
+  <span class="pill" id="statusPill"><b></b><span id="statusTxt">Antes del sorteo</span></span>
+</div></nav>
+<div class="demo" id="demoBar">Modo demostración: se usan los premios reales de 2025 para que puedas probarlo todo.</div>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#f4eedf;background:radial-gradient(900px 520px at 80% 0,rgb(201 162 74/.22),transparent 60%),radial-gradient(700px 500px at 0 100%,rgb(122 31 43/.35),transparent 65%),linear-gradient(170deg,#12432f,#0a2a20);padding:48px 0 74px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.deco .tw{animation:tw 4s ease-in-out infinite}.deco .tw:nth-child(2n){animation-delay:-2s}
+@keyframes tw{50%{opacity:.25}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,70px);font-weight:600}.hero h1 em{font-style:italic;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .14em .06em .02em;margin-right:-.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p.lead{font-size:clamp(17px,2vw,20px);opacity:.92;margin:16px 0 24px;max-width:30em}
+.count{display:flex;gap:10px;flex-wrap:wrap}.count div{background:rgb(255 255 255/.04);border:1px solid rgb(201 162 74/.4);border-radius:18px;padding:10px 14px;min-width:74px;text-align:center}.count strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:30px;font-weight:600;color:#ecd492;font-variant-numeric:lining-nums}.count span{font-size:12px;opacity:.85}
+.trust{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:20px;font-size:14px;font-weight:600}.trust{font-weight:500;color:#d9d3c2}.trust span::before{content:"✦ ";color:var(--gold)}
+@media(max-width:900px){.hero{padding:26px 0 60px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+.ticket{position:relative;background:repeating-radial-gradient(circle at 100% 0,transparent 0 14px,rgb(201 162 74/.07) 14px 15px),var(--card);color:var(--ink);border-radius:var(--r);box-shadow:0 30px 80px rgb(0 0 0/.35);padding:24px 22px 22px;border:1px solid rgb(201 162 74/.55);outline:6px solid rgb(201 162 74/.12);outline-offset:-12px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#0d3326;transform:translateY(-50%)}.ticket::before{left:-13px}.ticket::after{right:-13px}
+.stamp{position:absolute;top:-22px;right:20px;width:64px;height:64px;border-radius:50%;background:var(--foil);color:#1d1606;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:12px;line-height:1.1;display:grid;place-items:center;text-align:center;box-shadow:0 6px 16px rgb(0 0 0/.25);border:2px dashed rgb(255 255 255/.5)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:16px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;border-radius:12px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer;color:var(--mute)}.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgb(0 0 0/.08)}
+.tk-head{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 4px;font-size:13px;color:var(--mute);font-weight:600}.tk-head b{color:var(--wine);white-space:nowrap}.tk-head{gap:10px}
+.numin{width:100%;border:0;border-bottom:3px dashed var(--line);background:transparent;text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:clamp(56px,13vw,86px);font-weight:600;letter-spacing:.08em;color:var(--ink);padding:4px 0 8px;font-variant-numeric:tabular-nums;outline:none;color:var(--ink)}
+.numin::placeholder{color:var(--line)}.numin:focus{border-bottom-color:var(--gold)}
+.numhint{text-align:center;font-size:14px;color:var(--mute);min-height:22px;margin:8px 0 0;font-style:italic;font-family:'Playfair Display',Georgia,serif}
+.decimo{--tan:#c9a46a;--tan2:#e8d3a6;--ink2:#2a2016;--org:#cf8548;container-type:inline-size;position:relative;overflow:hidden;border-radius:4px;color:var(--ink2);font-variant-numeric:lining-nums;display:grid;grid-template-columns:24% minmax(0,1fr) 18%;gap:0 3cqi;padding:2.6cqi;align-items:center;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16'%3E%3Cg fill='none' stroke='%23c9a46a' stroke-opacity='.28' stroke-width='.6'%3E%3Cpath d='M0 8C13 0 27 16 40 8S67 0 80 8'/%3E%3Cpath d='M0 12C13 4 27 20 40 12S67 4 80 12'/%3E%3Cpath d='M0 4C13-4 27 12 40 4S67-4 80 4'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 55% 45%,#fbf6ea,#f1e6cf 80%);border:1px solid #d9c8a2;box-shadow:0 1px 0 #fff inset,0 12px 30px rgb(40 30 10/.22)}
+.d-paint{display:grid;align-content:start;gap:1cqi}
+.d-paint svg{width:100%;height:auto;display:block;box-shadow:0 0 0 .5px #6b4d22,0 2px 4px rgb(0 0 0/.25)}
+.d-cap{font-size:max(6px,1.75cqi);line-height:1.2;color:#3a2e22;text-align:left}.d-cap b{display:block;font-family:'Archivo Black',Inter,sans-serif;font-weight:400;font-size:1.25em;letter-spacing:.02em}
+.d-mid{display:grid;align-content:center;justify-items:center;text-align:center;min-width:0}
+.d-iss{font-family:'Playfair Display',Georgia,serif;font-variant:small-caps;font-size:max(7px,3cqi);color:#5b4a30;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.d-num{display:flex;justify-content:center;gap:.6cqi;margin:.6cqi 0 .4cqi;font-family:'Archivo Black','Arial Black',Inter,sans-serif;font-size:min(116px,12.5cqi);line-height:1;color:#17110c;letter-spacing:.01em}
+.d-num .dg{position:relative;display:grid;justify-items:center;min-width:.72em}
+.d-num .dg i{font-style:normal;font-family:Inter,sans-serif;font-weight:800;font-size:max(5px,.15em);letter-spacing:.04em;color:#3a2e22;margin-top:.15em;line-height:1;border-top:1px solid rgb(58 46 34/.4);padding-top:.12em;min-width:100%}
+.d-num .dg svg{width:.78em;height:.78em;margin:.08em 0}
+.d-num .dg.n svg{animation:spin 1.2s linear infinite}.d-num .dg.n svg circle:first-child{stroke:#c9a24a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.d-num .dg.p{animation:print .45s cubic-bezier(.2,1.4,.4,1)}
+.d-num .dg.p::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgb(201 162 74/.6),transparent 60%);animation:spark .55s ease-out forwards;pointer-events:none}
+@keyframes print{0%{transform:translateY(-15%) scale(1.6);opacity:0;filter:blur(4px)}55%{transform:scale(.93);opacity:1;filter:none}}
+@keyframes spark{to{transform:scale(1.9);opacity:0}}
+.d-t{font-family:'Archivo Black','Arial Black',sans-serif;font-size:max(8px,4.4cqi);margin-top:1.4cqi;line-height:1.02;color:var(--org);-webkit-text-stroke:.35px #8d4f1f;letter-spacing:.04em;text-transform:uppercase;margin-top:.4cqi}
+.d-date{font-size:max(7px,3.1cqi);font-weight:600;color:#2a2016;margin-top:.8cqi}
+.d-sign{display:flex;align-items:center;gap:1cqi;margin-top:.6cqi;font-size:max(5px,1.5cqi);font-weight:700;color:#5b4a30;text-transform:uppercase;letter-spacing:.05em}
+.d-sign svg{width:12cqi;height:4cqi}
+.d-orn{display:flex;gap:1.6cqi;justify-content:center;margin-top:.8cqi;color:var(--tan)}.d-orn svg{width:3cqi;height:3cqi}
+.d-logo{position:absolute;left:31%;top:58%;width:5cqi;height:5cqi;opacity:.85}
+.d-side{display:grid;align-self:stretch;gap:1cqi;background:linear-gradient(180deg,var(--tan2),#e2c690);border-radius:2cqi;padding:1.2cqi;box-shadow:inset 0 0 0 .4cqi #f6ead0}
+.d-side>div{background:#fbf6ea;border:1px solid var(--tan);border-radius:1.6cqi;display:grid;place-items:center;align-content:center;text-align:center;padding:.6cqi .4cqi;min-width:0}
+.d-side .sorteo{font-family:'Archivo Black',sans-serif;font-size:max(7px,2.6cqi);color:#3a2e22;padding:.5cqi}
+.d-side .serie{border-radius:50%}
+.d-side small{font-size:max(5px,1.55cqi);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5b4a30;line-height:1.1}
+.d-side b{font-family:'Archivo Black',sans-serif;font-weight:400;color:#17110c;line-height:1;font-size:max(8px,3.2cqi)}
+.d-side b.big{font-size:max(12px,7.2cqi)}
+.d-side .mk{background:none;border:0;font-size:max(5px,1.4cqi);font-weight:700;color:#6b5420;letter-spacing:.06em;padding:0}
+.d-micro{position:absolute;left:30%;right:22%;bottom:.6cqi;font-size:max(4px,1.1cqi);letter-spacing:.14em;white-space:nowrap;overflow:hidden;color:rgb(107 84 32/.55);text-transform:uppercase;text-align:center}
+.d-label{grid-column:2/3;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:max(11px,3cqi);color:#4b3a22;margin-top:1cqi;text-align:center}
+.decimo.gold{box-shadow:0 0 0 3px #c9a24a,0 12px 30px rgb(150 110 30/.35)}
+.decimo.shine::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.8) 50%,transparent 65%);transform:translateX(-100%);animation:sweep .9s ease-out forwards;z-index:3;pointer-events:none}
+@keyframes sweep{to{transform:translateX(100%)}}
+.dstamp{position:absolute;left:16%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);z-index:4;border:3px double currentColor;border-radius:8px;padding:.6cqi 2.4cqi;font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:max(9px,3.3cqi);line-height:1.1;text-align:center;background:rgb(255 253 245/.93);animation:thump .5s cubic-bezier(.2,1.6,.4,1) backwards .15s;pointer-events:none;white-space:nowrap}
+.dstamp small{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:.8em;letter-spacing:.02em;text-transform:none}
+.dstamp.ok{color:#1f6b4a}.dstamp.no{color:#7d7a6c}.dstamp.wait{color:#8c1d2b}.dstamp.pre{color:#8a6a24}
+@keyframes thump{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(2.4);opacity:0}70%{transform:translate(-50%,-50%) rotate(-12deg) scale(.95);opacity:1}}
+.numwrap{position:relative;margin:14px 0 4px;cursor:text}
+.numhide{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;caret-color:transparent;border:0;background:transparent;z-index:5;cursor:text;color:transparent}
+.numwrap:focus-within .decimo{box-shadow:0 0 0 3px rgb(201 162 74/.5),0 12px 30px rgb(40 30 10/.22)}
+.numwrap.full .decimo{box-shadow:0 0 0 3px rgb(31 107 74/.45),0 12px 30px rgb(40 30 10/.22)}
+.numwrap.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 2px;max-width:330px}
+.key{position:relative;aspect-ratio:1.7;border:0;border-radius:999px;cursor:pointer;font-family:'Archivo Black',sans-serif;font-size:24px;color:#2b1d14;background:radial-gradient(circle at 35% 28%,#fffaf0 0,#f1e3bd 45%,#cfae62 100%);box-shadow:inset 0 -4px 8px rgb(120 90 20/.28),0 4px 10px rgb(120 90 20/.22);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.key:active,.key.hit{transform:scale(.9) translateY(2px);box-shadow:inset 0 -2px 5px rgb(120 90 20/.3),0 1px 3px rgb(120 90 20/.2)}
+.key.alt{background:var(--soft);color:var(--ink);box-shadow:none;font-family:Inter,sans-serif;font-size:20px}
+.key.go{background:linear-gradient(160deg,#16503d,#0a2a20);color:#ecd492;font-size:19px;box-shadow:0 4px 10px rgb(10 42 32/.35)}
+.key.go.ready{animation:breathe 1s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 6px rgb(201 162 74/.35),0 4px 10px rgb(10 42 32/.35)}}
+.key::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,rgb(255 255 255/.7),transparent 60%);opacity:0}
+.key.hit::after{animation:ripple .4s ease-out}
+@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.3)}}
+@media(min-width:901px){.keypad{max-width:300px}.key{font-size:21px}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.dcap{font-size:13px;color:var(--mute);margin:6px 2px 0}.dcap b{color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.board .big{grid-column:1/-1;max-width:760px;width:100%;justify-self:center}
+.board>.bd{display:block;min-width:0}.board .fresh .decimo{animation:flash 1.8s}
+.saved{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.saved li{position:relative}.saved .x{position:absolute;top:-10px;right:-8px;z-index:6;box-shadow:var(--sh);background:var(--card)}
+.saved li.empty-s{grid-column:1/-1}
+.promos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.promos3 h3.ph3{grid-column:1/-1;font-size:24px;font-weight:600;margin:6px 0 0}
+.promos3 .promo{min-height:220px}
+@media(max-width:860px){.promos3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.promos3 .promo{scroll-snap-align:start;min-height:200px}.promos3 h3.ph3{grid-column:auto;display:none}}
+.acts .btn{white-space:normal;text-align:center;line-height:1.2}
+
+.lbl{font-size:13px;color:var(--mute);margin:16px 2px 8px;display:block;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#f1e2b6;border-color:var(--red)}
+.field{width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:50px;padding:10px 14px;font-size:16px}.field:focus{border-color:var(--gold);outline:none}
+textarea.field{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.row .btn{flex:1}
+.hint{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:3px dashed var(--line);border-radius:20px;padding:28px 16px;margin-top:18px;cursor:pointer;background:var(--soft)}.drop.over{border-color:var(--gold)}
+.drop svg{width:52px;height:52px}
+.ph{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px;border:2px solid var(--line);border-radius:18px;margin-top:10px;align-items:start}
+.ph img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:var(--soft)}.ph small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.bar{height:5px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+.ph input{width:110px;min-height:42px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font-size:16px;background:var(--card)}
+</style>
+<header class="hero" id="top">
+  <svg class="deco" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#c9a24a" stroke-opacity=".16" stroke-width="1">
+      <circle cx="1060" cy="120" r="80"/><circle cx="1060" cy="120" r="110"/><circle cx="1060" cy="120" r="140"/><circle cx="1060" cy="120" r="170" stroke-dasharray="2 6"/><circle cx="1060" cy="120" r="200"/><circle cx="1060" cy="120" r="230" stroke-dasharray="1 5"/>
+      <circle cx="90" cy="520" r="90"/><circle cx="90" cy="520" r="120" stroke-dasharray="2 6"/><circle cx="90" cy="520" r="150"/>
+      <path d="M0 470 C200 430 400 510 600 470 S1000 430 1200 470"/><path d="M0 490 C200 450 400 530 600 490 S1000 450 1200 490" stroke-dasharray="2 5"/>
+    </g>
+    <g fill="#e6cd85"><path class="tw" d="M300 90l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path class="tw" d="M610 50l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M880 300l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M180 300l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path class="tw" d="M1130 420l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M470 520l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/></g>
+    <g fill="#f4eedf" opacity=".35"><circle cx="420" cy="160" r="1.6"/><circle cx="760" cy="90" r="1.4"/><circle cx="980" cy="380" r="1.6"/><circle cx="240" cy="440" r="1.4"/><circle cx="60" cy="160" r="1.6"/><circle cx="700" cy="420" r="1.4"/></g>
+  </svg>
+  <div class="wrap">
+  <div>
+    <h1>¿Te ha tocado <em>el Gordo?</em></h1>
+    <p class="lead" id="heroLead">Hazle una foto a tu décimo o escribe el número y te lo decimos en un segundo. El día 22, en directo mientras cantan los niños de San Ildefonso.</p>
+    <div class="count" id="countdown" aria-live="polite"></div>
+    <div class="trust"><span>Gratis y sin registro</span><span>Varios décimos a la vez</span><span>Te dice lo que se queda Hacienda</span></div>
+  </div>
+
+  <div class="ticket" id="comprobar">
+    <span class="stamp">Mucha<br>suerte</span>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="manual" id="tab-manual">Escribir</button>
+      <button role="tab" aria-selected="false" data-tab="foto" id="tab-foto">Foto</button>
+      <button role="tab" aria-selected="false" data-tab="varios" id="tab-varios">Varios</button>
+    </div>
+
+    <form id="pane-manual" data-pane="manual" autocomplete="off">
+      
+      <div class="numwrap" id="numWrap"><div id="numTicket"></div><input id="numInput" class="numhide" inputmode="none" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Número del décimo, 5 cifras"></div><p class="numhint" id="numHint">Toca aquí y escribe tus 5 cifras</p>
+      <div class="keypad" id="keypad" aria-label="Teclado de números"></div>
+      <span class="lbl">¿Cuánto juegas en este número?</span>
+      <div class="chips" id="amountChips"></div>
+      <input id="amountOther" class="field" inputmode="decimal" placeholder="Otra cantidad en €" style="display:none;margin-top:10px" aria-label="Otra cantidad">
+      <span class="lbl">Ponle nombre (opcional)</span>
+      <input id="labelInput" class="field" placeholder="Del trabajo, de la abuela…" maxlength="40" aria-label="Nombre del décimo">
+      <div class="row"><button class="btn red" type="submit">¡Comprobar!</button><button class="btn ghost" type="button" id="saveBtn">Guardar</button></div>
+      
+    </form>
+
+    <div id="pane-foto" data-pane="foto" hidden>
+      <label class="drop" id="drop" for="fileInput">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="10" fill="#0f3b2e"/><path d="M22 16l4-7h12l4 7z" fill="#0a2a20"/><circle cx="32" cy="35" r="12" fill="#f7f2e7"/><circle cx="32" cy="35" r="7" fill="#c9a24a"/><circle cx="49" cy="24" r="2.5" fill="#c9a24a"/></svg>
+        <strong class="fun" style="font-size:21px;font-weight:600">Hazle una foto (o a varios)</strong>
+        <span class="mute" style="font-size:14px">Con buena luz y el número bien visible. Puedes elegir muchos décimos de golpe.</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" multiple hidden>
+      <div id="photoList"></div>
+      <div class="row" id="photoActions" hidden><button class="btn red" id="photoCheck">Comprobar seleccionados</button></div>
+      <p class="hint">Las fotos se leen en tu propio móvil y no se suben a ningún sitio. Revisa el número que detectamos.</p>
+    </div>
+
+    <div id="pane-varios" data-pane="varios" hidden>
+      <span class="lbl">Pega o escribe todos tus números (con comas, espacios o uno por línea)</span>
+      <textarea id="bulkInput" class="field" placeholder="79432, 05813, 41716…" aria-label="Lista de números"></textarea>
+      <span class="lbl">Importe por número</span>
+      <select id="bulkAmount" class="field" aria-label="Importe por número"></select>
+      <div class="row"><button class="btn red" id="bulkCheck">Comprobar todos</button><button class="btn ghost" id="bulkSave">Guardarlos</button></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+#resultado{padding:0}#resultado:not(:empty){padding:30px 0 8px}
+.res{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(14px)}}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.verdict{position:relative;overflow:hidden}
+.verdict.win{background:radial-gradient(500px 260px at 100% 0,rgb(201 162 74/.28),transparent 70%),var(--card);border:2px solid var(--gold)}
+
+.v-top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.v-label{display:inline-flex;gap:8px;align-items:center;font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--soft)}
+.win .v-label{background:var(--foil);color:#1d1606}.pre .v-label{background:var(--greensoft);color:var(--green)}.pending .v-label{background:rgb(122 31 43/.1);color:var(--wine)}.lose .v-label{background:var(--soft);color:var(--mute)}
+.v-emo{width:62px;height:62px;flex:none}
+.v-num{font-family:'Playfair Display',Georgia,serif;font-size:clamp(46px,9vw,66px);font-weight:700;letter-spacing:.08em;margin:12px 0 0}
+.v-amt{font-family:'Playfair Display',Georgia,serif;font-size:clamp(40px,8vw,64px);font-weight:600;color:var(--gold2);line-height:1;font-variant-numeric:lining-nums}.v-net{font-size:14px;color:var(--mute);margin-top:6px}
+.v-msg{font-family:'Playfair Display',Georgia,serif;font-size:clamp(21px,2.6vw,25px);font-weight:500;font-style:italic;margin:18px 0 0;line-height:1.25}
+.brk{list-style:none;padding:0;margin:16px 0 0;border-top:2px dashed var(--line)}.brk li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.streak{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--mute);flex-wrap:wrap}.streak b{color:var(--wine)}
+.badge{background:var(--foil);color:#1d1606;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.acts .btn{flex:1 1 140px}
+.promo{display:flex;flex-direction:column;justify-content:space-between;gap:18px;text-decoration:none;color:#fff;border-radius:var(--r);padding:26px;position:relative;overflow:hidden;min-height:260px;transition:transform .2s}.promo:hover{transform:translateY(-3px)}
+.promo{color:#f4eedf;border:1px solid rgb(201 162 74/.35)}.promo.rebajon{background:linear-gradient(150deg,#8c2633,#5a1219)}.promo.juego{background:linear-gradient(150deg,#2b2a24,#14130f)}.promo.zelaria{background:linear-gradient(150deg,#16503d,#0a2a20)}
+.promo small{font-size:13px;opacity:.9;font-weight:600}.promo h3{font-size:clamp(25px,3vw,31px);font-weight:700;margin:10px 0 8px}.promo p{margin:0;opacity:.92;font-size:15px}
+.promo .go{align-self:flex-start;background:var(--foil);color:#1d1606;border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px}
+.promo .mark{display:flex;align-items:center;gap:8px;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:21px;color:#ecd492}.promo .mark svg{width:24px;height:24px}
+.promo .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgb(201 162 74/.25);box-shadow:0 0 0 22px rgb(201 162 74/.05),0 0 0 44px rgb(201 162 74/.04)}
+.multi{list-style:none;margin:16px 0 0;padding:0}.multi li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.multi .n{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.06em}.multi small{display:block;color:var(--mute);font-size:13px}
+.tag{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}.tag.w{background:var(--greensoft);color:var(--green)}.tag.p{background:rgb(201 162 74/.18);color:var(--gold2)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.sum div{background:var(--soft);border-radius:16px;padding:12px 10px;overflow:hidden}.sum strong{display:block;font-family:'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;font-size:clamp(15px,4.4vw,22px);white-space:nowrap}.sum span{font-size:12px;color:var(--mute)}
+.spin{display:grid;place-items:center;gap:10px;padding:34px;text-align:center}.spin svg{width:84px;height:84px;animation:roll .7s linear infinite}.spin p{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:600}
+@keyframes roll{to{transform:rotate(360deg)}}
+</style>
+<section id="resultado" class="wrap" aria-live="polite"></section>
+
+<style>
+.sec{padding:70px 0}.sec.soft{background:var(--soft)}.sec.soft .btn.ghost{background:var(--card);box-shadow:var(--sh)}.btn{white-space:nowrap}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.sec-h p{margin:10px 0 0;color:var(--mute);max-width:36em}
+
+.pz{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--sh)}.pz span{font-size:13px;color:var(--mute);display:block;font-weight:600}.pz strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;letter-spacing:.07em;margin-top:2px;font-variant-numeric:tabular-nums}.pz em{font-style:normal;font-size:13px;color:var(--wine);font-weight:600}
+.pz.big{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf;border:1px solid rgb(201 162 74/.5)}.pz.big span,.pz.big em{color:#d8c48c}.pz.big strong{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}.pz.big strong{font-size:clamp(56px,11vw,100px)}
+.pz.empty strong{opacity:.25}.pz.fresh{animation:flash 1.8s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgb(201 162 74/.9)}100%{box-shadow:0 0 0 22px transparent}}
+.quintos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .p3{grid-column:1/-1}.quintos{grid-template-columns:repeat(2,minmax(0,1fr))}.pz strong{font-size:27px}}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
+.ped{background:var(--red);color:#f1e2b6}
+</style>
+<section class="sec" id="directo"><div class="wrap">
+  <div class="sec-h"><div><h2 id="boardTitle">Así irá el sorteo</h2><p id="boardSub">El martes 22 de diciembre, desde las 9:00, este tablero se actualiza solo. No hace falta recargar.</p></div><span class="pill ped" id="pedreaPill">Pedrea: 0 de 1.794</span></div>
+  <div class="board" id="board"></div>
+  <div class="meta"><span id="lastUpd">Sin datos todavía</span><span id="conn"></span></div>
+</div></section>
+
+<style>
+
+
+.saved .n{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:26px;letter-spacing:.07em}.saved small{display:block;color:var(--mute);font-size:13px}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:20px;color:var(--mute)}
+.saved li.empty-s{display:block;grid-column:1/-1;border:3px dashed var(--line);box-shadow:none;background:transparent;padding:28px;text-align:center;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#12432f,#0a2a20);color:#f4eedf;border:1px solid rgb(201 162 74/.45)}.tot strong{color:#ecd492}.tot strong{font-family:'Playfair Display',Georgia,serif;font-size:28px}
+</style>
+<section class="sec soft" id="mis-decimos"><div class="wrap">
+  <div class="sec-h"><div><h2>Mis décimos</h2><p>Guárdalos ahora y el día del sorteo se comprueban solos. Si alguno sale, te avisamos al momento.</p></div>
+    <div class="acts" style="margin:0"><button class="btn ghost" id="notifyBtn">Avísame</button><button class="btn red" id="checkAllBtn">Comprobar todos</button></div></div>
+  <ul class="saved" id="savedList"></ul>
+  <div id="savedTotal"></div>
+</div></section>
+
+<style>
+.promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.promos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="extras"><div class="wrap">
+  <div class="sec-h"><div><h2>Toque o no toque…</h2><p>…aquí tienes tres sitios que sí dan alegrías todo el año.</p></div></div>
+  <div class="promos" id="promoBand"></div>
+</div></section>
+
+<style>
+.prz{display:grid;gap:9px}.prz div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px;font-weight:500}
+.prz i{display:block;height:12px;border-radius:8px;background:var(--foil)}
+.prz b{font-family:'Playfair Display',Georgia,serif;font-size:17px;text-align:right;min-width:96px}
+@media(max-width:600px){.prz div{grid-template-columns:minmax(0,1fr) auto}.prz i{grid-column:1/-1;order:3}}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--sh)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section class="sec soft" id="premios"><div class="wrap">
+  <div class="sec-h"><div><h2>Lo que paga cada décimo de 20 €</h2><p>Los premios se suman: un número puede llevarse a la vez la centena, las dos últimas cifras y el reintegro. Si juegas menos, cobras la parte proporcional.</p></div></div>
+  <div class="prz" id="prizeBars"></div>
+  <div class="faq">
+    <details><summary>¿Cuánto se queda Hacienda?</summary><p>Los primeros 40.000 € de cada décimo están exentos. De lo que pase de esa cifra se retiene un 20 %. Del Gordo te quedan 328.000 €, del segundo 108.000 € y del tercero 48.000 €. El resto de premios se cobra entero.</p></details>
+    <details><summary>¿Dónde lo cobro?</summary><p>Menos de 2.000 € por décimo: en cualquier administración de lotería. A partir de 2.000 €: en los bancos colaboradores, con el décimo y tu DNI.</p></details>
+    <details><summary>¿Tengo prisa para cobrar?</summary><p>Tienes tres meses desde el día siguiente al sorteo. Mientras, guarda el décimo en un sitio seguro y hazle una foto por las dos caras.</p></details>
+    <details><summary>¿Es la web oficial?</summary><p>No. Pellizco es un comprobador independiente. Antes de celebrarlo a lo grande, confírmalo en la lista oficial de loteriasyapuestas.es.</p></details>
+  </div>
+</div></section>
+
+<style>
+footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--ink);font-weight:600}footer button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:18px;font-weight:700;z-index:60;max-width:calc(100% - 32px);box-shadow:var(--sh);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}.toast.on{transform:translate(-50%,0)}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh);display:none}.consent p{margin:0 0 12px;font-size:15px}.consent .acts{margin:0}
+dialog{border:0;border-radius:28px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 90px rgb(0 0 0/.35)}dialog::backdrop{background:rgb(5 20 15/.6);backdrop-filter:blur(4px)}
+.dlg{padding:24px;max-height:85vh;overflow:auto}.dlg h3{font-size:26px;margin-bottom:6px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
+/* bienvenida */
+#hello{max-width:440px;overflow:hidden}
+.hl-top{background:radial-gradient(400px 200px at 90% 0,rgb(201 162 74/.3),transparent 70%),linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf;padding:26px 24px 34px;text-align:center;position:relative}
+.hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
+.hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
+.hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
+.hl-steps li:nth-child(2){animation-delay:.12s}.hl-steps li:nth-child(3){animation-delay:.24s}
+.hl-steps svg{width:58px;height:58px}.hl-steps b{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:19px;display:block;line-height:1.15}.hl-steps span{font-size:14px;color:var(--mute)}
+.hl-go{padding:18px}.hl-go .btn{width:100%}
+</style>
+<footer><div class="wrap">
+  <div>© 2026 Pellizco · Comprobador independiente, no oficial. Resultados orientativos: confírmalos en loteriasyapuestas.es.</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap"><a id="fRebajon" href="#">Rebajón</a><a id="fZelaria" href="#">Hecho con cariño por Zelaria</a><button id="cookieBtn">Cookies</button></div>
+</div></footer>
+
+<div class="consent" id="consent" role="dialog" aria-label="Cookies">
+  <p>Usamos analítica para saber cuánta gente comprueba aquí sus décimos. Nada de publicidad personalizada. ¿Nos dejas?</p>
+  <div class="acts"><button class="btn red" id="cOk">Aceptar</button><button class="btn ghost" id="cNo">Solo lo necesario</button></div>
+</div>
+
+<dialog id="hello" aria-labelledby="helloT"><div class="hl-top"><h3 id="helloT">¡Así de fácil!</h3><p>Tres pasos y sabrás si te ha tocado.</p></div>
+  <ol class="hl-steps">
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6efe6"/><rect x="14" y="22" width="36" height="26" rx="7" fill="#0f3b2e"/><path d="M25 22l3-5h8l3 5z" fill="#0a2a20"/><circle cx="32" cy="35" r="8" fill="#f7f2e7"/><circle cx="32" cy="35" r="4.5" fill="#c9a24a"/></svg><div><b>1. Foto o número</b><span>Haz una foto al décimo o escribe sus 5 cifras.</span></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead2"/><circle cx="32" cy="32" r="16" fill="#b8913c"/><circle cx="32" cy="32" r="12" fill="#e6cd85"/><text x="32" y="38" font-family="Playfair Display,Georgia" font-weight="700" font-size="16" text-anchor="middle" fill="#5a4211">€</text></svg><div><b>2. ¿Cuánto juegas?</b><span>Décimo entero o tu participación. Nosotros hacemos las cuentas.</span></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2e2e4"/><path d="M24 20h16l-2 14a6 6 0 0 1-12 0z" fill="#7a1f2b"/><rect x="30.5" y="38" width="3" height="10" fill="#7a1f2b"/><rect x="25" y="47" width="14" height="3" rx="1.5" fill="#7a1f2b"/><path d="M46 14l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z" fill="#c9a24a"/></svg><div><b>3. ¡A celebrarlo!</b><span>Te lo decimos al momento. El día 22, en directo.</span></div></li>
+  </ol>
+  <div class="hl-go"><button class="btn red" id="helloGo">¡A por el Gordo!</button></div>
+</dialog>
+
+<dialog id="admin"><div class="dlg">
+  <h3>Panel del directo</h3>
+  <p class="mute" style="margin:0 0 14px;font-size:14px">Escribe los premios según los cantan. Centenas, aproximaciones, terminaciones y reintegro se calculan solos.</p>
+  <div id="adminLock">
+    <input id="adminPin" class="field" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN">
+    <div class="row"><button class="btn" id="adminEnter">Entrar</button><button class="btn ghost" id="adminClose1">Cerrar</button></div>
+  </div>
+  <div id="adminBody" hidden>
+    <span class="lbl">Estado</span>
+    <select id="aStatus" class="field"><option value="pre">Antes del sorteo</option><option value="live">En directo</option><option value="final">Finalizado</option></select>
+    <div class="grid2"><div><span class="lbl">Gordo</span><input id="a1" class="field" inputmode="numeric" maxlength="5"></div><div><span class="lbl">Segundo</span><input id="a2" class="field" inputmode="numeric" maxlength="5"></div></div>
+    <div class="grid2"><div><span class="lbl">Tercero</span><input id="a3" class="field" inputmode="numeric" maxlength="5"></div><div><span class="lbl">Cuartos</span><div class="grid2"><input id="a4a" class="field" inputmode="numeric" maxlength="5"><input id="a4b" class="field" inputmode="numeric" maxlength="5"></div></div></div>
+    <span class="lbl">Quintos</span><div class="grid4" id="a5"></div>
+    <span class="lbl">Pedrea (pega la tabla o la lista entera: se sacan los números solos)</span>
+    <textarea id="aPedrea" class="field"></textarea>
+    <span class="lbl">Clave de publicación</span>
+    <input id="aToken" class="field" type="password" placeholder="Clave del servidor" aria-label="Clave">
+    <div class="row"><button class="btn red" id="aPublish">Publicar para todos</button><button class="btn ghost" id="aLocal">Probar aquí</button></div>
+    <div class="row"><button class="btn ghost" id="aCopy">Copiar JSON</button><button class="btn ghost" id="adminClose2">Cerrar</button></div>
+    <p class="hint" id="aMsg"></p>
+  </div>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+/* ======================= CONFIGURACIÓN ======================= */
+const CONFIG={
+  SITE_URL:'https://zelariaoficial.github.io/pellizco/', // URL pública (para compartir)
+  RESULTS_URL:'resultados.json',  // JSON con los resultados, en el mismo sitio que la web
+  ADMIN_URL:'https://zelaria.app.n8n.cloud/webhook/pellizco/publicar', // flujo de n8n «Pellizco · Premios en directo»
+  ADMIN_PIN:'2212',               // PIN de la pantalla del panel (la seguridad real es el token del servidor)
+  GA4_ID:'',                      // p. ej. G-XXXXXXXXXX
+  PLAUSIBLE_DOMAIN:'',            // opcional, analítica sin cookies
+  DRAW_START:'2026-12-22T08:00:00Z', // 9:00 hora peninsular
+  DRAW_END:'2026-12-22T13:30:00Z',
+  REBAJON:'https://xn--rebajn-fxa.com',
+  REBAJON_GAME:'https://xn--rebajn-fxa.com/juego',
+  ZELARIA:'https://zelaria.es',
+  UTM_SOURCE:'pellizco',UTM_CAMPAIGN:'loteria_navidad_2026'
+};
+/* Formato de RESULTS_URL:
+{"status":"live","updatedAt":"2026-12-22T09:41:00+01:00","primero":"","segundo":"70048","tercero":"",
+ "cuartos":["78477"],"quintos":["23112","60649"],"pedrea":["00123","00456"]} */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>{const r=Math.round(v*100)/100;return r.toLocaleString('de-DE',{minimumFractionDigits:r%1?2:0,maximumFractionDigits:2})+' €'};
+const pad=n=>{const d=String(n).replace(/\D/g,'');return d?d.slice(-5).padStart(5,'0'):''};
+const START=Date.parse(CONFIG.DRAW_START),END=Date.parse(CONFIG.DRAW_END);
+const EMPTY={status:'',updatedAt:null,primero:'',segundo:'',tercero:'',cuartos:[],quintos:[],pedrea:[]};
+const DEMO={status:'final',updatedAt:'2025-12-22T13:39:00+01:00',primero:'79432',segundo:'70048',tercero:'90693',cuartos:['78477','25508'],quintos:['23112','60649','77715','25412','61366','94273','41716','18669'],pedrea:[]};
+
+let R={...EMPTY},PED=new Set(),demo=false,lastSig='',lastFetch=0,connOk=null;
+
+/* ======================= ANALÍTICA ======================= */
+const SID=Math.random().toString(36).slice(2,10);
+function track(name,p={}){
+  try{if(window.gtag)gtag('event',name,{...p,transport_type:'beacon'})}catch{}
+  try{if(window.plausible)plausible(name,{props:p})}catch{}
+  const st=LS.get('mht_stats',{});st[name]=(st[name]||0)+1;LS.set('mht_stats',st);
+}
+function loadGA(){
+  if(!CONFIG.GA4_ID||window.gtag)return;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',CONFIG.GA4_ID,{anonymize_ip:true});
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.GA4_ID;document.head.appendChild(s);
+}
+function loadPlausible(){
+  if(!CONFIG.PLAUSIBLE_DOMAIN)return;
+  window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
+  const s=document.createElement('script');s.defer=true;s.dataset.domain=CONFIG.PLAUSIBLE_DOMAIN;s.src='https://plausible.io/js/script.js';document.head.appendChild(s);
+}
+function out(brand,slot,variant){
+  const base=brand==='zelaria'?CONFIG.ZELARIA:brand==='juego'?CONFIG.REBAJON_GAME:CONFIG.REBAJON;
+  const u=new URL(base);
+  u.searchParams.set('utm_source',CONFIG.UTM_SOURCE);u.searchParams.set('utm_medium','referral');
+  u.searchParams.set('utm_campaign',CONFIG.UTM_CAMPAIGN);u.searchParams.set('utm_content',slot+'_'+variant);
+  return u.toString();
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-brand]');if(a)track('cta_click',{brand:a.dataset.brand,slot:a.dataset.slot,variant:a.dataset.variant})});
+
+/* ======================= PREMIOS ======================= */
+function calc(num){
+  const out=[],n=+num,add=(l,a)=>out.push({l,a}),eq=x=>x&&x===num;
+  if(eq(R.primero))add('El Gordo',400000);
+  if(eq(R.segundo))add('Segundo premio',125000);
+  if(eq(R.tercero))add('Tercer premio',50000);
+  R.cuartos.forEach(c=>eq(c)&&add('Cuarto premio',20000));
+  R.quintos.forEach(c=>eq(c)&&add('Quinto premio',6000));
+  if(PED.has(num))add('Pedrea',100);
+  const ap=(p,l,a)=>{if(!p)return;const v=+p;if(n===(v+1)%100000||n===(v+99999)%100000)add('Aproximación al '+l,a)};
+  ap(R.primero,'Gordo',2000);ap(R.segundo,'segundo',1250);ap(R.tercero,'tercero',960);
+  const ce=(p,l)=>{if(p&&p!==num&&p.slice(0,3)===num.slice(0,3))add('Centena del '+l,100)};
+  ce(R.primero,'Gordo');ce(R.segundo,'segundo');ce(R.tercero,'tercero');R.cuartos.forEach(c=>ce(c,'cuarto'));
+  const te=(p,l)=>{if(p&&p!==num&&p.slice(3)===num.slice(3))add('Dos últimas cifras del '+l,100)};
+  te(R.primero,'Gordo');te(R.segundo,'segundo');te(R.tercero,'tercero');
+  if(R.primero&&R.primero!==num&&R.primero.slice(4)===num.slice(4))add('Reintegro',20);
+  return out;
+}
+function anyPrize(){return !!(R.primero||R.segundo||R.tercero||R.cuartos.length||R.quintos.length||PED.size)}
+function phase(){
+  if(R.status==='final')return 'final';
+  if(R.status==='live')return 'live';
+  if(R.status==='pre')return Date.now()<START?'pre':'live';
+  if(anyPrize())return 'live';
+  return Date.now()<START?'pre':'live';
+}
+function evaluate(num,amount){
+  const items=calc(num),g=items.reduce((s,i)=>s+i.a,0),f=amount/20,gross=g*f,tax=g>40000?.2*(g-40000)*f:0,ph=phase();
+  let v;
+  if(items.length)v=g>=400000?'gordo':g>=6000?'big':g>=100?'mid':'small';
+  else v=ph==='final'?'lose':ph==='pre'?'pre':'pending';
+  return {num,amount,items:items.map(i=>({l:i.l,a:i.a*f})),gross,tax,net:gross-tax,v,win:items.length>0};
+}
+
+/* ======================= MENSAJES ======================= */
+const MSG={
+  pre:[
+    'Uy, qué impaciencia… me encanta. Pero los niños de San Ildefonso aún no han calentado la voz. Vuelve el martes 22 desde las 9:00 y te lo cuento al oído.',
+    'Tu {num} tiene buena pinta, no te voy a mentir. Pero hasta el 22 no suelto prenda. Guárdalo conmigo, que soy de fiar.',
+    '¿Comprobando antes del sorteo? Eso es tener fe, y la fe me pierde. Nos vemos el 22, que te guardo el sitio.',
+    'Shhh… el bombo todavía duerme la siesta. Déjame tu décimo y el martes te despierto con noticias.',
+    'Aún faltan {falta}. Lo tuyo es ansia viva, y lo respeto muchísimo.',
+    'Tu {num} y yo nos estamos conociendo. Pero nada serio hasta el día 22, ¿vale?',
+    'Todavía no hay premios, pero ya tienes algo: toda mi atención. Vuelve el 22 a partir de las 9.',
+    'Mientras esperas, un consejo: ensaya tu cara de sorpresa delante del espejo. Por si acaso.',
+    'Me halaga que vengas tan pronto. Pero lo bueno se hace esperar… unos {falta}, en concreto.',
+    'Ni yo sé todavía si te toca. Lo que sí sé es que tienes muy buen gusto eligiendo números.',
+    'El {num}… qué número tan elegante. Si yo fuera el bombo, me lo pensaría. Vuelve el 22.',
+    'Has llegado antes que los niños de San Ildefonso. Eso merece un aplauso, pero todavía no un premio.',
+    'Si quieres, te hago compañía mientras tanto. Pero cantar, lo que se dice cantar, no canto hasta el 22.',
+    'Ese décimo huele a suerte. O a turrón. Lo sabremos el martes 22.',
+    'Vas tan adelantado que el bombo aún está en el taller. Guárdalo y te aviso yo.',
+    'Paciencia, que el Gordo no se hace en un día. Se hace el 22, de 9 a 14, para ser exactos.',
+    'Me encanta tu optimismo. Apúntate el {num} aquí y el día 22 lo miramos juntos, con palomitas.',
+    'Aún no hay nada que celebrar… pero ve enfriando el cava, por si las moscas.',
+    '¿Sabes quién no sabe aún si le toca? Nadie. Estáis todos igual de emocionados. Vuelve el 22.',
+    'Primera regla del décimo: no se comprueba antes del sorteo. Segunda regla: guárdalo en Pellizco.'
+  ],
+  pending:[
+    'Tu {num} aún no ha salido… pero el bombo sigue girando. Te aviso en cuanto lo canten.',
+    'De momento, nada. Ni para ti ni para tu cuñado, que conste.',
+    'Sigue en juego. Respira, mira la tele y deja que yo vigile por ti.',
+    'Ni rastro todavía. Queda mucha mañana y muchísimas bolas.',
+    'Aún no, pero tampoco ha salido en contra. Eso, técnicamente, es esperanza.',
+    'Tranquilidad: el Gordo suele hacerse el interesante. Tu número sigue vivo.',
+    'Todavía no. Los niños están calentando la garganta para tu número, seguro.',
+    'Nada por ahora. Aprovecha para ir a por otro café, que esto va para rato.',
+    'Tu {num} está en el bombo dando vueltas como en una atracción de feria. Ya bajará.',
+    'Sin noticias. Pero las buenas noticias suelen llegar tarde y bien vestidas.',
+    'Aún en juego. Si te toca, que me pille con el confeti preparado.',
+    'De momento no. Vuelve en un ratito o guárdalo y te aviso yo, que no me canso.'
+  ],
+  small:[
+    '¡Reintegro! Recuperas tus {amount}. Técnicamente no has perdido, y hoy eso ya es ganar.',
+    'Te devuelven lo jugado. Es como si nada… salvo que ahora tienes décimo para el Niño.',
+    '¡Premio! Bueno, premio-premio no, pero tus {amount} vuelven a casa por Navidad.',
+    'Reintegro. No da para el cava, pero sí para otro décimo. Y la ilusión, gratis.',
+    'Ni ganas ni pierdes: empate técnico con el bombo. Hay revancha el 6 de enero.',
+    'Te devuelven tu dinero. El bombo es un caballero, al menos no se ha quedado con nada.',
+    '¡Recuperas lo jugado! Ahora puedes contar que «te tocó algo». Nadie tiene por qué saber cuánto.',
+    'Reintegro conseguido. El dinero ha salido de paseo y ha vuelto. Qué bonito.',
+    'Tus {amount} vuelven a casa como el turrón: puntuales y por Navidad.',
+    'No eres rico, pero tampoco más pobre. Eso, en diciembre, es casi un milagro.'
+  ],
+  mid:[
+    '¡Te han tocado {prize}! Ahora ya puedes comprar más cosas en Rebajón.com.',
+    '¡{prize} para ti! No da para jubilarse, pero con los chollos de Rebajón parecerá el doble.',
+    'Felicidades: oficialmente eres la persona con suerte del grupo de WhatsApp. Gasta con cabeza: Rebajón.',
+    '¡Pellizco! {prize} que no esperabas. Que no se te vayan en turrón: mira antes las ofertas de Rebajón.',
+    '¡Pedrea con brillo! Las piedrecitas también cuentan, y en Rebajón cunden más.',
+    '{prize} más rico que esta mañana. El primer capricho, a precio de rebaja: Rebajón.com.',
+    '¡Toma! {prize}. Esta noche pagas tú las croquetas, que lo sepas.',
+    '¡Premio! No es el Gordo, pero es un Gordito muy majo. Que te dure en Rebajón.',
+    '¡{prize}! Ya tienes excusa para invitar al café a toda la oficina. O no. Tú decides.',
+    'Enhorabuena: has ganado {prize} y el derecho a decir «yo ya lo sabía».',
+    '¡Pellizquito confirmado! Con lo que ahorras en Rebajón, esto se convierte en pellizco y medio.',
+    '¡{prize} al bolsillo! Mira a ver si llega para el roscón de Reyes… y para uno de chocolate también.',
+    'El bombo te ha guiñado un ojo: {prize}. Dale las gracias con un capricho rebajado.',
+    '¡Te ha tocado! Ahora entiendes por qué la abuela compra siempre el mismo número.',
+    '¡{prize}! Guárdalo, gástalo o enmárcalo. Bueno, enmarcarlo no, mejor cóbralo.',
+    'Premio para ti y alegría para todos. Que se note: ofertas de Navidad en Rebajón.',
+    '¡Tachán! {prize}. Ya puedes decir que este año la lotería te ha querido un poquito.',
+    'Has ganado {prize}. Recomendación del día: celebrarlo y no contárselo al cuñado hasta después del postre.',
+    '¡Premiado! Tu décimo acaba de pasar de papel a pequeño héroe.',
+    '¡{prize}! Esto pide bailar un poquito delante del móvil. Nadie te ve. Venga.'
+  ],
+  big:[
+    '¡{prize}! Respira. Bebe agua. No llames todavía a tu jefe.',
+    'Esto ya es otra cosa: {prize}. ¿Tienes un negocio en la cabeza? Zelaria te monta la web antes de que se acabe el turrón.',
+    'Con {prize} puedes tirarlo todo o invertirlo con cabeza. Votamos por lo segundo… y por Rebajón para los caprichos.',
+    '¡Enhorabuena! Hoy el bombo te ha mirado a los ojos. Guarda bien ese décimo.',
+    '¡{prize}! Primer paso: guarda el décimo. Segundo paso: grita. Tercer paso: vuelve a mirar que lo has guardado.',
+    '¡Madre mía! {prize}. Ahora eres oficialmente el primo favorito de toda la familia.',
+    '¡Premiazo! Haz una foto al décimo por las dos caras y luego ya, si eso, te desmayas.',
+    '¡{prize}! Este año los Reyes Magos van a tener que esforzarse para superar esto.',
+    'Has ganado {prize}. Si quieres darle una vuelta y montar algo propio, en Zelaria te echamos una mano.',
+    '¡Te ha tocado un premio de los buenos! Tranquilidad, sonrisa y décimo a buen recaudo.'
+  ],
+  gordo:[
+    '¡¡EL GORDO!! {prize} brutos. Vale, ahora sí: grita, llama a quien quieras… y guarda el décimo en la caja fuerte.',
+    'Ahora ya puedes comprar más cosas en Rebajón.com. Bueno, ahora casi puedes comprar Rebajón.',
+    '¡Te ha tocado el Gordo! Si montas un negocio, Zelaria lo automatiza para que trabajes lo justo y disfrutes lo demás.',
+    '¡¡EL GORDO!! Respira hondo. Otra vez. Y ahora sí: ¡que empiece la fiesta!',
+    '¡Gordo, Gordo, Gordo! Hoy brindas tú, mañana también y pasado ya veremos.',
+    '¡Lo tienes! El Gordo es tuyo. Te vas a hartar de salir en las noticias abriendo cava.',
+    '¡EL GORDO! Antes de nada: comprueba en la web oficial. Después: baila como si nadie te viera.',
+    '¡Felicidades, millonario de los de verdad! Sí, ya puedes pedir el turrón del caro.'
+  ],
+  lose:[
+    'Lo sentimos, el décimo no ha sido premiado, pero siempre puedes comprar en las rebajas de Rebajón.com.',
+    'No ha tocado. Pero tranquilidad: lo importante es la salud… y los descuentos de Rebajón.',
+    'Ni reintegro. El bombo y tú no os entendéis, pero en Rebajón aciertas seguro.',
+    'Tu décimo ha decidido no hacerte rico este año. Desagradecido. Que al menos te sonrían los precios en Rebajón.',
+    'Cero euros. Cifra redonda, eso sí. Para cifras bonitas, los descuentos de Rebajón.',
+    'Este año no. Pero hay un juego que se te va a dar mucho mejor: Clávalo, el juego de Rebajón.',
+    'Hoy no toca. Tampoco pasa nada: la ilusión la llevas disfrutando gratis desde octubre.',
+    'Sin suerte. Si tienes negocio, apuesta por algo que sí da premio todos los meses: una web de Zelaria.',
+    'Era 1 entre 100.000 y las matemáticas han hecho su trabajo. Rebajón también hace el suyo: precios más bajos.',
+    'Tu décimo se queda de recuerdo. Enmárcalo: con lo que ahorras en Rebajón te da para el marco.',
+    'Ni la pedrea. Ni una piedrecita. Pero el 6 de enero hay revancha con el Niño.',
+    'Sin premio. Míralo por el lado bueno: no tendrás que decidir con quién compartirlo.',
+    'El Gordo ha pasado de largo, pero las ofertas de Rebajón no pasan de largo nunca.',
+    'No ha habido suerte. Te mandamos un abrazo y un consejo: hoy, nada de comprar a precio completo.',
+    'Tu número y el bombo han tenido una cita, pero no ha habido química. Hay más números en el mar.',
+    'Esta vez no. Pero oye, qué bonito es el número. Eso no te lo quita nadie.',
+    'Sin premio. El lado bueno: sigues teniendo a tu gente. Y Rebajón, para invitarles a algo barato.',
+    'No ha tocado. Respira, come un polvorón y sigue con el siguiente décimo.',
+    'El bombo ha dicho que no. Pero nosotros te decimos que sí: a las ofertas de Rebajón.',
+    'Ni el reintegro ha querido saber nada. Qué bombo más tímido este año.',
+    'Hoy la suerte ha mirado para otro lado. Seguro que estaba distraída con tanto villancico.',
+    'Sin premio, pero con estilo. Has comprobado tu décimo como una auténtica estrella.',
+    'No toca. Pero piensa en todo lo que soñaste con él estos meses. Eso ya fue un regalo.',
+    'Esta vez no ha sido. El año que viene, mismo número, misma ilusión y más turrón.',
+    'No ha salido. Pero dicen que quien no tiene suerte en la lotería la tiene en los chollos. Compruébalo en Rebajón.',
+    'Tu décimo se ha quedado a las puertas. Muy a las puertas. Bueno, en la calle, pero con dignidad.',
+    'Ni un euro, pero un montón de cariño de nuestra parte. Y un juego para resarcirte: Clávalo',
+    'Hoy no te ha tocado a ti. Le ha tocado a otro… que seguro que también se lo merecía. Qué majos somos.',
+    'Sin premio. Consuelo oficial de Pellizco: un 10 % de alegría extra en cada chollo de Rebajón.',
+    'No ha sonado la flauta. Pero sí suenan los villancicos, que también está bien.',
+    'Tu décimo ha jugado bien, pero el bombo tenía otros planes. Aplausos igualmente.',
+    'Se acabó la emoción con este número. Venga, que todavía te quedan más por mirar, ¿no?',
+    'Nada por aquí, nada por allá. Truco de magia: entra en Rebajón y haz aparecer descuentos.',
+    'Lo sentimos mucho. Bueno, un poco. Bueno, lo justo para recomendarte las rebajas de Rebajón.',
+    'Sin premio. Si te sirve de consuelo, nosotros tampoco. Pero aquí seguimos, sonriendo.'
+  ]
+};
+const STREAK={3:'Tres décimos. Vas calentando el dedo.',5:'Cinco. Esto ya es un hobby.',10:'Diez décimos. Eres la administración de lotería de tu familia.',15:'Quince. Tu móvil ya huele a décimo.',20:'Veinte. A estas alturas el bombo te tiene respeto.',30:'Treinta. ¿Seguro que no trabajas en el Teatro Real?',50:'Cincuenta. Medalla de oro al décimo comprobado.',75:'Setenta y cinco. Que alguien le traiga un café a esta persona.',100:'Cien. Leyenda viva de Pellizco.'};
+const LOSERUN={3:'Tres sin premio seguidos. Estadísticamente, el siguiente… también puede ser. Pero te acompaño.',5:'Cinco seguidos sin nada. El bombo te está poniendo a prueba.',7:'Siete sin premio. Esto ya no es mala suerte, es carácter.',10:'Diez sin premio. Te mereces un descuento, y sabemos dónde hay muchos.',15:'Quince sin premio. Para ti, el premio a la constancia. Es simbólico, pero con cariño.'};
+const WINRUN={2:'¡Dos premios seguidos! Vas lanzado.',3:'¡Tres seguidos! ¿Tú tienes un trébol en el bolsillo?'};
+const LOADING=['Girando el bombo…','Preguntando a los niños de San Ildefonso…','Buscando tu número entre 100.000…','Afinando villancicos…','Contando bolitas…','Echándole un ojo al bombo…','Calentando el confeti…'];
+const bags={};
+function pick(cat){if(!bags[cat]||!bags[cat].length){bags[cat]=MSG[cat].map((_,i)=>i).sort(()=>Math.random()-.5)}return MSG[cat][bags[cat].pop()]}
+function fill(t,o){return t.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'')}
+function falta(){const d=Math.max(0,START-Date.now()),dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5);return dd?`${dd} día${dd>1?'s':''} y ${h} h`:`${h} h y ${Math.floor(d%36e5/6e4)} min`}
+
+/* ======================= PROMOS ======================= */
+const ICON={rebajon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',juego:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12" r="1"/></svg>',zelaria:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>'};
+const NAME={rebajon:'Rebajón',juego:'Clávalo',zelaria:'Zelaria'};
+const PROMO={
+  rebajon_pre:{b:'rebajon',k:'Mientras esperas al 22',t:'Las ofertas no esperan al sorteo.',p:'Chollos y cupones revisados a diario. Aquí toca siempre algo.',c:'Ver ofertas'},
+  rebajon_win:{b:'rebajon',k:'Para estrenar tu premio',t:'Haz que el premio cunda el doble.',p:'Las mejores rebajas del día, juntas. Tu premio te lo agradecerá.',c:'Estrenar el premio'},
+  rebajon_lose:{b:'rebajon',k:'Premio de consolación',t:'Ganar no ha podido ser. Ahorrar, sí.',p:'Descuentos de verdad en lo que ibas a comprar igualmente. Venganza dulce.',c:'Ver las rebajas'},
+  juego:{b:'juego',k:'Aquí sí aciertas',t:'Adivina el precio. Aquí sí aciertas.',p:'Un juego rápido de adivinar precios de productos reales. Bastante más fácil que el Gordo.',c:'Jugar gratis'},
+  zelaria:{b:'zelaria',k:'¿Tienes un negocio?',t:'Lo que da premio todos los días es una buena web.',p:'Webs y automatizaciones con IA para negocios. Sin bombo: con clientes.',c:'Conocer Zelaria'},
+  zelaria_big:{b:'zelaria',k:'Si el premio te da ideas',t:'Monta tu negocio con la web hecha.',p:'Diseñamos tu web y automatizamos lo aburrido para que tú solo vendas.',c:'Hablar con Zelaria'}
+};
+const SLOTS={pre:['rebajon_pre','juego','zelaria'],pending:['juego','rebajon_pre','zelaria'],lose:['rebajon_lose','juego','zelaria','rebajon_lose'],small:['rebajon_win','juego','zelaria'],mid:['rebajon_win','zelaria','rebajon_win'],big:['zelaria_big','rebajon_win'],gordo:['zelaria_big','rebajon_win']};
+let promoTurn=0;
+function promoHTML(key,slot){
+  const p=PROMO[key];track('cta_view',{brand:p.b,slot,variant:key});
+  return `<a class="promo ${p.b}" href="${esc(out(p.b,slot,key))}" target="_blank" rel="noopener" data-brand="${p.b}" data-slot="${slot}" data-variant="${key}"><span class="glow"></span><div><span class="mark">${ICON[p.b]}${NAME[p.b]}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><small>${esc(p.k)}</small></div><span class="go">${esc(p.c)} →</span></a>`;
+}
+$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTML(k,'band')).join('');
+$('#fRebajon').href=out('rebajon','footer','link');$('#fRebajon').dataset.brand='rebajon';$('#fRebajon').dataset.slot='footer';$('#fRebajon').dataset.variant='link';$('#fRebajon').target='_blank';
+$('#fZelaria').href=out('zelaria','footer','link');$('#fZelaria').dataset.brand='zelaria';$('#fZelaria').dataset.slot='footer';$('#fZelaria').dataset.variant='link';$('#fZelaria').target='_blank';
+
+/* ======================= COMPROBAR ======================= */
+let S={count:LS.get('mht_count',0),loseRun:0,winRun:0};
+const AMOUNTS=[20,10,5,4,3,2,1,200];
+let amount=20;
+$('#amountChips').innerHTML=AMOUNTS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${a===20}">${a===200?'Billete 200 €':a===20?'Décimo 20 €':a+' €'}</button>`).join('')+'<button type="button" class="chip" data-a="x" aria-pressed="false">Otra</button>';
+$('#bulkAmount').innerHTML=AMOUNTS.map(a=>`<option value="${a}">${a===20?'Décimo (20 €)':a===200?'Billete (200 €)':a+' €'}</option>`).join('');
+$('#amountChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#amountChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const o=$('#amountOther');if(b.dataset.a==='x'){o.style.display='block';o.focus()}else{o.style.display='none';amount=+b.dataset.a}});
+$('#amountOther').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(v>0)amount=v});
+const HINT=['Toca aquí y escribe tus 5 cifras','Una… ¡empezamos bien!','Dos. Esto promete.','Tres. Ya huele a turrón.','¡Una más y lo tienes!','¡Listo! Dale a comprobar'];
+function slots(){const v=$('#numInput').value,w=$('#numWrap');w.querySelectorAll('.slot').forEach((s,i)=>{const d=v[i]||'';if(s.textContent!==d){s.textContent=d;s.classList.toggle('on',!!d);if(d){s.style.animation='none';s.offsetWidth;s.style.animation=''}}s.classList.toggle('next',i===v.length)});w.classList.toggle('full',v.length===5);$('#numHint').textContent=HINT[v.length]}
+$('#numInput').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);slots()});
+slots();
+
+function check(list,method){
+  const res=list.map(t=>({...evaluate(t.num,t.amount),label:t.label||''}));
+  const prev=S.count;S.count+=res.length;LS.set('mht_count',S.count);
+  res.forEach(r=>{track('ticket_check',{method,verdict:r.v,prize:Math.round(r.gross),amount:r.amount});if(r.v==='lose'){S.loseRun++;S.winRun=0}else if(r.win){S.loseRun=0;S.winRun++}});
+  let milestone='';for(const k of Object.keys(STREAK).map(Number))if(prev<k&&S.count>=k)milestone=STREAK[k];
+  if(!milestone&&LOSERUN[S.loseRun])milestone=LOSERUN[S.loseRun];
+  if(!milestone&&WINRUN[S.winRun])milestone=WINRUN[S.winRun];
+  suspense(()=>render(res,milestone));
+}
+function overall(res){
+  const order=['gordo','big','mid','small','pending','pre','lose'];
+  return order.find(o=>res.some(r=>r.v===o))||'lose';
+}
+function render(res,milestone){
+  const v=overall(res),one=res.length===1?res[0]:null,win=res.some(r=>r.win);
+  const total=res.reduce((s,r)=>s+r.net,0),gross=res.reduce((s,r)=>s+r.gross,0),spent=res.reduce((s,r)=>s+r.amount,0);
+  const msg=esc(fill(pick(v),{num:one?one.num:'número',prize:eur(gross),amount:eur(one?one.amount:spent),falta:falta()}));
+  const label={gordo:'¡EL GORDO!',big:'¡Premiazo!',mid:'¡Premiado!',small:'Reintegro',pending:'Aún en juego',pre:'Todavía no hay sorteo',lose:'Esta vez no'}[v];
+  let body='';
+  if(one){
+    body=`<div class="v-num num">${one.num}</div>${one.label?`<div class="mute">${esc(one.label)} · ${eur(one.amount)} jugados</div>`:`<div class="mute">${eur(one.amount)} jugados</div>`}`;
+    if(win)body+=`<div class="v-amt num" id="countUp" data-to="${gross}">${eur(0)}</div><div class="v-net">${one.tax?`Te quedan ${eur(one.net)} después de Hacienda`:'Sin retención: lo cobras entero'}</div><ul class="brk">${one.items.map(i=>`<li><span>${esc(i.l)}</span><b class="num">${eur(i.a)}</b></li>`).join('')}</ul>`;
+  }else{
+    const winners=res.filter(r=>r.win).length;
+    body=`<div class="sum"><div><strong class="num">${res.length}</strong><span>décimos</span></div><div><strong class="num">${winners}</strong><span>con premio</span></div><div><strong class="num">${eur(total)}</strong><span>netos</span></div></div>`;
+    if(phase()==='final')body+=`<p class="mute" style="margin:12px 0 0;font-size:14px">Has jugado ${eur(spent)} y recuperas ${eur(total)}. Balance: <b style="color:${total-spent>=0?'var(--green)':'var(--red)'}">${total-spent>=0?'+':''}${eur(total-spent)}</b></p>`;
+    body+=`<ul class="multi">${res.sort((a,b)=>b.gross-a.gross).map(r=>`<li><span class="n num">${r.num}</span><span><small>${esc(r.label||eur(r.amount)+' jugados')}</small>${r.win?esc(r.items.map(i=>i.l).join(' + ')):''}</span><span class="tag ${r.win?'w':r.v==='pre'||r.v==='pending'?'p':''}">${r.win?eur(r.net):r.v==='pre'?'Antes del sorteo':r.v==='pending'?'En juego':'Sin premio'}</span></li>`).join('')}</ul>`;
+  }
+  const slots=SLOTS[v],key=slots[promoTurn++%slots.length];
+  const cls=win?'win':v;
+  $('#resultado').innerHTML=`<div class="res"><div class="card verdict ${cls}"><div class="v-top"><span class="v-label">${label}</span>${face(v)}</div>${body}<p class="v-msg">${msg}</p>
+    ${milestone||S.count>1?`<div class="streak"><span>Llevas <b class="num">${S.count}</b> décimo${S.count>1?'s':''} comprobado${S.count>1?'s':''}</span>${milestone?`<span class="badge">${esc(milestone)}</span>`:''}</div>`:''}
+    <div class="acts"><button class="btn red" id="againBtn">${pick('again')}</button>${v==='pre'||v==='pending'?'<button class="btn ghost" id="keepBtn">Guardar y avisarme</button>':''}<button class="btn ghost" id="shareBtn">Compartir</button></div></div>
+    ${promoHTML(key,'result_'+v)}</div>`;
+  
+  $('#againBtn').onclick=()=>{$('#comprobar').scrollIntoView({block:'center'});setTab('manual');const n=$('#numInput');n.value='';slots();n.focus()};
+  const kb=$('#keepBtn');if(kb)kb.onclick=()=>{res.forEach(r=>addSaved(r.num,r.amount,r.label));toast('¡Guardado! Te aviso en cuanto el bombo diga algo.');askNotify()};
+  $('#shareBtn').onclick=()=>share(win?`¡Me han tocado ${eur(gross)} en la Lotería de Navidad! 🎉`:'Ya he comprobado mis décimos de Navidad con Pellizco. ¿Y tú?');
+  if(win){countUp();confetti(gross>=6000?320:gross>=100?160:70)}
+}
+function countUp(){const el=$('#countUp');if(!el)return;const to=+el.dataset.to,t0=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1100;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=eur(Math.round(to*e*100)/100);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+$('#pane-manual').addEventListener('submit',e=>{
+  e.preventDefault();const n=pad($('#numInput').value);
+  if(!n){toast('Psst… falta el número. Sin número no hay magia.');const w=$('#numWrap');w.classList.remove('shake');w.offsetWidth;w.classList.add('shake');$('#numInput').focus();return}
+  $('#numInput').value=n;slots();check([{num:n,amount,label:$('#labelInput').value.trim()}],'manual');$('#labelInput').value='';
+});
+$('#saveBtn').onclick=()=>{const n=pad($('#numInput').value);if(!n){toast('¿Guardar qué? Escribe antes el número, pillín.');return}addSaved(n,amount,$('#labelInput').value.trim());$('#numInput').value='';slots();$('#labelInput').value='';toast('¡Guardado! El '+n+' ya está a buen recaudo conmigo.');track('ticket_save',{method:'manual'})};
+const parseNums=t=>[...new Set((t.match(/\b\d{4,5}\b/g)||[]).map(pad))];
+$('#bulkCheck').onclick=()=>{const ns=parseNums($('#bulkInput').value),a=+$('#bulkAmount').value;if(!ns.length){toast('No veo números de 5 cifras por aquí. ¿Seguro que no es la lista de la compra?');return}check(ns.map(num=>({num,amount:a})),'bulk')};
+$('#bulkSave').onclick=()=>{const ns=parseNums($('#bulkInput').value),a=+$('#bulkAmount').value;ns.forEach(n=>addSaved(n,a,''));if(ns.length){toast('¡'+ns.length+' décimos guardados! Menuda colección.');track('ticket_save',{method:'bulk',n:ns.length})}};
+
+function setTab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t)}
+$$('.tabs button').forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);track('tab',{tab:b.dataset.tab})});
+
+/* ======================= FOTO (OCR en el navegador) ======================= */
+let worker=null,photos=[];
+function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function getWorker(){if(worker)return worker;await loadTess();worker=await Tesseract.createWorker('eng');return worker}
+function prep(img){const sc=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=.3*p[i]+.59*p[i+1]+.11*p[i+2];g=g>150?255:g<90?0:(g-90)*4.25;p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);return c}
+function candidates(text){const c={};const add=s=>{if(s.length===5)c[s]=(c[s]||0)+1};(text.match(/\d{5}/g)||[]).forEach(add);(text.match(/\d(?:[ .]?\d){4}/g)||[]).forEach(s=>add(s.replace(/\D/g,'')));return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).slice(0,6)}
+function detectAmount(text){const m=text.match(/juega[^\d]{0,20}(\d{1,3})[,.]?(\d{2})?/i);if(m){const v=parseFloat(m[1]+'.'+(m[2]||'0'));if(v>0&&v<=200)return v}return 20}
+function renderPhotos(){
+  $('#photoList').innerHTML=photos.map((p,i)=>`<div class="ph"><img src="${p.url}" alt="Foto ${i+1}"><div><small>${esc(p.msg)}</small>${p.prog<1?`<div class="bar"><i style="width:${Math.round(p.prog*100)}%"></i></div>`:''}
+  <div class="chips">${p.cands.map(c=>`<button type="button" class="chip num" data-i="${i}" data-c="${c}" aria-pressed="${p.sel.includes(c)}">${c}</button>`).join('')}<input inputmode="numeric" maxlength="5" placeholder="Escribir" data-i="${i}" class="phin" aria-label="Número a mano"></div>
+  <small style="margin:8px 0 0">Importe: <select data-i="${i}" class="pha" aria-label="Importe">${AMOUNTS.map(a=>`<option ${a===p.amount?'selected':''}>${a}</option>`).join('')}</select> €</small></div></div>`).join('');
+  $('#photoActions').hidden=!photos.length;
+}
+$('#photoList').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const p=photos[b.dataset.i],c=b.dataset.c;p.sel=p.sel.includes(c)?p.sel.filter(x=>x!==c):[...p.sel,c];b.setAttribute('aria-pressed',p.sel.includes(c))});
+$('#photoList').addEventListener('change',e=>{const i=e.target.dataset.i;if(e.target.classList.contains('pha'))photos[i].amount=+e.target.value;if(e.target.classList.contains('phin')){const n=pad(e.target.value);if(n){photos[i].cands.unshift(n);photos[i].sel.push(n);renderPhotos()}}});
+async function handleFiles(files){
+  const list=[...files].filter(f=>f.type.startsWith('image/'));if(!list.length)return;
+  track('ocr_upload',{n:list.length});
+  for(const f of list)photos.push({url:URL.createObjectURL(f),file:f,msg:'Mirando el décimo con lupa…',prog:0,cands:[],sel:[],amount:20});
+  renderPhotos();
+  for(const p of photos.filter(p=>p.prog===0)){
+    try{
+      const img=await createImageBitmap(p.file),w=await getWorker();
+      p.prog=.3;renderPhotos();
+      const {data:{text}}=await w.recognize(prep(img));
+      p.cands=candidates(text);p.sel=p.cands.slice(0,1);p.amount=detectAmount(text);p.prog=1;
+      p.msg=p.cands.length?'¡Te pillé! Toca el número correcto (puedes marcar varios)':'Uy, este décimo es tímido. Escríbelo aquí abajo:';
+      track('ocr_result',{found:p.cands.length});
+    }catch(err){p.prog=1;p.msg='La foto me ha salido borrosa (o yo sin gafas). Escribe el número:'}
+    renderPhotos();
+  }
+}
+$('#fileInput').addEventListener('change',e=>{handleFiles(e.target.files);e.target.value=''});
+const drop=$('#drop');['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+$('#photoCheck').onclick=()=>{const l=photos.flatMap(p=>p.sel.map(num=>({num,amount:p.amount})));if(!l.length){toast('Marca al menos un número, que leer mentes aún no sé.');return}check(l,'photo')};
+
+/* ======================= MIS DÉCIMOS ======================= */
+let saved=LS.get('mht_saved',[]);
+function addSaved(num,amount,label){if(saved.some(s=>s.num===num&&s.amount===amount&&s.label===label))return;saved.push({id:Date.now()+Math.random(),num,amount,label});LS.set('mht_saved',saved);renderSaved()}
+function renderSaved(){
+  if(!saved.length){$('#savedList').innerHTML='<li class="empty-s">Aquí no hay ni un décimo… todavía. Escribe un número arriba, pulsa «Guardar» y yo te lo vigilo el día 22.</li>';$('#savedTotal').innerHTML='';return}
+  const ev=saved.map(s=>({...s,r:evaluate(s.num,s.amount)}));
+  $('#savedList').innerHTML=ev.map(s=>`<li><div><span class="n num">${s.num}</span><small>${esc(s.label||'Sin nombre')} · ${eur(s.amount)}</small></div><span class="tag ${s.r.win?'w':s.r.v==='lose'?'':'p'}">${s.r.win?eur(s.r.net):s.r.v==='pre'?'Esperando al 22':s.r.v==='pending'?'En juego':'Sin premio'}</span><button class="x" data-id="${s.id}" aria-label="Quitar ${s.num}">×</button></li>`).join('');
+  const t=ev.reduce((a,s)=>a+s.r.net,0),sp=ev.reduce((a,s)=>a+s.amount,0);
+  $('#savedTotal').innerHTML=`<div class="tot"><span>${saved.length} décimo${saved.length>1?'s':''} · ${eur(sp)} jugados</span><strong class="num">${phase()==='pre'?'Suerte el día 22':eur(t)+' netos'}</strong></div>`;
+}
+$('#savedList').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;saved=saved.filter(s=>String(s.id)!==b.dataset.id);LS.set('mht_saved',saved);renderSaved()});
+$('#checkAllBtn').onclick=()=>{if(!saved.length){toast('Aún no hay décimos guardados. La lista está más vacía que la nevera el día 26.');return}check(saved.map(s=>({num:s.num,amount:s.amount,label:s.label})),'saved')};
+function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(p=>track('notify_perm',{p}))}catch{}}
+$('#notifyBtn').onclick=()=>{try{if(!('Notification' in window)){toast('Tu navegador es tímido y no deja avisos. Deja esta pestaña abierta y te aviso aquí.');return}Notification.requestPermission().then(p=>toast(p==='granted'?'¡Hecho! Si toca, serás la primera persona en saberlo.':'Sin permiso no puedo avisarte fuera, pero si dejas la pestaña abierta te aviso aquí.'))}catch{toast('Deja esta pestaña abierta y te aviso aquí mismo.')}};
+function notify(msg){toast(msg,6000);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch{}try{if(Notification.permission==='granted')new Notification('Pellizco',{body:msg})}catch{}}
+
+/* ======================= RESULTADOS EN DIRECTO ======================= */
+function normalize(j){
+  const a=x=>(Array.isArray(x)?x:[]).map(pad).filter(Boolean);
+  return {status:['pre','live','final'].includes(j.status)?j.status:'',updatedAt:j.updatedAt||new Date().toISOString(),primero:pad(j.primero||''),segundo:pad(j.segundo||''),tercero:pad(j.tercero||''),cuartos:a(j.cuartos).slice(0,2),quintos:a(j.quintos).slice(0,8),pedrea:a(j.pedrea)};
+}
+function apply(next,silent){
+  const before=new Map(saved.map(s=>[s.id,evaluate(s.num,s.amount).gross]));
+  const old={...R};R=next;PED=new Set(R.pedrea);lastFetch=Date.now();
+  const sig=JSON.stringify([R.status,R.primero,R.segundo,R.tercero,R.cuartos,R.quintos,R.pedrea.length]);
+  if(sig===lastSig){renderMeta();return}
+  lastSig=sig;renderBoard(old);renderSaved();renderStatus();
+  if(!silent)saved.forEach(s=>{const g=evaluate(s.num,s.amount).gross;if(g>(before.get(s.id)||0))notify(`¡Alerta de alegría! Tu ${s.num}${s.label?' ('+s.label+')':''} tiene premio: ${eur(g*s.amount/20)}`)});
+}
+function renderStatus(){
+  const ph=phase(),pill=$('#statusPill');pill.className='pill '+(ph==='live'?'live':ph==='final'?'final':'');
+  $('#statusTxt').textContent=ph==='live'?'En directo':ph==='final'?'Sorteo terminado':'Antes del sorteo';
+  $('#boardTitle').textContent=ph==='final'?'¡Ya están todos los premios!':ph==='live'?'En directo desde el Teatro Real':'Así irá el sorteo';
+  $('#boardSub').textContent=ph==='final'?'Se acabó el sorteo. Hora de comprobar, celebrar… o comer polvorones.':ph==='live'?'Se actualiza solo. Tú a lo tuyo, que si sale uno de tus décimos te avisamos.':'El martes 22 de diciembre, desde las 9:00, este tablero se actualiza solo. No hace falta recargar.';
+  renderCountdown();
+}
+function box(lbl,num,prize,cls,isNew){return `<div class="pz ${cls||''} ${num?'':'empty'} ${isNew?'fresh':''}"><div><span>${lbl}</span><strong>${num||'·····'}</strong></div><em>${prize}</em></div>`}
+function renderBoard(old={}){
+  const nw=(k,v)=>v&&!(Array.isArray(old[k])?old[k].includes(v):old[k]===v)&&lastSig;
+  const q=[...R.quintos,...Array(8).fill('')].slice(0,8),c=[...R.cuartos,'',''].slice(0,2);
+  $('#board').innerHTML=box('El Gordo · 400.000 € al décimo',R.primero,'4.000.000 € la serie','big',nw('primero',R.primero))
+    +box('Segundo premio',R.segundo,'125.000 €','',nw('segundo',R.segundo))+box('Tercer premio',R.tercero,'50.000 €','p3',nw('tercero',R.tercero))
+    +c.map(n=>box('Cuarto premio',n,'20.000 €','',nw('cuartos',n))).join('')
+    +`<div class="quintos">${q.map(n=>box('Quinto premio',n,'6.000 €','',nw('quintos',n))).join('')}</div>`;
+  $('#pedreaPill').textContent=`Pedrea: ${PED.size.toLocaleString('de-DE')} de 1.794`;
+  renderMeta();
+}
+function renderMeta(){
+  if(!R.updatedAt){$('#lastUpd').textContent='Los niños de San Ildefonso aún no han empezado a cantar';return}
+  const s=Math.round((Date.now()-lastFetch)/1000);
+  $('#lastUpd').textContent=`Actualizado ${demo?'(demo)':s<5?'ahora mismo':'hace '+s+' s'} · ${new Date(R.updatedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`;
+  $('#conn').textContent=connOk===false?'Buscando señal del Teatro Real…':'';
+}
+async function poll(){
+  if(!CONFIG.RESULTS_URL||demo)return;
+  try{const r=await fetch(CONFIG.RESULTS_URL+(CONFIG.RESULTS_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;apply(normalize(await r.json()));connOk=true}catch{connOk=Date.now()>START-6e5?false:null;renderMeta()}
+}
+function schedule(){const now=Date.now(),hot=now>START-6e5&&now<END+36e5;setTimeout(async()=>{await poll();schedule()},hot?10000:60000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+
+/* ======================= CUENTA ATRÁS ======================= */
+function renderCountdown(){
+  const ph=phase(),el=$('#countdown');
+  if(ph!=='pre'){el.innerHTML=ph==='live'?`<div style="min-width:auto;padding:12px 16px"><strong style="font-size:22px">● ¡En directo!</strong><span>Comprueba mientras cantan</span></div>`:`<div style="min-width:auto;padding:12px 16px"><strong style="font-size:22px">¡Ya hay premios!</strong><span>Comprueba todos tus décimos</span></div>`;return}
+  const d=Math.max(0,START-Date.now()),u=[[Math.floor(d/864e5),'días'],[Math.floor(d%864e5/36e5),'horas'],[Math.floor(d%36e5/6e4),'min'],[Math.floor(d%6e4/1e3),'seg']];
+  el.innerHTML=u.map(([v,l])=>`<div><strong class="num">${String(v).padStart(2,'0')}</strong><span>${l}</span></div>`).join('');
+}
+setInterval(()=>{if(phase()==='pre')renderCountdown();renderMeta();if(phase()==='pre'&&Date.now()>=START)renderStatus()},1000);
+
+
+MSG.again=['Comprobar otro','¡Venga, otro!','Otro, que me vengo arriba','A por el próximo','Uno más y lo dejo','Otro, por favor'];
+const FACE_OLD={win:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc531"/><path d="M18 26c2-4 8-4 10 0M36 26c2-4 8-4 10 0" stroke="#5a1a00" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 36c3 10 27 10 30 0z" fill="#5a1a00"/><path d="M22 40c5 4 15 4 20 0" stroke="#fff" stroke-width="3" fill="none"/></svg>',
+ lose:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffe0b8"/><circle cx="23" cy="27" r="3.5" fill="#5a2a1a"/><path d="M37 27c2-2 6-2 8 0" stroke="#5a2a1a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M22 42c6-3 14-3 20 2" stroke="#5a2a1a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+ wait:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffe9a8"/><circle cx="23" cy="28" r="3.5" fill="#7a4b00"/><circle cx="41" cy="28" r="3.5" fill="#7a4b00"/><circle cx="32" cy="43" r="5" fill="#7a4b00"/><path d="M48 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e4002b"/></svg>'};
+const FACE={win:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#c9a24a"/><circle cx="32" cy="32" r="25" fill="#0f3b2e"/><path d="M32 14l4.6 10.6 11.4 1-8.7 7.5 2.7 11.2L32 38.4l-10 5.9 2.7-11.2-8.7-7.5 11.4-1z" fill="#e6cd85"/></svg>',lose:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#efe6d2"/><g stroke="#6b6a5c" stroke-width="2.6" stroke-linecap="round"><path d="M32 16v32M18 24l28 16M18 40l28-16"/><path d="M28 18l4 4 4-4M28 46l4-4 4 4"/></g></svg>',wait:'<svg class="v-emo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6efe6"/><path d="M22 16h20M22 48h20M24 16c0 10 16 10 16 16s-16 6-16 16M40 16c0 10-16 10-16 16s16 6 16 16" stroke="#1f6b4a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 44h10l-5-5z" fill="#c9a24a"/></svg>'};
+function face(v){return ['gordo','big','mid','small'].includes(v)?FACE.win:v==='lose'?FACE.lose:FACE.wait}
+function suspense(done){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
+  $('#resultado').innerHTML=`<div class="card spin"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="sg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3df9f"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#sg)"/><circle cx="32" cy="32" r="21" fill="#0f3b2e"/><text x="32" y="40" font-family="Playfair Display,Georgia" font-weight="700" font-size="20" text-anchor="middle" fill="#e6cd85">${Math.random()*10|0}</text></svg><p>${esc(LOADING[Math.random()*LOADING.length|0])}</p></div>`;
+  $('#resultado').scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(done,750);
+}
+/* ======================= BIENVENIDA ======================= */
+const hello=$('#hello');
+function openHello(){try{hello.showModal()}catch{hello.setAttribute('open','')}track('howto_open',{})}
+$('#helloGo').onclick=()=>{hello.close();LS.set('mht_hello',1);$('#numInput').focus();track('howto_done',{})};
+hello.addEventListener('click',e=>{if(e.target===hello){hello.close();LS.set('mht_hello',1)}});
+$('#howBtn').onclick=openHello;
+if(!LS.get('mht_hello',0)&&!location.hash.includes('admin'))setTimeout(openHello,700);
+
+/* ======================= PREMIOS (barras) ======================= */
+const PZ=[['El Gordo',400000],['Segundo premio',125000],['Tercer premio',50000],['Cuarto premio (2)',20000],['Quinto premio (8)',6000],['Aproximación al Gordo',2000],['Aproximación al segundo',1250],['Aproximación al tercero',960],['Pedrea (1.794)',100],['Centenas',100],['Dos últimas cifras',100],['Reintegro',20]];
+$('#prizeBars').innerHTML=PZ.map(([l,a])=>`<div><span>${l}</span><i style="width:${Math.max(2,Math.sqrt(a/400000)*100)}%"></i><b>${eur(a)}</b></div>`).join('');
+
+/* ======================= ADMIN ======================= */
+$('#a5').innerHTML=Array.from({length:8},(_,i)=>`<input id="a5${i}" class="field" inputmode="numeric" maxlength="5" aria-label="Quinto ${i+1}">`).join('');
+const dlg=$('#admin');
+function openAdmin(){try{dlg.showModal()}catch{dlg.setAttribute('open','')}fillAdmin()}
+function fillAdmin(){$('#aStatus').value=R.status||phase();$('#a1').value=R.primero;$('#a2').value=R.segundo;$('#a3').value=R.tercero;$('#a4a').value=R.cuartos[0]||'';$('#a4b').value=R.cuartos[1]||'';for(let i=0;i<8;i++)$('#a5'+i).value=R.quintos[i]||'';$('#aPedrea').value=R.pedrea.join(' ')}
+function readAdmin(){const v=id=>pad($(id).value);return normalize({status:$('#aStatus').value,updatedAt:new Date().toISOString(),primero:v('#a1'),segundo:v('#a2'),tercero:v('#a3'),cuartos:[v('#a4a'),v('#a4b')].filter(Boolean),quintos:Array.from({length:8},(_,i)=>v('#a5'+i)).filter(Boolean),pedrea:($('#aPedrea').value.match(/\b\d{5}\b/g)||[])})}
+$('#adminEnter').onclick=()=>{if($('#adminPin').value===CONFIG.ADMIN_PIN){$('#adminLock').hidden=true;$('#adminBody').hidden=false;try{$('#aToken').value=sessionStorage.getItem('mht_tok')||''}catch{}}else $('#adminPin').value=''};
+$('#adminPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#adminEnter').click()});
+[$('#adminClose1'),$('#adminClose2')].forEach(b=>b.onclick=()=>{dlg.close();if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)});
+$('#aLocal').onclick=()=>{demo=true;apply(readAdmin());$('#aMsg').textContent='Aplicado solo en este navegador.'};
+$('#aCopy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(readAdmin(),null,1)).then(()=>$('#aMsg').textContent='JSON copiado.',()=>$('#aMsg').textContent='No se pudo copiar.')};
+$('#aPublish').onclick=async()=>{
+  if(!CONFIG.ADMIN_URL){$('#aMsg').textContent='Falta configurar ADMIN_URL en el código.';return}
+  const tok=$('#aToken').value;try{sessionStorage.setItem('mht_tok',tok)}catch{}
+  $('#aMsg').textContent='Publicando…';
+  try{const r=await fetch(CONFIG.ADMIN_URL,{method:'POST',body:new URLSearchParams({token:tok,payload:JSON.stringify(readAdmin())})});if(r.status===401)throw 'clave incorrecta';if(!r.ok)throw r.status;apply(readAdmin(),true);$('#aMsg').textContent='¡Publicado a las '+new Date().toLocaleTimeString('es-ES')+'! Le llega a todo el mundo en menos de un minuto.'}catch(e){$('#aMsg').textContent='No se ha publicado ('+e+'). Revisa la clave.'}
+};
+
+/* ======================= UTILIDADES ======================= */
+let tt;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+function share(text){
+  const base=CONFIG.SITE_URL||location.href.split('#')[0];let u=base;try{const x=new URL(base);x.searchParams.set('utm_source','share');x.searchParams.set('utm_medium','social');x.searchParams.set('utm_campaign',CONFIG.UTM_CAMPAIGN);u=x.toString()}catch{}
+  const full=text+' Compruébalo aquí: '+u;track('share',{});
+  if(navigator.share)navigator.share({text:full}).catch(()=>{});else navigator.clipboard.writeText(full).then(()=>toast('¡Copiado! Ahora pégalo en el grupo de la familia.'),()=>toast(full,6000));
+}
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const col=['#c9a24a','#e6cd85','#f7f2e7','#7a1f2b','#1f6b4a'],P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,s:Math.random()*7+4,r:Math.random()*6,c:col[Math.random()*5|0]}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<170)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ======================= CONSENTIMIENTO ======================= */
+const consent=LS.get('mht_consent',null);
+loadPlausible();
+if(consent===true)loadGA();else if(consent===null)$('#consent').style.display='block';
+$('#cOk').onclick=()=>{LS.set('mht_consent',true);$('#consent').style.display='none';loadGA();track('consent',{v:'yes'})};
+$('#cNo').onclick=()=>{LS.set('mht_consent',false);$('#consent').style.display='none'};
+$('#cookieBtn').onclick=()=>{$('#consent').style.display='block'};
+
+/* ======================= DÉCIMOS (estética de boleto) ======================= */
+function PAINT(){return '<svg viewBox="0 0 100 126" aria-hidden="true"><defs><radialGradient id="pw" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="#f6d9a0"/><stop offset=".35" stop-color="#9a6233"/><stop offset="1" stop-color="#2a170b"/></radialGradient><radialGradient id="ph" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#f0c46a" stop-opacity=".7"/><stop offset="1" stop-color="#f0c46a" stop-opacity="0"/></radialGradient><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#e8d8b4"/></linearGradient></defs><rect width="100" height="126" fill="url(#pw)"/><path d="M0 0h100v40C80 24 20 24 0 40z" fill="#1a0e06" opacity=".55"/><circle cx="70" cy="12" r="9" fill="url(#ph)"/><path d="M70 5l1.3 5.7 5.7 1.3-5.7 1.3L70 19l-1.3-5.7L63 12l5.7-1.3z" fill="#fff6d0"/><g><circle cx="30" cy="44" r="7" fill="url(#ph)"/><circle cx="30" cy="45" r="5" fill="#e2b48a"/><path d="M22 42c2-8 14-8 16 0l2 8H20z" fill="#2c4f8c"/><path d="M18 56c2-6 22-6 24 0l6 34H12z" fill="#2c4f8c"/><path d="M24 58h12l4 32H20z" fill="#b2362f"/></g><g><circle cx="74" cy="46" r="5" fill="#c99268"/><path d="M69 44c1-6 9-6 10 0" fill="#5a3a1c"/><path d="M64 56c2-5 18-5 20 0l4 34H60z" fill="#7a5420"/><path d="M68 58h10l2 30H66z" fill="#c8913f"/></g><g><circle cx="88" cy="60" r="4" fill="#d1a27a"/><path d="M82 70c2-4 12-4 14 0l2 26H80z" fill="#3f6b3a"/></g><g><circle cx="12" cy="66" r="4" fill="#d1a27a"/><path d="M5 76c2-4 12-4 14 0l1 22H4z" fill="#8a5a2e"/></g><path d="M30 88h40l-4 14H34z" fill="#5c3a19"/><path d="M28 86c8-6 36-6 44 0l-2 6H30z" fill="url(#pc)"/><circle cx="50" cy="82" r="10" fill="url(#ph)"/><ellipse cx="50" cy="84" rx="8" ry="4" fill="#fff8e6"/><circle cx="46" cy="83" r="2.6" fill="#f0c9a0"/><path d="M0 104c20-4 80-4 100 0v22H0z" fill="#2a170b" opacity=".75"/></svg>'}
+function WORDS_(){return ['CERO','UNO','DOS','TRES','CUATRO','CINCO','SEIS','SIETE','OCHO','NUEVE']}
+function BOMBO_(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="8.5" fill="none" stroke="#b89c6a" stroke-width="1.6"/><ellipse cx="12" cy="11" rx="3.6" ry="8.5" fill="none" stroke="#b89c6a" stroke-width="1.2"/><path d="M3.5 11h17M12 2.5v17" stroke="#b89c6a" stroke-width="1.2"/><path d="M8 22h8M12 19.5V22" stroke="#b89c6a" stroke-width="1.6" stroke-linecap="round"/></svg>'}
+function ORN_(){return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M3.6 3.6l12.8 12.8M16.4 3.6 3.6 16.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg>'}
+function LOGO_(){return '<svg class="d-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#c9a24a"/><circle cx="20" cy="20" r="15" fill="#0f3b2e"/><text x="20" y="27" text-anchor="middle" font-family="Playfair Display,Georgia" font-weight="700" font-size="19" fill="#e9d08a">P</text></svg>'}
+function decimo(o){
+  const num=o.num||'';
+  const digits=Array.from({length:5},(_,i)=>{const d=num[i];return d?`<span class="dg ${o.fresh===i?'p':''}">${esc(d)}</span>`:`<span class="dg e ${o.next===i?'n':''}">${BOMBO_()}</span>`}).join('');
+  const amt=o.amount, pv=o.prize?o.prize:(amt===200?'200':(Math.round(amt*100)/100).toLocaleString('de-DE')), pl=o.prize?'Premio':amt===200?'Billete':amt===20||amt==null?'Precio':'Juegas';
+  return `<div class="decimo ${o.sm?'sm':''} ${o.gold?'gold':''} ${o.shine?'shine':''}" ${o.aria?`role="img" aria-label="${esc(o.aria)}"`:''}>
+  <div class="d-paint">${PAINT()}</div>
+  <div class="d-mid"><div class="d-num">${digits}</div>
+    <div class="d-t">${esc(o.t1||'Lotería de Navidad')}</div>
+    <div class="d-date">${esc(o.t2||'22 de diciembre de 2026')}</div></div>
+  <div class="d-side"><div><small>${pl}</small><b class="${String(pv).length<=3?'big':''}">${esc(String(pv))}</b><small>Euros</small></div></div>
+  ${o.label?`<div class="d-label">${esc(o.label)}</div>`:''}${o.stamp||''}</div>`;
+}
+function priceTxt(a){return a}
+function stampFor(r){
+  if(r.win)return `<span class="dstamp ok">Premiado<small>${eur(r.net)}</small></span>`;
+  if(r.v==='lose')return '<span class="dstamp no">Sin premio</span>';
+  if(r.v==='pending')return '<span class="dstamp wait">En juego</span>';
+  return '<span class="dstamp pre">Hasta el 22</span>';
+}
+var lastLen=0;
+function slots(){
+  const v=$('#numInput').value;
+  const fresh=v.length>lastLen?v.length-1:-1,done=v.length===5&&lastLen<5;lastLen=v.length;
+  $('#numTicket').innerHTML=decimo({num:v,next:v.length<5?v.length:-1,fresh,shine:done,amount,label:$('#labelInput')?.value.trim()||'',aria:'Décimo '+(v||'sin número')});
+  $('#numWrap').classList.toggle('full',v.length===5);$('#numHint').textContent=HINT[v.length];
+  const go=$('#keypad .go');if(go)go.classList.toggle('ready',v.length===5);
+  if(fresh>=0){feel('tick',fresh);if(done)setTimeout(()=>feel('done'),140)}
+}
+/* sensaciones: vibración y un clic suave */
+var AC=null;
+function tone(f,t,dur,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+function knock(t,vol){const n=AC.sampleRate*.03,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;g.gain.value=vol;s.buffer=buf;s.connect(f).connect(g).connect(AC.destination);s.start(t)}
+const SCALE=[523.25,587.33,659.25,783.99,880];
+function feel(kind,i){
+  try{navigator.vibrate&&navigator.vibrate(kind==='done'?[14,50,30]:kind==='del'?6:12)}catch{}
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.005;
+    if(kind==='tick'){const f=SCALE[Math.max(0,Math.min(4,i||0))];knock(t,.18);tone(f,t,.35,.09);tone(f*2,t,.18,.03);tone(f*2.76,t,.12,.015)}
+    else if(kind==='del'){knock(t,.12);tone(330,t,.16,.05,'triangle');tone(262,t+.05,.18,.04,'triangle')}
+    else if(kind==='done'){[783.99,987.77,1174.66,1567.98].forEach((f,k)=>{tone(f,t+k*.075,.5,.08);tone(f*2,t+k*.075,.25,.02)});[2093,2637,3136].forEach((f,k)=>tone(f,t+.32+k*.05,.35,.018))}
+  }catch{}
+}
+$('#keypad').innerHTML=['1','2','3','4','5','6','7','8','9','del','0','go'].map(k=>k==='del'?'<button type="button" class="key alt" data-k="del" aria-label="Borrar">⌫</button>':k==='go'?'<button type="button" class="key go" data-k="go" aria-label="Comprobar">¡Ya!</button>':`<button type="button" class="key" data-k="${k}">${k}</button>`).join('');
+$('#keypad').addEventListener('pointerdown',e=>{const b=e.target.closest('.key');if(!b)return;e.preventDefault();b.classList.remove('hit');b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);
+  const k=b.dataset.k,inp=$('#numInput');
+  if(k==='go'){$('#pane-manual').requestSubmit();return}
+  if(k==='del'){if(inp.value){inp.value=inp.value.slice(0,-1);lastLen=inp.value.length;slots();feel('del')}return}
+  if(inp.value.length>=5){const w=$('#numWrap');w.classList.remove('shake');w.offsetWidth;w.classList.add('shake');feel('del');return}
+  inp.value+=k;slots();
+});
+$('#amountChips').addEventListener('click',()=>setTimeout(slots,0));$('#amountOther').addEventListener('input',slots);$('#labelInput').addEventListener('input',slots);
+function box(lbl,num,prize,cls,isNew){
+  const big=cls==='big';
+  return `<div class="bd ${big?'big':''} ${isNew?'fresh':''}">${decimo({num,sm:!big,gold:big,t1:lbl,t2:big?'Primer premio':'Premio al décimo',prize:prize.replace(' €',''),aria:lbl+' '+(num||'pendiente')})}</div>`;
+}
+function renderBoard(old={}){
+  const nw=(k,v)=>v&&!(Array.isArray(old[k])?old[k].includes(v):old[k]===v)&&lastSig;
+  const q=[...R.quintos,...Array(8).fill('')].slice(0,8),c=[...R.cuartos,'',''].slice(0,2);
+  $('#board').innerHTML=box('El Gordo',R.primero,'400.000 €','big',nw('primero',R.primero))
+    +box('2.º premio',R.segundo,'125.000 €','',nw('segundo',R.segundo))+box('3.er premio',R.tercero,'50.000 €','',nw('tercero',R.tercero))
+    +c.map(n=>box('4.º premio',n,'20.000 €','',nw('cuartos',n))).join('')
+    +q.map(n=>box('5.º premio',n,'6.000 €','',nw('quintos',n))).join('');
+  $('#pedreaPill').textContent=`Pedrea: ${PED.size.toLocaleString('de-DE')} de 1.794`;
+  renderMeta();
+}
+function renderSaved(){
+  if(!saved.length){$('#savedList').innerHTML='<li class="empty-s">Aquí no hay ni un décimo… todavía. Escribe un número arriba, pulsa «Guardar» y yo te lo vigilo el día 22.</li>';$('#savedTotal').innerHTML='';return}
+  const ev=saved.map(s=>({...s,r:evaluate(s.num,s.amount)}));
+  $('#savedList').innerHTML=ev.map(s=>`<li>${decimo({num:s.num,sm:true,amount:s.amount,label:s.label||'',stamp:stampFor(s.r),aria:'Décimo '+s.num})}<button class="x" data-id="${s.id}" aria-label="Quitar ${s.num}">×</button></li>`).join('');
+  const t=ev.reduce((a,s)=>a+s.r.net,0),sp=ev.reduce((a,s)=>a+s.amount,0);
+  $('#savedTotal').innerHTML=`<div class="tot"><span>${saved.length} décimo${saved.length>1?'s':''} · ${eur(sp)} jugados</span><strong class="num">${phase()==='pre'?'Suerte el día 22':eur(t)+' netos'}</strong></div>`;
+}
+var touched=false;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,()=>{touched=true},{passive:true}));
+function promoStrip(v){
+  const first=SLOTS[v][promoTurn++%SLOTS[v].length],b0=PROMO[first].b;
+  const others={rebajon:v==='lose'?'rebajon_lose':['pre','pending'].includes(v)?'rebajon_pre':'rebajon_win',juego:'juego',zelaria:['big','gordo'].includes(v)?'zelaria_big':'zelaria'};
+  const keys=[first,...['rebajon','juego','zelaria'].filter(b=>b!==b0).map(b=>others[b])];
+  const head={gordo:'Para empezar a disfrutarlo',big:'Para empezar a disfrutarlo',mid:'Para estrenar tu premio',small:'Ya que estás de suerte',pending:'Mientras cantan los niños',pre:'Mientras llega el día 22',lose:'Para consolarte con estilo'}[v];
+  return `<div class="promos3" id="resPromos"><h3 class="ph3">${head}</h3>${keys.map((k,i)=>promoHTML(k,'result_'+v+'_'+(i+1))).join('')}</div>`;
+}
+function render(res,milestone){
+  const v=overall(res),one=res.length===1?res[0]:null,win=res.some(r=>r.win);
+  const total=res.reduce((s,r)=>s+r.net,0),gross=res.reduce((s,r)=>s+r.gross,0),spent=res.reduce((s,r)=>s+r.amount,0);
+  const msg=esc(fill(pick(v),{num:one?one.num:'número',prize:eur(gross),amount:eur(one?one.amount:spent),falta:falta()}));
+  const label={gordo:'¡EL GORDO!',big:'¡Premiazo!',mid:'¡Premiado!',small:'Reintegro',pending:'Aún en juego',pre:'Todavía no hay sorteo',lose:'Esta vez no'}[v];
+  let body='';
+  if(one){
+    body=`<div style="margin-top:16px">${decimo({num:one.num,gold:v==='gordo',amount:one.amount,label:one.label,stamp:stampFor(one),aria:'Décimo '+one.num})}</div>`;
+    if(win)body+=`<div class="v-amt num" id="countUp" data-to="${gross}" style="margin-top:18px">${eur(0)}</div><div class="v-net">${one.tax?`Te quedan ${eur(one.net)} después de Hacienda`:'Sin retención: lo cobras entero'}</div><ul class="brk">${one.items.map(i=>`<li><span>${esc(i.l)}</span><b class="num">${eur(i.a)}</b></li>`).join('')}</ul>`;
+  }else{
+    const winners=res.filter(r=>r.win).length;
+    body=`<div class="sum"><div><strong class="num">${res.length}</strong><span>décimos</span></div><div><strong class="num">${winners}</strong><span>con premio</span></div><div><strong class="num">${eur(total)}</strong><span>netos</span></div></div>`;
+    if(phase()==='final')body+=`<p class="mute" style="margin:12px 0 0;font-size:14px">Has jugado ${eur(spent)} y recuperas ${eur(total)}. Balance: <b style="color:${total-spent>=0?'var(--green)':'var(--wine)'}">${total-spent>=0?'+':''}${eur(total-spent)}</b></p>`;
+    body+=`<div class="dgrid">${res.sort((a,b)=>b.gross-a.gross).map(r=>`<div>${decimo({num:r.num,sm:true,amount:r.amount,label:r.label,stamp:stampFor(r),aria:'Décimo '+r.num})}${r.win?`<p class="dcap"><b>${esc(r.items.map(i=>i.l).join(' + '))}</b></p>`:''}</div>`).join('')}</div>`;
+  }
+  const cls=win?'win':v;
+  $('#resultado').innerHTML=`<div class="res" style="grid-template-columns:minmax(0,1fr)"><div class="card verdict ${cls}"><div class="v-top"><span class="v-label">${label}</span>${face(v)}</div>${body}<p class="v-msg">${msg}</p>
+    ${milestone||S.count>1?`<div class="streak"><span>Llevas <b class="num">${S.count}</b> décimo${S.count>1?'s':''} comprobado${S.count>1?'s':''}</span>${milestone?`<span class="badge">${esc(milestone)}</span>`:''}</div>`:''}
+    <div class="acts"><button class="btn red" id="againBtn">${pick('again')}</button>${v==='pre'||v==='pending'?'<button class="btn ghost" id="keepBtn">Guardar y avisarme</button>':''}<button class="btn ghost" id="shareBtn">Compartir</button></div></div>
+    ${promoStrip(v)}</div>`;
+  $('#againBtn').onclick=()=>{$('#comprobar').scrollIntoView({block:'start'});setTab('manual');const n=$('#numInput');n.value='';lastLen=0;slots()};
+  const kb=$('#keepBtn');if(kb)kb.onclick=()=>{res.forEach(r=>addSaved(r.num,r.amount,r.label));toast('¡Guardado! Te aviso en cuanto el bombo diga algo.');askNotify()};
+  $('#shareBtn').onclick=()=>share(win?`¡Me han tocado ${eur(gross)} en la Lotería de Navidad! 🎉`:'Ya he comprobado mis décimos de Navidad con Pellizco. ¿Y tú?');
+  if(win){countUp();confetti(gross>=6000?320:gross>=100?160:70)}
+  touched=false;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(()=>{if(!touched){const p=$('#resPromos');if(p){p.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});track('promo_autoscroll',{verdict:v})}}},win?3400:2600);
+}
+
+/* ======================= ARRANQUE ======================= */
+function route(){
+  const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('demo');
+  if(h==='admin')openAdmin();
+  if(h==='demo-2025'||q==='2025'){demo=true;$('#demoBar').style.display='block';apply(normalize(DEMO),true)}
+  if(h==='demo-live'||q==='live')startDemoLive();
+}
+function startDemoLive(){
+  demo=true;$('#demoBar').style.display='block';$('#demoBar').textContent='Modo demostración: simulamos el directo con los premios de 2025 (uno cada 6 segundos). Guarda un décimo y verás qué pasa.';
+  const seq=[['quintos',0],['quintos',1],['quintos',2],['cuartos',0],['segundo'],['quintos',3],['quintos',4],['tercero'],['cuartos',1],['quintos',5],['primero'],['quintos',6],['quintos',7]];
+  let cur=normalize({status:'live'});apply(cur,true);let i=0;
+  const tick=()=>{if(i>=seq.length){apply({...cur,status:'final',updatedAt:new Date().toISOString()});return}const [k,j]=seq[i++];cur={...cur,updatedAt:new Date().toISOString(),cuartos:[...cur.cuartos],quintos:[...cur.quintos]};if(j===undefined)cur[k]=DEMO[k];else cur[k].push(DEMO[k][j]);apply(cur);setTimeout(tick,6000)};
+  setTimeout(tick,2500);
+}
+addEventListener('hashchange',route);
+renderBoard();renderSaved();renderStatus();route();poll();schedule();
+track('page_view_custom',{sid:SID,ref:document.referrer?new URL(document.referrer).hostname:'direct'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#numInput,#labelInput,#bulkInput,#bulkAmount,#amountOther').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

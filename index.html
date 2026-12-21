@@ -689,6 +689,10 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .px-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.px-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#c9a24a}.px-leg span.h::before{background:#7a1f2b}
 .px-tip{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
 @media(min-width:900px){.px{padding:24px}.px-pane{padding:20px 8px 6px}}
+.uso{background:var(--soft);border-radius:18px;padding:14px;margin:0 0 18px}.uso-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.uso-h b{font-family:'Playfair Display',Georgia,serif;font-size:20px}.uso-h .btn{min-height:40px;flex:0 0 auto;padding:0 16px}
+.uso-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.uso-kpi div{background:var(--card);border-radius:14px;padding:10px 12px}.uso-kpi b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.1;color:var(--ink)}.uso-kpi span{font-size:12px;color:var(--mute)}
+.uso-g{background:var(--card);border-radius:14px;padding:8px 12px;margin-bottom:8px}.uso-g h4{margin:4px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}.uso-g div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.uso-g div:first-of-type{border-top:0}.uso-g b{font-variant-numeric:tabular-nums}
+.uso-n{font-size:12px;color:var(--mute);margin:8px 2px 0}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1485,6 +1489,43 @@ try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTM
       <div class="px-bar"><i style="width:${net/br*100}%"></i><s style="width:${hc/br*100}%"></s></div><div class="px-leg"><span>Para ti</span>${hc?'<span class="h">Hacienda (20 % de lo que pasa de 40.000 € por décimo)</span>':''}</div>
       <div class="px-tip">${br>=2000?'A partir de 2.000 €: se cobra en el banco, con el décimo y tu DNI.':'Menos de 2.000 €: lo cobras en cualquier administración de lotería.'} Tienes tres meses para cobrarlo.</div>`}
   $('#pxP').onclick=e=>{const b=e.target.closest('button');if(b){p=+b.dataset.v;calc();track('px_calc',{p})}};$('#pxA').onclick=e=>{const b=e.target.closest('button');if(b){a=+b.dataset.v;calc()}};calc();
+})();
+
+/* ======================= CONTADORES DE USO (anónimos, sin datos personales) ======================= */
+const ABA='https://abacus.jasoncameron.dev',ANS='pellizco-zel-26';
+const USO=[['Visitas',[['visitas','Visitas'],['visitas_movil','Desde móvil'],['visitas_ordenador','Desde ordenador'],['desde_whatsapp','Llegaron por WhatsApp']]],
+ ['Comprobaciones',[['decimos','Décimos comprobados'],['decimos_manual','Escritos a mano'],['decimos_foto','Por foto'],['decimos_guardados','Desde «Mis décimos»'],['premiados','Con premio'],['guardados','Décimos guardados']]],
+ ['Fotos',[['fotos','Fotos subidas'],['fotos_ok','Leídas por la IA'],['fotos_movil','Leídas en el móvil'],['fotos_error','Sin leer']]],
+ ['Publicidad',[['clic_rebajon','Clics a Rebajón'],['clic_juego','Clics a Clávalo'],['clic_zelaria','Clics a Zelaria'],['compartir','Veces compartido']]],
+ ['Interés',[['premios_probados','Números probados en «¿Cómo se gana?»'],['calculadora','Usos de «¿Cuánto me llevo?»'],['curiosos','Abrieron «Para los más curiosos»'],['avisos','Activaron avisos']]]];
+const hitQ=[];let hitT=0;
+function hit(k){hitQ.push(k);if(!hitT)hitT=setInterval(()=>{const x=hitQ.shift();if(!x){clearInterval(hitT);hitT=0;return}try{fetch(`${ABA}/hit/${ANS}/${x}`,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}},450)}
+(function(){const _t=track;track=function(n,p={}){_t(n,p);try{
+  if(n==='ticket_check'){hit('decimos');hit('decimos_'+(p.method==='photo'?'foto':p.method==='saved'?'guardados':'manual'));if(p.prize>0)hit('premiados')}
+  else if(n==='ticket_save')hit('guardados');
+  else if(n==='ocr_upload')hit('fotos');
+  else if(n==='ocr_result')hit(p.found>0?(p.via==='ia'?'fotos_ok':'fotos_movil'):'fotos_error');
+  else if(n==='ocr_error')hit('fotos_error');
+  else if(n==='cta_click')hit('clic_'+(p.brand||'otro'));
+  else if(n==='share')hit('compartir');
+  else if(n==='px_try')hit('premios_probados');
+  else if(n==='px_calc')hit('calculadora');
+  else if(n==='howto_more')hit('curiosos');
+  else if(n==='notify_perm'&&p.p==='granted')hit('avisos');
+ }catch(e){}};
+ try{if(!sessionStorage.getItem('pz_v')&&!location.hash.includes('admin')&&!location.hash.includes('demo')){sessionStorage.setItem('pz_v',1);hit('visitas');hit(matchMedia('(max-width:820px)').matches?'visitas_movil':'visitas_ordenador');if(/whatsapp/i.test(location.search)||/whatsapp/i.test(document.referrer))hit('desde_whatsapp')}}catch(e){}
+})();
+/* Panel de uso dentro del modo admin */
+(function(){const body=$('#adminBody');if(!body)return;
+  const box=document.createElement('div');box.className='uso';box.innerHTML='<div class="uso-h"><b>Uso de Pellizco</b><button type="button" class="btn ghost" id="usoBtn">Actualizar</button></div><div id="usoOut" class="mute" style="font-size:14px">Pulsa «Actualizar» para ver los números.</div>';
+  body.prepend(box);
+  const n=v=>String(Math.round(+v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  $('#usoBtn').onclick=async()=>{const out=$('#usoOut');out.textContent='Contando…';const keys=USO.flatMap(g=>g[1].map(x=>x[0])),V={};
+    for(let i=0;i<keys.length;i+=6){await Promise.all(keys.slice(i,i+6).map(async k=>{try{const r=await fetch(`${ABA}/get/${ANS}/${k}`);V[k]=r.ok?(await r.json()).value:0}catch(e){V[k]=0}}));await new Promise(r=>setTimeout(r,250))}
+    const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–',vis=V.visitas||0,ck=V.decimos||0,ads=(V.clic_rebajon||0)+(V.clic_juego||0)+(V.clic_zelaria||0);
+    out.innerHTML=`<div class="uso-kpi"><div><b>${n(vis)}</b><span>visitas</span></div><div><b>${n(ck)}</b><span>décimos comprobados</span></div><div><b>${n(ads)}</b><span>clics a tu publicidad</span></div><div><b>${pct(ads,vis)}</b><span>de visitas que hacen clic</span></div></div>`+
+      USO.map(([t,l])=>`<div class="uso-g"><h4>${t}</h4>${l.map(([k,lb])=>`<div><span>${lb}</span><b>${n(V[k])}</b></div>`).join('')}</div>`).join('')+
+      `<p class="uso-n">Media: ${vis?(ck/vis).toFixed(1).replace('.',','):'0'} décimos por visita · ${pct(V.premiados||0,ck)} con premio · fotos leídas: ${pct((V.fotos_ok||0)+(V.fotos_movil||0),V.fotos||0)}. Datos anónimos desde el 21 de diciembre por la noche; actualizado ${new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}.</p>`};
 })();
 
 /* ======================= ARRANQUE ======================= */

@@ -432,6 +432,25 @@ textarea.field{min-height:120px;resize:vertical}
 </style>
 <section class="sec soft" id="premios"><div class="wrap">
   <div class="sec-h"><div><h2>Premios de la Lotería de Navidad 2026: lo que paga cada décimo</h2><p>Los premios se suman: un número puede llevarse a la vez la centena, las dos últimas cifras y el reintegro. Si juegas menos, cobras la parte proporcional.</p></div></div>
+  <div class="px" id="px">
+    <div class="px-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="a">¿Cómo se gana?</button><button role="tab" aria-selected="false" data-t="b">¿Cuánto me llevo?</button></div>
+    <div class="px-pane" data-p="a">
+      <p class="px-lead">Imagina que el Gordo es el <b class="px-g">79432</b>. Escribe tu número y mira qué premios se lleva.</p>
+      <div class="px-rows">
+        <div class="px-row"><span class="px-l">Gordo</span><div class="px-d" id="pxG"></div></div>
+        <div class="px-row"><span class="px-l">Tu número</span><div class="px-d you" id="pxY"></div></div>
+      </div>
+      <input id="pxIn" class="px-in" inputmode="numeric" maxlength="5" placeholder="Escribe 5 cifras" aria-label="Tu número de prueba">
+      <div class="px-try"><span>Prueba:</span><button data-n="79433">79433</button><button data-n="79415">79415</button><button data-n="11132">11132</button><button data-n="50002">50002</button></div>
+      <ul class="px-hits" id="pxHits" aria-live="polite"></ul>
+    </div>
+    <div class="px-pane" data-p="b" hidden>
+      <p class="px-lead">Elige el premio y lo que juegas. Te decimos lo que llega a tu bolsillo.</p>
+      <span class="px-k">Premio</span><div class="px-ch" id="pxP"></div>
+      <span class="px-k">Juegas</span><div class="px-ch" id="pxA"></div>
+      <div class="px-out" id="pxOut"></div>
+    </div>
+  </div>
   <div class="prz" id="prizeBars"></div>
   <div class="faq">
     <details><summary>¿Cómo compruebo mi décimo de la Lotería de Navidad 2026?</summary><p>Hazle una foto al décimo o escribe sus cinco cifras y el importe que juegas. Pellizco te dice al momento si tiene premio, cuánto cobras y cuánto se queda Hacienda. También puedes comprobar varios décimos a la vez.</p></details>
@@ -646,6 +665,30 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .hl-more li:nth-child(2){animation-delay:.05s}.hl-more li:nth-child(3){animation-delay:.1s}.hl-more li:nth-child(4){animation-delay:.15s}.hl-more li:nth-child(5){animation-delay:.2s}.hl-more li:nth-child(6){animation-delay:.25s}
 .hl-top{background:radial-gradient(400px 200px at 90% 0,rgb(201 162 74/.3),transparent 70%),linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf;padding:26px 24px 34px;text-align:center;position:relative}
 .hl-luck{position:absolute;right:16px;bottom:12px;width:30px;height:30px;color:#ecd492;opacity:.16;transform:rotate(-18deg);pointer-events:none}
+.px{background:var(--card);color:var(--ink);border-radius:24px;padding:18px;margin:0 0 26px;box-shadow:0 18px 50px rgb(0 0 0/.18);border:1px solid rgb(201 162 74/.35)}
+.px-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.px-tabs button{border:0;background:transparent;min-height:46px;border-radius:12px;font-weight:700;font-size:15px;color:var(--mute);cursor:pointer}.px-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgb(0 0 0/.08)}
+.px-pane{padding:16px 4px 4px}.px-lead{margin:0 0 14px;color:var(--mute);font-size:15px}.px-lead b{color:var(--ink)}
+.px-rows{display:grid;gap:8px}.px-row{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:10px}.px-l{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.px-d{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:330px}
+.px-d span{display:grid;place-items:center;aspect-ratio:.82;border-radius:12px;background:var(--soft);font-family:'Archivo Black',sans-serif;font-size:clamp(22px,6vw,32px);color:var(--ink);transition:background .25s,color .25s,transform .25s}
+.px-d.you span:empty::after{content:"·";color:var(--line)}
+.px-d span.m{background:linear-gradient(160deg,#f3df9f,#c9a24a);color:#2a1d06;transform:translateY(-2px);box-shadow:0 4px 12px rgb(201 162 74/.4)}
+.px-in{margin-top:14px;width:100%;max-width:420px;min-height:52px;border-radius:16px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:.2em;text-align:center;padding:0 12px}.px-in:focus{outline:none;border-color:var(--gold)}
+.px-try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}.px-try button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;letter-spacing:.08em;cursor:pointer}
+.px-hits{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.px-hits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;animation:pop .35s backwards}
+.px-hits li b{font-size:15px}.px-hits li small{grid-column:1;color:var(--mute);font-size:13px;line-height:1.35}.px-hits li em{grid-row:1/3;grid-column:2;font-style:normal;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;color:var(--gold);white-space:nowrap}
+.px-hits li.tot{background:linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf}.px-hits li.tot small{color:#d9d3c2}.px-hits li.tot em{color:#ecd492}
+.px-hits li.no{grid-template-columns:1fr}
+.px-k{display:block;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:6px 0 8px}
+.px-ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.px-ch button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.px-ch button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#f3df9f,#c9a24a);color:#2a1d06}
+.px-out{margin-top:6px;background:var(--soft);border-radius:18px;padding:16px}
+.px-big{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(34px,8vw,48px);line-height:1;color:var(--ink)}.px-sub{color:var(--mute);font-size:14px;margin-top:6px}
+.px-bar{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:14px 0 8px;background:var(--line)}.px-bar i{background:linear-gradient(90deg,#c9a24a,#f3df9f);transition:width .5s}.px-bar s{background:#7a1f2b;transition:width .5s}
+.px-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.px-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#c9a24a}.px-leg span.h::before{background:#7a1f2b}
+.px-tip{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+@media(min-width:900px){.px{padding:24px}.px-pane{padding:20px 8px 6px}}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1412,6 +1455,36 @@ try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTM
     if(t.classList.contains('pa')){p.items[t.dataset.k].amount=+t.value;track('ocr_amount_edit',{a:+t.value})}
     if(t.classList.contains('pn')){const n=pad(t.value);if(n){p.items.push({num:n,amount:20,on:true});renderPhotos()}}});
   $('#photoCheck').onclick=()=>{const l=photos.flatMap(p=>(p.items||[]).filter(x=>x.on).map(x=>({num:x.num,amount:x.amount})));if(!l.length){toast('Marca al menos un número');return}check(l,'photo')};
+})();
+
+/* ======================= PREMIOS INTERACTIVOS ======================= */
+(function(){const box=$('#px');if(!box)return;const G='79432',f=n=>{const [i,d]=(Math.round(n*100)/100).toFixed(2).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d!=='00'?','+d:'')+' €'};
+  box.querySelectorAll('.px-tabs button').forEach(b=>b.onclick=()=>{box.querySelectorAll('.px-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));box.querySelectorAll('.px-pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);track('px_tab',{t:b.dataset.t})});
+  const cells=(el,v,m)=>{el.innerHTML=Array.from({length:5},(_,i)=>`<span class="${m&&m[i]?'m':''}">${v[i]||''}</span>`).join('')};
+  function rules(n){const h=[],add=(t,d,a,m)=>h.push({t,d,a,m});const all=[1,1,1,1,1];
+    if(n===G)return [{t:'¡El Gordo!',d:'Las cinco cifras iguales. Te llevas el premio grande.',a:400000,m:all}];
+    const x=+n,g=+G;
+    if(x===(g+99999)%100000||x===(g+1)%100000)add('Aproximación',`El número de justo antes o justo después del Gordo.`,2000,null);
+    if(n.slice(0,3)===G.slice(0,3))add('Centena',`Empieza por ${G.slice(0,3)}, como el Gordo: los 99 números de su centena cobran.`,100,[1,1,1,0,0]);
+    if(n.slice(3)===G.slice(3))add('Dos últimas cifras',`Acaba en ${G.slice(3)}, igual que el Gordo.`,100,[0,0,0,1,1]);
+    if(n[4]===G[4])add('Reintegro',`Acaba en ${G[4]}: recuperas lo que jugaste.`,20,[0,0,0,0,1]);
+    return h}
+  const inp=$('#pxIn');cells($('#pxG'),G);
+  function run(src){const n=inp.value.replace(/\D/g,'').slice(0,5);inp.value=n;const ok=n.length===5,h=ok?rules(n):[];
+    const m=[0,0,0,0,0];h.forEach(r=>r.m&&r.m.forEach((v,i)=>{if(v)m[i]=1}));
+    cells($('#pxG'),G,ok?m:null);cells($('#pxY'),n,ok?m:null);
+    const tot=h.reduce((s,r)=>s+r.a,0);
+    $('#pxHits').innerHTML=!ok?'<li class="no"><small>Escribe un número y te contamos cómo se reparten los premios. Los premios se suman.</small></li>':h.length?h.map(r=>`<li><b>${r.t}</b><small>${r.d}</small><em>${f(r.a)}</em></li>`).join('')+(h.length>1?`<li class="tot"><b>Total por décimo</b><small>Los premios se suman.</small><em>${f(tot)}</em></li>`:''):'<li class="no"><b>Sin premio con este Gordo</b><small>Aún le quedan el resto de premios: 2.º, 3.º, cuartos, quintos y 1.794 de pedrea.</small></li>';
+    if(ok&&src)track('px_try',{hits:h.length})}
+  inp.addEventListener('input',()=>run(1));box.querySelectorAll('.px-try button').forEach(b=>b.onclick=()=>{inp.value=b.dataset.n;run(1)});run();
+  const P=[['El Gordo',400000],['Segundo',125000],['Tercero',50000],['Cuarto',20000],['Quinto',6000],['Aproximación',2000],['Pedrea',100]],A=[20,10,5,4,2,1];let p=400000,a=20;
+  const chips=(el,list,cur,fmt)=>{el.innerHTML=list.map(v=>`<button type="button" data-v="${v[1]??v}" aria-pressed="${(v[1]??v)===cur}">${fmt(v)}</button>`).join('')};
+  function calc(){chips($('#pxP'),P,p,v=>v[0]);chips($('#pxA'),A,a,v=>v+' €');
+    const br=p*a/20,ex=40000*a/20,hc=Math.max(0,br-ex)*.2,net=br-hc;
+    $('#pxOut').innerHTML=`<div class="px-big">${f(Math.round(net*100)/100)}</div><div class="px-sub">limpios de ${f(br)} de premio${hc?`. Hacienda se queda ${f(Math.round(hc*100)/100)}.`:'. Sin pasar por Hacienda.'}</div>
+      <div class="px-bar"><i style="width:${net/br*100}%"></i><s style="width:${hc/br*100}%"></s></div><div class="px-leg"><span>Para ti</span>${hc?'<span class="h">Hacienda (20 % de lo que pasa de 40.000 € por décimo)</span>':''}</div>
+      <div class="px-tip">${br>=2000?'A partir de 2.000 €: se cobra en el banco, con el décimo y tu DNI.':'Menos de 2.000 €: lo cobras en cualquier administración de lotería.'} Tienes tres meses para cobrarlo.</div>`}
+  $('#pxP').onclick=e=>{const b=e.target.closest('button');if(b){p=+b.dataset.v;calc();track('px_calc',{p})}};$('#pxA').onclick=e=>{const b=e.target.closest('button');if(b){a=+b.dataset.v;calc()}};calc();
 })();
 
 /* ======================= ARRANQUE ======================= */

@@ -1,0 +1,16 @@
+name: probe
+on: [push, workflow_dispatch]
+permissions: {contents: write}
+jobs:
+  p:
+    if: contains(github.event.head_commit.message, '[probe]') || github.event_name=='workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir s && cd s
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for u in "https://www.elespanol.com/resultados/loterias/loteria-navidad/" "https://www.elespanol.com/loterias/loteria-navidad/lista-26000-26999/" "https://www.que.es/loteria-de-navidad/" "https://www.loteriasyapuestas.es/es/resultados/loteria-nacional" "https://www.rtve.es/loterias/loteria-navidad/" "https://okdiario.com/loteria-navidad/comprobar-numeros/" "https://www.democrata.es/sorteos/loteria-navidad/" "https://rtvc.es/loteria-navidad/comprobar-numeros/"; do
+            f=$(echo "$u" | md5sum | cut -c1-8); echo "$u" > $f.url
+            curl -sL -A "$UA" -m 20 -o $f.html -w "%{http_code}" "$u" > $f.code || true
+          done
+          cd .. && git init -q o && cp -r s/* o/ && cd o && git checkout -q -b probe && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm probe && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe

@@ -395,9 +395,8 @@ textarea.field{min-height:120px;resize:vertical}
     <details><summary>¿Dónde lo cobro?</summary><p>Menos de 2.000 € por décimo: en cualquier administración de lotería. A partir de 2.000 €: en los bancos colaboradores, con el décimo y tu DNI.</p></details>
     <details><summary>¿Tengo prisa para cobrar?</summary><p>Tienes tres meses desde el día siguiente al sorteo. Mientras, guarda el décimo en un sitio seguro y hazle una foto por las dos caras.</p></details>
     <details><summary>¿Es la web oficial?</summary><p>No. Pellizco es un comprobador independiente y gratuito. Antes de celebrarlo a lo grande, confírmalo en la lista oficial de loteriasyapuestas.es.</p></details>
-  </div></nav>
-<div class="demo" id="demoBar">Modo demostración: se usan los premios reales de 2025 para que puedas probarlo todo.</div>
-
+  </div>
+</div></section>
 <style>
 .hero{position:relative;overflow:hidden;color:#f4eedf;background:radial-gradient(900px 520px at 80% 0,rgb(201 162 74/.22),transparent 60%),radial-gradient(700px 500px at 0 100%,rgb(122 31 43/.35),transparent 65%),linear-gradient(170deg,#12432f,#0a2a20);padding:48px 0 74px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
@@ -514,67 +513,6 @@ textarea.field{min-height:120px;resize:vertical}
 .bar{height:5px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
 .ph input{width:110px;min-height:42px;border:2px solid var(--line);border-radius:12px;padding:0 10px;font-size:16px;background:var(--card)}
 </style>
-<header class="hero" id="top">
-  <svg class="deco" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="#c9a24a" stroke-opacity=".16" stroke-width="1">
-      <circle cx="1060" cy="120" r="80"/><circle cx="1060" cy="120" r="110"/><circle cx="1060" cy="120" r="140"/><circle cx="1060" cy="120" r="170" stroke-dasharray="2 6"/><circle cx="1060" cy="120" r="200"/><circle cx="1060" cy="120" r="230" stroke-dasharray="1 5"/>
-      <circle cx="90" cy="520" r="90"/><circle cx="90" cy="520" r="120" stroke-dasharray="2 6"/><circle cx="90" cy="520" r="150"/>
-      <path d="M0 470 C200 430 400 510 600 470 S1000 430 1200 470"/><path d="M0 490 C200 450 400 530 600 490 S1000 450 1200 490" stroke-dasharray="2 5"/>
-    </g>
-    <g fill="#e6cd85"><path class="tw" d="M300 90l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path class="tw" d="M610 50l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M880 300l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M180 300l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path class="tw" d="M1130 420l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M470 520l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/></g>
-    <g fill="#f4eedf" opacity=".35"><circle cx="420" cy="160" r="1.6"/><circle cx="760" cy="90" r="1.4"/><circle cx="980" cy="380" r="1.6"/><circle cx="240" cy="440" r="1.4"/><circle cx="60" cy="160" r="1.6"/><circle cx="700" cy="420" r="1.4"/></g>
-  </svg>
-  <div class="wrap">
-  <div>
-    <h1>¿Te ha tocado <em>el Gordo?</em></h1>
-    <p class="lead" id="heroLead">Comprueba tus décimos de la Lotería de Navidad 2026: hazle una foto o escribe el número y te lo decimos en un segundo. El día 22, en directo mientras cantan los niños de San Ildefonso.</p>
-    <div class="count" id="countdown" aria-live="polite"></div>
-    <div class="trust"><span>Gratis y sin registro</span><span>Varios décimos a la vez</span><span>Te dice lo que se queda Hacienda</span></div>
-  </div>
-
-  <div class="ticket" id="comprobar">
-    <span class="stamp">Mucha<br>suerte</span>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="manual" id="tab-manual">Escribir</button>
-      <button role="tab" aria-selected="false" data-tab="foto" id="tab-foto">Foto</button>
-      <button role="tab" aria-selected="false" data-tab="varios" id="tab-varios">Varios</button>
-    </div>
-
-    <form id="pane-manual" data-pane="manual" autocomplete="off">
-      
-      <div class="numwrap" id="numWrap"><div id="numTicket"></div><input id="numInput" class="numhide" inputmode="none" pattern="[0-9]*" maxlength="5" autocomplete="off" aria-label="Número del décimo, 5 cifras"></div><div class="hintrow"><p class="numhint" id="numHint">Toca aquí y escribe tus 5 cifras</p><button type="button" class="mutebtn" id="muteBtn" aria-pressed="false" aria-label="Silenciar sonido"></button></div>
-      <div class="keypad" id="keypad" aria-label="Teclado de números"></div>
-      <span class="lbl">¿Cuánto juegas en este número?</span>
-      <div class="chips" id="amountChips"></div>
-      <input id="amountOther" class="field" inputmode="decimal" placeholder="Otra cantidad en €" style="display:none;margin-top:10px" aria-label="Otra cantidad">
-      <span class="lbl">Ponle nombre (opcional)</span>
-      <input id="labelInput" class="field" placeholder="Del trabajo, de la abuela…" maxlength="40" aria-label="Nombre del décimo">
-      <div class="row"><button class="btn red" type="submit">¡Comprobar!</button><button class="btn ghost" type="button" id="saveBtn">Guardar</button></div>
-      
-    </form>
-
-    <div id="pane-foto" data-pane="foto" hidden>
-      <label class="drop" id="drop" for="fileInput">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="10" fill="#0f3b2e"/><path d="M22 16l4-7h12l4 7z" fill="#0a2a20"/><circle cx="32" cy="35" r="12" fill="#f7f2e7"/><circle cx="32" cy="35" r="7" fill="#c9a24a"/><circle cx="49" cy="24" r="2.5" fill="#c9a24a"/></svg>
-        <strong class="fun" style="font-size:21px;font-weight:600">Hazle una foto y listo</strong>
-        <span class="mute" style="font-size:14px">Uno o varios décimos a la vez. Leemos el número solos.</span>
-      </label>
-      <input type="file" id="fileInput" accept="image/*" capture="environment" multiple hidden>
-      <div id="photoList"></div>
-      <div class="row" id="photoActions" hidden><button class="btn red" id="photoCheck">Comprobar seleccionados</button></div>
-      <p class="hint">Haz la foto y nosotros leemos el número y lo comprobamos solos. La foto solo se usa para leer el número y no se guarda.</p>
-    </div>
-
-    <div id="pane-varios" data-pane="varios" hidden>
-      <span class="lbl">Pega o escribe todos tus números (con comas, espacios o uno por línea)</span>
-      <textarea id="bulkInput" class="field" placeholder="79432, 05813, 41716…" aria-label="Lista de números"></textarea>
-      <span class="lbl">Importe por número</span>
-      <select id="bulkAmount" class="field" aria-label="Importe por número"></select>
-      <div class="row"><button class="btn red" id="bulkCheck">Comprobar todos</button><button class="btn ghost" id="bulkSave">Guardarlos</button></div>
-    </div>
-  </div>
-</div></header>
-
 <style>
 #resultado{padding:0}#resultado:not(:empty){padding:30px 0 8px}
 .res{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
@@ -608,8 +546,6 @@ textarea.field{min-height:120px;resize:vertical}
 .spin{display:grid;place-items:center;gap:10px;padding:34px;text-align:center}.spin svg{width:84px;height:84px;animation:roll .7s linear infinite}.spin p{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:600}
 @keyframes roll{to{transform:rotate(360deg)}}
 </style>
-<section id="resultado" class="wrap" aria-live="polite"></section>
-
 <style>
 .sec{padding:70px 0}.sec.soft{background:var(--soft)}.sec.soft .btn.ghost{background:var(--card);box-shadow:var(--sh)}.btn{white-space:nowrap}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.sec-h p{margin:10px 0 0;color:var(--mute);max-width:36em}
@@ -623,12 +559,6 @@ textarea.field{min-height:120px;resize:vertical}
 .meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mute)}
 .ped{background:var(--red);color:#f1e2b6}
 </style>
-<section class="sec" id="directo"><div class="wrap">
-  <div class="sec-h"><div><h2 id="boardTitle">Resultados de la Lotería de Navidad 2026</h2><p id="boardSub">El martes 22 de diciembre, desde las 9:00, este tablero se actualiza solo. No hace falta recargar.</p></div><span class="pill ped" id="pedreaPill">Pedrea: 0 de 1.794</span></div>
-  <div class="board" id="board"></div>
-  <div class="meta"><span id="lastUpd">Sin datos todavía</span><span id="conn"></span></div>
-</div></section>
-
 <style>
 
 
@@ -637,22 +567,10 @@ textarea.field{min-height:120px;resize:vertical}
 .saved li.empty-s{display:block;grid-column:1/-1;border:3px dashed var(--line);box-shadow:none;background:transparent;padding:28px;text-align:center;color:var(--mute)}
 .tot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#12432f,#0a2a20);color:#f4eedf;border:1px solid rgb(201 162 74/.45)}.tot strong{color:#ecd492}.tot strong{font-family:'Playfair Display',Georgia,serif;font-size:28px}
 </style>
-<section class="sec soft" id="mis-decimos"><div class="wrap">
-  <div class="sec-h"><div><h2>Mis décimos</h2><p>Guárdalos ahora y el día del sorteo se comprueban solos. Si alguno sale, te avisamos al momento.</p></div>
-    <div class="acts" style="margin:0"><button class="btn ghost" id="notifyBtn">Avísame</button><button class="btn red" id="checkAllBtn">Comprobar todos</button></div></div>
-  <ul class="saved" id="savedList"></ul>
-  <div id="savedTotal"></div>
-</div></section>
-
 <style>
 .promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.promos{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="sec" id="extras"><div class="wrap">
-  <div class="sec-h"><div><h2>Toque o no toque…</h2><p>…aquí tienes tres sitios que sí dan alegrías todo el año.</p></div></div>
-  <div class="promos" id="promoBand"></div>
-</div></section>
-
 <style>
 .prz{display:grid;gap:9px}.prz div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px;font-weight:500}
 .prz i{display:block;height:12px;border-radius:8px;background:var(--foil)}
@@ -661,17 +579,6 @@ textarea.field{min-height:120px;resize:vertical}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
 .faq details{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--sh)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute);font-size:15px}
 </style>
-<section class="sec soft" id="premios"><div class="wrap">
-  <div class="sec-h"><div><h2>Premios de la Lotería de Navidad 2026: lo que paga cada décimo</h2><p>Los premios se suman: un número puede llevarse a la vez la centena, las dos últimas cifras y el reintegro. Si juegas menos, cobras la parte proporcional.</p></div></div>
-  <div class="prz" id="prizeBars"></div>
-  <div class="faq">
-    <details><summary>¿Cuánto se queda Hacienda?</summary><p>Los primeros 40.000 € de cada décimo están exentos. De lo que pase de esa cifra se retiene un 20 %. Del Gordo te quedan 328.000 €, del segundo 108.000 € y del tercero 48.000 €. El resto de premios se cobra entero.</p></details>
-    <details><summary>¿Dónde lo cobro?</summary><p>Menos de 2.000 € por décimo: en cualquier administración de lotería. A partir de 2.000 €: en los bancos colaboradores, con el décimo y tu DNI.</p></details>
-    <details><summary>¿Tengo prisa para cobrar?</summary><p>Tienes tres meses desde el día siguiente al sorteo. Mientras, guarda el décimo en un sitio seguro y hazle una foto por las dos caras.</p></details>
-    <details><summary>¿Es la web oficial?</summary><p>No. Pellizco es un comprobador independiente. Antes de celebrarlo a lo grande, confírmalo en la lista oficial de loteriasyapuestas.es.</p></details>
-  </div>
-</div></section>
-
 <style>
 footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--ink);font-weight:600}footer button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:18px;font-weight:700;z-index:60;max-width:calc(100% - 32px);box-shadow:var(--sh);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}.toast.on{transform:translate(-50%,0)}

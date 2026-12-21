@@ -1,0 +1,19 @@
+name: directo
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 7 22 12 *'
+permissions: {contents: write}
+concurrency: {group: directo, cancel-in-progress: false}
+jobs:
+  robot:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[directo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name pellizco-bot && git config user.email bot@users.noreply.github.com
+          export REPO_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          python3 .github/scripts/directo.py

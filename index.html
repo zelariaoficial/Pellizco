@@ -59,10 +59,14 @@ nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-si
 @media(max-width:820px){nav ul{display:none}.how{margin-left:auto}}.logo{white-space:nowrap}
 @media(max-width:600px){nav .pill{display:none}}
 .demo{background:var(--foil);color:#1d1606;font-size:14px;text-align:center;padding:8px 16px;font-weight:700;display:none}
+.wa{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px 0 12px;border-radius:999px;background:linear-gradient(180deg,#2bd46b,#1fae55);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgb(31 174 85/.35),0 0 0 1px rgb(255 255 255/.18) inset;white-space:nowrap;transition:transform .15s}
+.wa svg{width:19px;height:19px}.wa:hover{transform:translateY(-1px)}.wa:active{transform:scale(.96)}
+@media(max-width:900px){.wa{margin-left:auto}}@media(max-width:420px){.wa span{display:none}.wa{padding:0;width:42px;justify-content:center}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Pellizco, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3df9f"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg)"/><circle cx="32" cy="32" r="25" fill="#0f3b2e"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#c9a24a" stroke-width="1" stroke-dasharray="1.5 2.2"/><text x="32" y="42" font-family="Playfair Display,Georgia" font-weight="700" font-size="27" text-anchor="middle" fill="#e9d08a">P</text></svg>Pellizco</a>
   <ul><li><a href="#comprobar">Comprobar</a></li><li><a href="#directo">Resultados</a></li><li><a href="#mis-decimos">Mis décimos</a></li><li><a href="#premios">Premios</a></li></ul>
+  <a class="wa" id="waBtn" href="https://wa.me/?text=" target="_blank" rel="noopener" aria-label="Compartir Pellizco por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Compartir</span></a>
   <button class="how" id="howBtn">¿Cómo va?</button>
   <span class="pill" id="statusPill"><b></b><span id="statusTxt">Antes del sorteo</span></span>
 </div></nav>
@@ -1341,6 +1345,13 @@ try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTM
     }
   }
   setInterval(()=>{try{spawn()}catch(e){}},innerWidth<700?1200:850);for(let i=0;i<4;i++)setTimeout(spawn,200+i*250);
+})();
+
+/* ======================= COMPARTIR POR WHATSAPP (ARRIBA) ======================= */
+(function(){const a=$('#waBtn');if(!a)return;
+  const T=['¿Te ha tocado algo en la Lotería de Navidad? Aquí lo miras en un segundo, hasta con una foto del décimo 🍀','Yo ya tengo mis décimos guardados aquí, el día 22 me avisa si toca 🤞','Para no estar con el periódico y la lista: le haces foto al décimo y te dice si toca. Gratis 🎄'];
+  const set=()=>{const u=new URL(CONFIG.SITE_URL);u.searchParams.set('v','2');u.searchParams.set('utm_source','whatsapp');u.searchParams.set('utm_medium','share');u.searchParams.set('utm_campaign','boton_arriba');a.href='https://wa.me/?text='+encodeURIComponent(T[Math.random()*T.length|0]+'\n'+u.toString())};
+  set();a.addEventListener('click',()=>{track('share',{method:'whatsapp',slot:'nav'});setTimeout(set,500)});
 })();
 
 /* ======================= ARRANQUE ======================= */

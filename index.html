@@ -693,6 +693,8 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .uso-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.uso-kpi div{background:var(--card);border-radius:14px;padding:10px 12px}.uso-kpi b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:26px;line-height:1.1;color:var(--ink)}.uso-kpi span{font-size:12px;color:var(--mute)}
 .uso-g{background:var(--card);border-radius:14px;padding:8px 12px;margin-bottom:8px}.uso-g h4{margin:4px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}.uso-g div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.uso-g div:first-of-type{border-top:0}.uso-g b{font-variant-numeric:tabular-nums}
 .uso-n{font-size:12px;color:var(--mute);margin:8px 2px 0}
+.dupd{max-width:380px;width:calc(100% - 32px);border:0;border-radius:26px;padding:22px 20px 18px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 30px 80px rgb(0 0 0/.4)}
+.dupd::backdrop{background:rgb(6 20 14/.6);backdrop-filter:blur(4px)}.dupd .dup-ic{max-width:230px;margin:0 auto 12px;animation:bump .5s ease-out}.dupd h3{font-size:26px;margin:0 0 6px}.dupd p{color:var(--mute);margin:0 0 4px;font-size:16px;line-height:1.45}.dupd .row{flex-direction:column}.dupd .row .btn{width:100%}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1363,7 +1365,7 @@ function render(res,milestone){
     <div class="acts"><button class="btn red" id="againBtn">${pick('again')}</button>${v==='pre'||v==='pending'?'<button class="btn ghost" id="keepBtn">Guardar y avisarme</button>':''}<button class="btn ghost" id="shareBtn">Compartir</button></div></div>
     ${promoStrip(v)}</div>`;
   $('#againBtn').onclick=()=>{$('#comprobar').scrollIntoView({block:'start'});setTab('manual');const n=$('#numInput');n.value='';lastLen=0;slots()};
-  const kb=$('#keepBtn');if(kb)kb.onclick=()=>{res.forEach(r=>addSaved(r.num,r.amount,r.label));toast('¡Guardado! Te aviso en cuanto el bombo diga algo.');askNotify()};
+  const kb=$('#keepBtn');if(kb)kb.onclick=()=>{saveMany(res.map(r=>({num:r.num,amount:r.amount,label:r.label})),'resultado');askNotify()};
   $('#shareBtn').onclick=()=>share(win?`¡Me han tocado ${eur(gross)} en la Lotería de Navidad! 🎉`:'Ya he comprobado mis décimos de Navidad con Pellizco. ¿Y tú?');
   if(win){countUp();confetti(gross>=6000?320:gross>=100?160:70)}
   touched=false;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1527,6 +1529,27 @@ function hit(k){hitQ.push(k);if(!hitT)hitT=setInterval(()=>{const x=hitQ.shift()
       USO.map(([t,l])=>`<div class="uso-g"><h4>${t}</h4>${l.map(([k,lb])=>`<div><span>${lb}</span><b>${n(V[k])}</b></div>`).join('')}</div>`).join('')+
       `<p class="uso-n">Media: ${vis?(ck/vis).toFixed(1).replace('.',','):'0'} décimos por visita · ${pct(V.premiados||0,ck)} con premio · fotos leídas: ${pct((V.fotos_ok||0)+(V.fotos_movil||0),V.fotos||0)}. Datos anónimos desde el 21 de diciembre por la noche; actualizado ${new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}.</p>`};
 })();
+
+/* ======================= DÉCIMOS REPETIDOS: ¿TE HAS COMPRADO OTRO? ======================= */
+addSaved=function(num,amount,label){saved.push({id:Date.now()+Math.random(),num,amount,label:label||''});LS.set('mht_saved',saved);renderSaved()};
+const DUPQ=['¡Anda! El {n} ya lo tenías guardado. ¿Te has vuelto a encaprichar con él?','El {n} otra vez… ¿Es otro décimo o me estás poniendo a prueba?','Ya tenías el {n}. ¿Le has comprado otro a la de la administración?','¿Otro {n}? Eso es fe, y lo demás tonterías. ¿Lo sumo?'];
+const DUPM=['Ya tenías guardados {n}. ¿Te has comprado otros iguales?','Repites con {n}. ¿Son papeletas nuevas?'];
+function askDup(nums){return new Promise(res=>{let d=$('#dupDlg');if(!d){d=document.createElement('dialog');d.id='dupDlg';d.className='dupd';document.body.appendChild(d)}
+  const one=nums.length===1,list=nums.map(n=>'el '+n).join(nums.length>2?', ':' y ').replace(/, ([^,]*)$/,' y $1');
+  d.innerHTML=`<div class="dup-ic" aria-hidden="true">${decimo({num:nums[0],sm:true,amount:20})}</div><h3>${one?'¿Repetimos?':'¿Repetimos?'}</h3><p>${esc((L=>L[Math.random()*L.length|0])(one?DUPQ:DUPM).replace("{n}",one?nums[0]:list))}</p><div class="row"><button class="btn red" data-r="1">${one?'¡Sí, tengo otro!':'¡Sí, son otros!'}</button><button class="btn ghost" data-r="0">No, es el mismo</button></div>`;
+  d.onclick=e=>{const b=e.target.closest('[data-r]');if(b||e.target===d){d.close();res(!!(b&&b.dataset.r==='1'))}};
+  try{d.showModal()}catch(e){res(confirm(nums.join(', ')+' ya estaba guardado. ¿Es otro?'))}})}
+async function saveMany(list,how){
+  list=list.filter(t=>t&&t.num);if(!list.length)return 0;
+  const had=new Set(saved.map(s=>s.num)),rep=[...new Set(list.filter(t=>had.has(t.num)).map(t=>t.num))];
+  let add=list.filter(t=>!had.has(t.num)),extra=0;
+  if(rep.length&&await askDup(rep)){const more=list.filter(t=>had.has(t.num));add=add.concat(more);extra=more.length}
+  add.forEach(t=>addSaved(t.num,t.amount,t.label||''));
+  if(add.length){track('ticket_save',{method:how,n:add.length});toast(extra?(add.length>1?`¡Sumados! Tienes ${add.length} más en la cartera.`:`¡Sumado! Ya llevas ${saved.filter(s=>s.num===add[0].num).length} del ${add[0].num}.`):add.length>1?`¡${add.length} décimos guardados! Te aviso si el bombo dice algo.`:`Décimo ${add[0].num} guardado. Te aviso si toca.`)}
+  else toast('Vale, no lo duplico. Ya lo tenías a buen recaudo.');
+  return add.length}
+$('#saveBtn').onclick=async()=>{const n=pad($('#numInput').value);if(!n){toast('Primero escribe el número');return}const k=await saveMany([{num:n,amount,label:$('#labelInput').value.trim()}],'manual');if(k){$('#numInput').value='';$('#labelInput').value='';try{slots()}catch(e){}}};
+$('#bulkSave').onclick=()=>{const ns=parseNums($('#bulkInput').value),a=+$('#bulkAmount').value;if(!ns.length){toast('No encuentro números de 5 cifras');return}saveMany(ns.map(num=>({num,amount:a})),'bulk')};
 
 /* ======================= ARRANQUE ======================= */
 function route(){

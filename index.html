@@ -248,7 +248,6 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .decimo .d-t{margin-top:.2cqi;font-size:max(8px,4.6cqi);line-height:1.04;letter-spacing:.03em;color:transparent;-webkit-text-stroke:0;background:linear-gradient(180deg,#e9c45a,#c48f22 55%,#a8771a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 .4px 0 rgb(120 80 10/.35))}
 .decimo .d-t span{display:block}
 .decimo .d-date{font-size:max(7px,3.4cqi);font-weight:600;color:#14100b;margin-top:1cqi;letter-spacing:.005em}
-.decimo .d-orn2{width:46%;height:auto;margin-top:1.2cqi;display:block}
 .decimo .d-side{background:var(--wav) 0 0/6cqi auto,linear-gradient(180deg,#f7efdc,#efe2c2);box-shadow:inset 0 0 0 .3cqi rgb(184 140 60/.55);border-radius:2.2cqi;padding:1.4cqi 1.2cqi;display:grid;grid-template-rows:1fr auto;gap:1.4cqi;align-self:stretch}
 .decimo .d-side>div{background:none;border:0;padding:0}
 .decimo .d-side>.d-ov{border-radius:50%;background:var(--ros) center/100% 100% no-repeat,radial-gradient(closest-side,#fbf5e6 62%,transparent 64%);min-height:12cqi}
@@ -261,6 +260,14 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .decimo.gold{box-shadow:0 0 0 3px #c9a24a,0 12px 30px rgb(150 110 30/.35)}
 .decimo.sm .d-pr b:not(.big){font-size:max(7px,3cqi)}.decimo.sm .d-ov{min-height:8cqi}
 .decimo.sm .d-mid::before{display:none}.decimo.sm .d-side>.d-ov{display:none}.decimo.sm .d-side{grid-template-rows:1fr;align-content:center}.decimo.sm .d-side>.d-pr{aspect-ratio:auto;border-radius:1.6cqi;background:#fffaf0;box-shadow:0 0 0 .3cqi rgb(184 140 60/.5);padding:1.2cqi .4cqi}
+.decimo .d-orn2{display:flex;align-items:center;justify-content:center;gap:1.4cqi;width:44%;height:auto;margin-top:1.4cqi;filter:drop-shadow(0 .18cqi 0 rgb(255 255 255/.9)) drop-shadow(0 -.12cqi 0 rgb(110 74 12/.35))}
+.decimo .d-orn2 i{flex:1;height:max(1px,.32cqi);border-radius:9px;background:linear-gradient(90deg,transparent,#b8862a 35%,#e9c862)}
+.decimo .d-orn2 i:last-child{background:linear-gradient(270deg,transparent,#b8862a 35%,#e9c862)}
+.decimo .d-orn2 b{width:max(6px,1.9cqi);aspect-ratio:1;transform:rotate(45deg);border-radius:.25cqi;background:linear-gradient(135deg,#f6e3a0,#c99a32 50%,#8a6a24);box-shadow:inset .2cqi .2cqi 0 rgb(255 255 255/.55)}
+.decimo .d-side>.d-pr{background:#fffcf4;box-shadow:0 0 0 max(1px,.3cqi) #c99a32,0 0 0 max(2px,.7cqi) #fbf3df,0 0 0 max(2.5px,.95cqi) rgb(184 140 60/.55);aspect-ratio:auto;border-radius:2cqi;padding:1.4cqi .4cqi;margin:0 .6cqi .6cqi}
+.decimo .d-side>.d-pr b:not(.big){font-size:max(8px,3.1cqi);letter-spacing:-.01em}
+.decimo.sm .d-side>.d-pr b:not(.big){font-size:max(7px,2.7cqi)}
+.decimo.sm .d-side{align-content:center}.decimo.sm .d-side>.d-pr{align-self:center;padding:1.6cqi .3cqi;gap:.5cqi}.decimo .d-side>.d-pr b{margin:.5cqi 0}
 
 .lbl{font-size:13px;color:var(--mute);margin:16px 2px 8px;display:block;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#f1e2b6;border-color:var(--red)}
@@ -1199,7 +1206,7 @@ $('#cookieBtn').onclick=()=>{$('#consent').style.display='block'};
 
 /* ======================= DÉCIMOS (estética de boleto) ======================= */
 function PAINT(){return '<img class="d-img" src="natividad-2026.jpg?v=1" alt="" width="560" height="706" decoding="async">'}
-function ORN26_(){return '<svg class="d-orn2" viewBox="0 0 200 24" aria-hidden="true"><defs><linearGradient id="og26" x1="0" x2="1"><stop offset="0" stop-color="#b8862a"/><stop offset=".5" stop-color="#ecc964"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs><g fill="none" stroke="url(#og26)" stroke-width="2.2" stroke-linecap="round"><path d="M10 14c20-8 40 6 62-2 8-3 10-8 6-9s-6 4-2 6"/><path d="M190 14c-20-8-40 6-62-2-8-3-10-8-6-9s6 4 2 6"/></g><g fill="url(#og26)"><circle cx="100" cy="12" r="3.4"/><g transform="translate(100 12)">'+Array.from({length:8},(_,i)=>`<ellipse rx="2.6" ry="7.2" cy="-7.6" transform="rotate(${i*45})"/>`).join('')+'</g><circle cx="82" cy="12" r="2.6"/><circle cx="118" cy="12" r="2.6"/></g></svg>'}
+function ORN26_(){return '<span class="d-orn2" aria-hidden="true"><i></i><b></b><i></i></span>'}
 function WORDS_(){return ['CERO','UNO','DOS','TRES','CUATRO','CINCO','SEIS','SIETE','OCHO','NUEVE']}
 function BOMBO_(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="8.5" fill="none" stroke="#b89c6a" stroke-width="1.6"/><ellipse cx="12" cy="11" rx="3.6" ry="8.5" fill="none" stroke="#b89c6a" stroke-width="1.2"/><path d="M3.5 11h17M12 2.5v17" stroke="#b89c6a" stroke-width="1.2"/><path d="M8 22h8M12 19.5V22" stroke="#b89c6a" stroke-width="1.6" stroke-linecap="round"/></svg>'}
 function ORN_(){return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M3.6 3.6l12.8 12.8M16.4 3.6 3.6 16.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" fill="currentColor"/></svg>'}

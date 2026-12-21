@@ -170,7 +170,60 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 .hintrow .numhint{margin:0}
 .mutebtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .mutebtn svg{width:22px;height:22px}.mutebtn[aria-pressed=true]{background:var(--soft);color:var(--mute)}
+/* ===== números flotando junto al décimo ===== */
+.drift{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fl{position:absolute;display:grid;justify-items:center;gap:2px;padding:6px 14px 5px;border-radius:999px;border:1px solid rgb(201 162 74/.45);background:linear-gradient(160deg,rgb(255 255 255/.10),rgb(255 255 255/.02));backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);box-shadow:0 6px 20px rgb(0 0 0/.18);animation:flfade var(--d,5s) ease-in-out forwards;white-space:nowrap}
+.fl b{font-family:'Archivo Black',sans-serif;font-weight:400;letter-spacing:.06em;line-height:1;background:linear-gradient(135deg,#f7e6ad,#c9a24a 55%,#f1dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fl small{font-size:10px;font-weight:700;letter-spacing:.08em;color:#e9d9ae;opacity:.85;text-transform:uppercase}
+.fl.hot{border-color:rgb(241 220 156/.9);box-shadow:0 0 24px rgb(201 162 74/.45)}
+@keyframes flfade{0%{opacity:0;transform:translateY(14px) scale(.85);filter:blur(4px)}18%{opacity:1;transform:translateY(0) scale(1);filter:none}78%{opacity:.95}100%{opacity:0;transform:translateY(-26px) scale(.96);filter:blur(3px)}}
+/* ===== miniaturas de la publicidad ===== */
+.promo .pv{position:relative;height:150px;margin:-6px -6px 4px;border-radius:16px;overflow:hidden;background:rgb(0 0 0/.18);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.promos3 .promo .pv{height:136px}
+.pv *{box-sizing:border-box}
+/* Rebajón: tarjetas de chollos */
+.pv-reb .deal{position:absolute;width:122px;background:#fffdf8;border-radius:12px;padding:8px;color:#2a1215;box-shadow:0 10px 24px rgb(0 0 0/.35);animation:bob2 5s ease-in-out infinite}
+.pv-reb .deal:nth-child(1){left:8px;top:22px;transform:rotate(-7deg)}
+.pv-reb .deal:nth-child(2){left:calc(50% - 61px);top:10px;z-index:2;animation-delay:-1.6s}
+.pv-reb .deal:nth-child(3){right:8px;top:26px;transform:rotate(7deg);animation-delay:-3.2s}
+.deal .im{height:52px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(160deg,#f3ece0,#e6dccb)}
+.deal .im svg{width:40px;height:40px}
+.deal .bd{position:absolute;top:4px;right:4px;background:#e4002b;color:#fff;font:800 11px Inter,sans-serif;padding:3px 6px;border-radius:999px;box-shadow:0 3px 8px rgb(228 0 43/.4)}
+.deal .nm{font:700 10.5px Inter,sans-serif;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.deal .pr{display:flex;align-items:baseline;gap:5px;margin-top:2px;white-space:nowrap}.deal .pr b{font:800 14px Inter,sans-serif;color:#c4001f}.deal .pr s{font:600 10px Inter,sans-serif;color:#9a8a80}
+@keyframes bob2{50%{translate:0 -5px}}
+/* Clávalo: interfaz del juego */
+.pv-cla{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:radial-gradient(240px 140px at 20% 30%,rgb(255 159 26/.25),transparent 70%),#14130f}
+.pv-cla .prod{height:104px;border-radius:14px;background:linear-gradient(160deg,#2b2a24,#1d1c18);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.pv-cla .prod svg{width:70px;height:70px}
+.pv-cla .q{font:800 13px Inter,sans-serif;color:#f4eedf}.pv-cla .q span{color:#ffb547}
+.pv-cla .guess{display:flex;gap:4px;margin:8px 0}
+.pv-cla .guess i{font-style:normal;width:26px;height:32px;border-radius:7px;background:#2b2a24;border:1px solid rgb(255 181 71/.55);display:grid;place-items:center;font:800 17px 'Archivo Black',sans-serif;color:#ffd38a}
+.pv-cla .guess i.c{animation:caret 1s steps(2) infinite;border-color:#ffb547}
+@keyframes caret{50%{box-shadow:0 0 0 3px rgb(255 181 71/.35)}}
+.pv-cla .bar{height:6px;border-radius:4px;background:#2b2a24;overflow:hidden}.pv-cla .bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,#ffb547,#e85d04);animation:tick 6s linear infinite}
+@keyframes tick{from{width:100%}to{width:0}}
+.pv-cla .pts{position:absolute;right:12px;top:10px;font:800 13px Inter,sans-serif;color:#14130f;background:linear-gradient(135deg,#ffd38a,#ffb547);padding:4px 10px;border-radius:999px;animation:pts 3s ease-in-out infinite}
+@keyframes pts{0%,60%{transform:translateY(0);opacity:1}80%{transform:translateY(-6px) scale(1.08)}100%{opacity:1}}
+/* Zelaria: webs de ejemplo */
+.pv-zel{perspective:700px;background:radial-gradient(260px 160px at 50% 110%,rgb(201 162 74/.25),transparent 70%)}
+.pv-zel .br{position:absolute;width:150px;height:104px;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgb(0 0 0/.45);transition:transform .4s}
+.pv-zel .br:nth-child(1){left:10px;top:28px;transform:rotateY(18deg) rotate(-4deg)}
+.pv-zel .br:nth-child(2){left:calc(50% - 75px);top:14px;z-index:2;animation:bob2 6s ease-in-out infinite}
+.pv-zel .br:nth-child(3){right:10px;top:28px;transform:rotateY(-18deg) rotate(4deg)}
+.promo:hover .pv-zel .br:nth-child(1){transform:rotateY(8deg) rotate(-2deg) translateX(-4px)}.promo:hover .pv-zel .br:nth-child(3){transform:rotateY(-8deg) rotate(2deg) translateX(4px)}
+.br .tb{height:14px;display:flex;align-items:center;gap:3px;padding:0 6px;background:#eceae5}.br .tb i{width:5px;height:5px;border-radius:50%;background:#c9c4ba}
+.br .hero2{position:relative;height:56px;padding:8px;display:grid;align-content:end;gap:3px}
+.br .hero2 b{font:800 9.5px Inter,sans-serif;color:#fff;line-height:1.1;text-shadow:0 1px 3px rgb(0 0 0/.3)}
+.br .hero2 span{display:block;width:34px;height:9px;border-radius:999px}
+.br .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px 8px}.br .rows i{height:18px;border-radius:4px;background:#f0ede7}
+.br.r .hero2{background:linear-gradient(135deg,#7a2b12,#d97a2b)}.br.r .hero2 span{background:#ffd38a}
+.br.c .hero2{background:linear-gradient(135deg,#0b6b74,#5ec4c9)}.br.c .hero2 span{background:#fff}
+.br.g .hero2{background:linear-gradient(135deg,#111,#3a1d5c)}.br.g .hero2 span{background:#b8ff3a}
+.br .tag2{margin-left:auto;font:800 6.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b6457;padding:0;border-radius:0}
+@media (prefers-reduced-motion:reduce){.drift{display:none}}
 
+@media(max-width:900px){.hero #comprobar{margin-top:96px}.hero .wrap{gap:0}.fl{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}.pv-reb .deal,.pv-zel .br{animation:none}}
 .lbl{font-size:13px;color:var(--mute);margin:16px 2px 8px;display:block;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#f1e2b6;border-color:var(--red)}
 .field{width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:50px;padding:10px 14px;font-size:16px}.field:focus{border-color:var(--gold);outline:none}
@@ -194,6 +247,7 @@ textarea.field{min-height:120px;resize:vertical}
     <g fill="#e6cd85"><path class="tw" d="M300 90l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path class="tw" d="M610 50l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M880 300l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M180 300l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path class="tw" d="M1130 420l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path class="tw" d="M470 520l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/></g>
     <g fill="#f4eedf" opacity=".35"><circle cx="420" cy="160" r="1.6"/><circle cx="760" cy="90" r="1.4"/><circle cx="980" cy="380" r="1.6"/><circle cx="240" cy="440" r="1.4"/><circle cx="60" cy="160" r="1.6"/><circle cx="700" cy="420" r="1.4"/></g>
   </svg>
+  <div class="drift" id="drift" aria-hidden="true"></div>
   <div class="wrap">
   <div>
     <h1>¿Te ha tocado <em>el Gordo?</em></h1>
@@ -682,6 +736,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 <canvas id="confetti"></canvas>
 
 <script>
+window.addEventListener('error',e=>{try{window.gtag&&gtag('event','js_error',{msg:String(e.message).slice(0,90)})}catch(_){}});
 {
 /* ======================= CONFIGURACIÓN ======================= */
 const CONFIG={
@@ -945,7 +1000,7 @@ $('#amountChips').innerHTML=AMOUNTS.map(a=>`<button type="button" class="chip" d
 $('#bulkAmount').innerHTML=AMOUNTS.map(a=>`<option value="${a}">${a===20?'Décimo (20 €)':a===200?'Billete (200 €)':a+' €'}</option>`).join('');
 $('#amountChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#amountChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const o=$('#amountOther');if(b.dataset.a==='x'){o.style.display='block';o.focus()}else{o.style.display='none';amount=+b.dataset.a}});
 $('#amountOther').addEventListener('input',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(v>0)amount=v});
-const HINT=['Toca aquí y escribe tus 5 cifras','Una… ¡empezamos bien!','Dos. Esto promete.','Tres. Ya huele a turrón.','¡Una más y lo tienes!','¡Listo! Dale a comprobar'];
+const HINT=['Toca aquí y escribe tus 5 cifras','Una… ¡empezamos bien!','Dos. Esto promete.','Tres. Ya huele a turrón.','¡Una más y lo tienes!','¡Listo! Comprobando…'];
 function slots(){const v=$('#numInput').value,w=$('#numWrap');w.querySelectorAll('.slot').forEach((s,i)=>{const d=v[i]||'';if(s.textContent!==d){s.textContent=d;s.classList.toggle('on',!!d);if(d){s.style.animation='none';s.offsetWidth;s.style.animation=''}}s.classList.toggle('next',i===v.length)});w.classList.toggle('full',v.length===5);$('#numHint').textContent=HINT[v.length]}
 $('#numInput').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,5);slots()});
 slots();
@@ -1207,7 +1262,7 @@ function slots(){
   $('#numTicket').innerHTML=decimo({num:v,next:v.length<5?v.length:-1,fresh,shine:done,bump:fresh>=0,amount,label:$('#labelInput')?.value.trim()||'',aria:'Décimo '+(v||'sin número')});
   $('#numWrap').classList.toggle('full',v.length===5);$('#numHint').textContent=HINT[v.length];
   const go=$('#keypad .go');if(go)go.classList.toggle('ready',v.length===5);
-  if(fresh>=0){feel('tick',fresh);if(done)setTimeout(()=>feel('done'),140)}
+  if(fresh>=0){feel('tick',fresh);if(done){setTimeout(()=>feel('done'),140);clearTimeout(window.__auto);window.__auto=setTimeout(()=>{if($('#numInput').value.length===5)$('#pane-manual').requestSubmit()},650)}}
 }
 /* sensaciones: vibración y un clic suave */
 var AC=null,MUTED=!!LS.get('mht_mute',false);
@@ -1227,7 +1282,7 @@ function feel(kind,i){
     else if(kind==='done'){[783.99,987.77,1174.66,1567.98].forEach((f,k)=>{tone(f,t+k*.075,.5,.08);tone(f*2,t+k*.075,.25,.02)});[2093,2637,3136].forEach((f,k)=>tone(f,t+.32+k*.05,.35,.018))}
   }catch{}
 }
-$('#keypad').innerHTML=['1','2','3','4','5','6','7','8','9','del','0','go'].map(k=>k==='del'?'<button type="button" class="key alt" data-k="del" aria-label="Borrar">⌫</button>':k==='go'?'<button type="button" class="key go" data-k="go" aria-label="Comprobar">¡Ya!</button>':`<button type="button" class="key" data-k="${k}">${k}</button>`).join('');
+$('#keypad').innerHTML=['1','2','3','4','5','6','7','8','9','sp','0','del'].map(k=>k==='del'?'<button type="button" class="key alt" data-k="del" aria-label="Borrar">⌫</button>':k==='sp'?'<span aria-hidden="true"></span>':`<button type="button" class="key" data-k="${k}">${k}</button>`).join('');
 $('#keypad').addEventListener('pointerdown',e=>{const b=e.target.closest('.key');if(!b)return;e.preventDefault();b.classList.remove('hit');b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);
   const k=b.dataset.k,inp=$('#numInput');
   if(k==='go'){$('#pane-manual').requestSubmit();return}
@@ -1321,6 +1376,43 @@ async function readPhotos(files){
   const sel=fresh.flatMap(p=>p.sel.map(num=>({num,amount:p.amount})));
   if(sel.length){toast(sel.length>1?`¡Leídos ${sel.length} décimos! Comprobando…`:`¡Leído el ${sel[0].num}! Comprobando…`);setTimeout(()=>check(sel,'photo'),700)}
 }
+/* ======================= PUBLICIDAD CON MINIATURAS ======================= */
+Object.assign(PROMO.zelaria,{k:'Webs de otro nivel',t:'Webs modernas que venden solas.',p:'Diseñamos webs avanzadas para restaurantes, clínicas y gimnasios. Como esta, pero para tu negocio.',c:'Ver ejemplos'});
+Object.assign(PROMO.zelaria_big,{k:'Si el premio te da ideas',t:'Tu negocio, con una web de las que impresionan.',p:'Webs avanzadas y modernas, rápidas y listas para vender desde el primer día.',c:'Ver ejemplos'});
+function PV(b){
+  if(b==='rebajon'){const d=[['Auriculares','-45%','54,99','99,99','<path d="M10 30v-6a14 14 0 0 1 28 0v6" fill="none" stroke="#2a1215" stroke-width="3.2"/><rect x="7" y="28" width="9" height="13" rx="3" fill="#c4001f"/><rect x="32" y="28" width="9" height="13" rx="3" fill="#c4001f"/>'],['Cafetera','-38%','61,90','99,90','<rect x="13" y="12" width="22" height="26" rx="4" fill="#2a1215"/><rect x="17" y="26" width="14" height="9" rx="2" fill="#c8913f"/><rect x="11" y="38" width="26" height="4" rx="2" fill="#2a1215"/><circle cx="24" cy="18" r="3" fill="#e4002b"/>'],['Zapatillas','-52%','47,50','99,00','<path d="M6 32c6 0 10-6 14-12l6 4c4 3 10 5 16 6v6H6z" fill="#2a1215"/><path d="M6 36h36v4H6z" fill="#e4002b"/><path d="M22 24l3 2M25 21l3 2" stroke="#fff" stroke-width="1.6"/>']];
+    return `<div class="pv pv-reb" aria-hidden="true">${d.map(x=>`<div class="deal"><div class="im"><svg viewBox="0 0 48 48">${x[4]}</svg></div><span class="bd">${x[1]}</span><div class="nm">${x[0]}</div><div class="pr"><b>${x[2]} €</b><s>${x[3]} €</s></div></div>`).join('')}</div>`}
+  if(b==='juego')return `<div class="pv pv-cla" aria-hidden="true"><div class="prod"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="24" rx="3" fill="#3a3830"/><rect x="8" y="12" width="32" height="18" rx="1.5" fill="url(#tvg)"/><defs><linearGradient id="tvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#e85d04"/></linearGradient></defs><path d="M18 37h12l2 3H16z" fill="#3a3830"/></svg></div><div><div class="q">¿Cuánto <span>cuesta?</span></div><div class="guess"><i>3</i><i>4</i><i>9</i><i class="c">_</i></div><div class="bar"><i></i></div></div><span class="pts">+250 pts</span></div>`;
+  if(b==='zelaria')return `<div class="pv pv-zel" aria-hidden="true">${[['r','Restaurante','Reserva tu mesa'],['c','Clínica','Tu mejor sonrisa'],['g','Gimnasio','Entrena hoy']].map(x=>`<div class="br ${x[0]}"><div class="tb"><i></i><i></i><i></i><b class="tag2">${x[1]}</b></div><div class="hero2"><b>${x[2]}</b><span></span></div><div class="rows"><i></i><i></i><i></i></div></div>`).join('')}</div>`;
+  return '';
+}
+function promoHTML(key,slot){
+  const p=PROMO[key];track('cta_view',{brand:p.b,slot,variant:key});
+  return `<a class="promo ${p.b}" href="${esc(out(p.b,slot,key))}" target="_blank" rel="noopener" data-brand="${p.b}" data-slot="${slot}" data-variant="${key}"><span class="glow"></span>${PV(p.b)}<div><span class="mark">${ICON[p.b]}${NAME[p.b]}</span><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><small>${esc(p.k)}</small></div><span class="go">${esc(p.c)} →</span></a>`;
+}
+try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTML(k,'band')).join('')}catch(e){console.error(e)}
+/* ======================= NÚMEROS QUE APARECEN JUNTO AL DÉCIMO ======================= */
+(function(){
+  const layer=$('#drift'),hero=$('.hero');if(!layer||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const PRZ=['Pedrea · 100 €','Pedrea · 100 €','Pedrea · 100 €','Reintegro','5.º premio · 6.000 €','4.º premio · 20.000 €','Pedrea · 100 €','3.er premio · 50.000 €','2.º premio · 125.000 €','El Gordo · 400.000 €'];
+  const pool=()=>{const r=[];if(R.primero)r.push([R.primero,'El Gordo · 400.000 €',1]);if(R.segundo)r.push([R.segundo,'2.º premio · 125.000 €',1]);if(R.tercero)r.push([R.tercero,'3.er premio · 50.000 €',1]);R.cuartos.forEach(n=>r.push([n,'4.º premio · 20.000 €',1]));R.quintos.forEach(n=>r.push([n,'5.º premio · 6.000 €',0]));PED.forEach(n=>r.length<60&&r.push([n,'Pedrea · 100 €',0]));return r};
+  const hit=(x,y,w,h,rs)=>rs.some(q=>x<q.right+14&&x+w>q.left-14&&y<q.bottom+10&&y+h>q.top-10);
+  function spawn(){
+    if(document.hidden||layer.childElementCount>(innerWidth<700?5:9))return;
+    const hb=hero.getBoundingClientRect();if(hb.bottom<0||hb.top>innerHeight)return;
+    const avoid=['#comprobar','.hero h1','#heroLead','#countdown','.trust'].map(s=>$(s)).filter(Boolean).map(e=>e.getBoundingClientRect());
+    const real=pool(),useReal=real.length&&Math.random()<.7,it=useReal?real[Math.random()*real.length|0]:[String(Math.random()*1e5|0).padStart(5,'0'),PRZ[Math.random()*PRZ.length|0],0];
+    const big=Math.random()<.25,fs=big?26:16+Math.random()*6,w=fs*4.3+30,h=fs+26;
+    for(let t=0;t<16;t++){
+      const x=Math.random()*(hb.width-w-8)+4,y=Math.random()*(hb.height-h-60)+8;
+      if(hit(x+hb.left,y+hb.top,w,h,avoid))continue;
+      const el=document.createElement('span');el.className='fl'+(it[2]||big?' hot':'');el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--d',(4.2+Math.random()*2.2)+'s');
+      el.innerHTML=`<b style="font-size:${fs.toFixed(0)}px">${esc(it[0])}</b><small>${esc(it[1])}</small>`;
+      el.addEventListener('animationend',()=>el.remove());layer.appendChild(el);return;
+    }
+  }
+  setInterval(()=>{try{spawn()}catch(e){}},innerWidth<700?1200:850);for(let i=0;i<4;i++)setTimeout(spawn,200+i*250);
+})();
 
 /* ======================= ARRANQUE ======================= */
 function route(){
@@ -1337,7 +1429,7 @@ function startDemoLive(){
   setTimeout(tick,2500);
 }
 addEventListener('hashchange',route);
-renderBoard();renderSaved();renderStatus();route();poll();schedule();
+[renderBoard,renderSaved,renderStatus,route,poll,schedule].forEach(f=>{try{f()}catch(e){console.error(e)}});
 track('page_view_custom',{sid:SID,ref:document.referrer?new URL(document.referrer).hostname:'direct'});
 }
 </script>

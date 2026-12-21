@@ -751,7 +751,7 @@ const CONFIG={
   DRAW_END:'2026-12-22T13:30:00Z',
   REBAJON:'https://xn--rebajn-fxa.com',
   REBAJON_GAME:'https://xn--rebajn-fxa.com/juego',
-  ZELARIA:'https://zelaria.es',
+  ZELARIA:'https://zelariaoficial.github.io/Pellizco/Zelaria-ejemplos-webs.pdf',
   UTM_SOURCE:'pellizco',UTM_CAMPAIGN:'loteria_navidad_2026'
 };
 /* Formato de RESULTS_URL:
@@ -1394,14 +1394,15 @@ try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTM
 /* ======================= NÚMEROS QUE APARECEN JUNTO AL DÉCIMO ======================= */
 (function(){
   const layer=$('#drift'),hero=$('.hero');if(!layer||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const PRZ=['Pedrea · 100 €','Pedrea · 100 €','Pedrea · 100 €','Reintegro','5.º premio · 6.000 €','4.º premio · 20.000 €','Pedrea · 100 €','3.er premio · 50.000 €','2.º premio · 125.000 €','El Gordo · 400.000 €'];
-  const pool=()=>{const r=[];if(R.primero)r.push([R.primero,'El Gordo · 400.000 €',1]);if(R.segundo)r.push([R.segundo,'2.º premio · 125.000 €',1]);if(R.tercero)r.push([R.tercero,'3.er premio · 50.000 €',1]);R.cuartos.forEach(n=>r.push([n,'4.º premio · 20.000 €',1]));R.quintos.forEach(n=>r.push([n,'5.º premio · 6.000 €',0]));PED.forEach(n=>r.length<60&&r.push([n,'Pedrea · 100 €',0]));return r};
+  const pool=()=>{const r=[],add=(n,l,h)=>n&&r.push([n,l,h]);
+    if(R.primero||R.segundo||R.tercero||R.cuartos.length||R.quintos.length||PED.size){add(R.primero,'El Gordo · 400.000 €',1);add(R.segundo,'2.º premio · 125.000 €',1);add(R.tercero,'3.er premio · 50.000 €',1);R.cuartos.forEach(n=>add(n,'4.º premio · 20.000 €',1));R.quintos.forEach(n=>add(n,'5.º premio · 6.000 €',0));[...PED].sort(()=>Math.random()-.5).slice(0,80).forEach(n=>add(n,'Pedrea · 100 €',0));return r}
+    add(DEMO.primero,'Gordo de 2025',1);add(DEMO.segundo,'2.º premio 2025',1);add(DEMO.tercero,'3.er premio 2025',1);DEMO.cuartos.forEach(n=>add(n,'4.º premio 2025',0));DEMO.quintos.forEach(n=>add(n,'5.º premio 2025',0));return r};
   const hit=(x,y,w,h,rs)=>rs.some(q=>x<q.right+14&&x+w>q.left-14&&y<q.bottom+10&&y+h>q.top-10);
   function spawn(){
     if(document.hidden||layer.childElementCount>(innerWidth<700?5:9))return;
     const hb=hero.getBoundingClientRect();if(hb.bottom<0||hb.top>innerHeight)return;
     const avoid=['#comprobar','.hero h1','#heroLead','#countdown','.trust'].map(s=>$(s)).filter(Boolean).map(e=>e.getBoundingClientRect());
-    const real=pool(),useReal=real.length&&Math.random()<.7,it=useReal?real[Math.random()*real.length|0]:[String(Math.random()*1e5|0).padStart(5,'0'),PRZ[Math.random()*PRZ.length|0],0];
+    const real=pool();if(!real.length)return;const it=real[Math.random()*real.length|0];
     const big=Math.random()<.25,fs=big?26:16+Math.random()*6,w=fs*4.3+30,h=fs+26;
     for(let t=0;t<16;t++){
       const x=Math.random()*(hb.width-w-8)+4,y=Math.random()*(hb.height-h-60)+8;

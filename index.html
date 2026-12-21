@@ -61,7 +61,7 @@ nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;font-si
 .demo{background:var(--foil);color:#1d1606;font-size:14px;text-align:center;padding:8px 16px;font-weight:700;display:none}
 .wa{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px 0 12px;border-radius:999px;background:linear-gradient(180deg,#2bd46b,#1fae55);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgb(31 174 85/.35),0 0 0 1px rgb(255 255 255/.18) inset;white-space:nowrap;transition:transform .15s}
 .wa svg{width:19px;height:19px}.wa:hover{transform:translateY(-1px)}.wa:active{transform:scale(.96)}
-@media(max-width:900px){.wa{margin-left:auto}}@media(max-width:420px){.wa span{display:none}.wa{padding:0;width:42px;justify-content:center}}
+@media(max-width:900px){.wa{margin-left:auto}.wa+.how{margin-left:8px}}.ph .pn{width:100%}@media(max-width:420px){.wa span{display:none}.wa{padding:0;width:42px;justify-content:center}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Pellizco, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3df9f"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg)"/><circle cx="32" cy="32" r="25" fill="#0f3b2e"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#c9a24a" stroke-width="1" stroke-dasharray="1.5 2.2"/><text x="32" y="42" font-family="Playfair Display,Georgia" font-weight="700" font-size="27" text-anchor="middle" fill="#e9d08a">P</text></svg>Pellizco</a>
@@ -228,6 +228,13 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 @media (prefers-reduced-motion:reduce){.drift{display:none}}
 
 @media(max-width:900px){.hero #comprobar{margin-top:96px}.hero .wrap{gap:0}.fl{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}.pv-reb .deal,.pv-zel .br{animation:none}}
+.pitems{display:grid;gap:8px;margin-top:10px}.pit{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;opacity:.55;transition:opacity .2s}.pit.on{opacity:1}
+.pk{min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(16px,4.6vw,20px);letter-spacing:.06em;cursor:pointer;color:var(--ink);padding:0 6px;white-space:nowrap}
+.pit.on .pk{border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,#f6ead0)}
+.pa{width:92px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;font-weight:700;color:var(--ink)}
+@media(max-width:420px){.ph{grid-template-columns:52px minmax(0,1fr)!important}.ph img{width:52px!important;height:52px!important}.pk{letter-spacing:.03em}}
+.pn{margin-top:8px;width:100%;min-height:42px;border:2px dashed var(--line);border-radius:14px;padding:0 12px;font-size:16px;background:transparent}
+
 .lbl{font-size:13px;color:var(--mute);margin:16px 2px 8px;display:block;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#f1e2b6;border-color:var(--red)}
 .field{width:100%;border:2px solid var(--line);background:var(--card);border-radius:16px;min-height:50px;padding:10px 14px;font-size:16px}.field:focus{border-color:var(--gold);outline:none}
@@ -1293,19 +1300,19 @@ async function readLocal(img){const w=await getWorker();const {data:{text}}=awai
 async function readPhotos(files){
   const list=[...files].filter(f=>f.type.startsWith('image/'));if(!list.length)return;
   track('ocr_upload',{n:list.length});
-  const fresh=list.map(f=>({url:URL.createObjectURL(f),file:f,msg:'Mirando tu décimo con lupa…',prog:.15,cands:[],sel:[],amount:20}));
+  const fresh=list.map(f=>({url:URL.createObjectURL(f),file:f,msg:'Mirando tu décimo con lupa…',prog:.15,cands:[],sel:[],items:[],amount:20}));
   photos.push(...fresh);renderPhotos();
   await Promise.all(fresh.map(async p=>{
     try{
       const {img,url}=await shrink(p.file);p.prog=.45;renderPhotos();
       let ok=false;
-      if(CONFIG.OCR_URL){try{const ds=await readAI(url);if(ds.length){p.cands=ds.map(d=>d.numero);p.sel=[...p.cands];p.amount=ds[0].importe||20;ok=true;track('ocr_result',{via:'ia',found:ds.length})}}catch(e){track('ocr_error',{via:'ia'})}}
-      if(!ok){p.msg='La IA está tímida, lo intento con el móvil…';p.prog=.7;renderPhotos();try{const r=await readLocal(img);p.cands=r.nums;p.sel=r.nums.slice(0,1);p.amount=r.amount;ok=r.nums.length>0;track('ocr_result',{via:'movil',found:r.nums.length})}catch(e){}}
-      p.prog=1;p.msg=ok?(p.cands.length>1?`¡Pillados ${p.cands.length} décimos! Desmarca el que no sea tuyo.`:'¡Pillado! Si no es este, toca y corrígelo.'):'No lo veo claro. Escríbelo aquí abajo:';
+      if(CONFIG.OCR_URL){try{const ds=await readAI(url);if(ds.length){p.items=ds.map(d=>({num:d.numero,amount:+d.importe||20,on:true}));ok=true;track('ocr_result',{via:'ia',found:ds.length})}}catch(e){track('ocr_error',{via:'ia'})}}
+      if(!ok){p.msg='La IA está tímida, lo intento con el móvil…';p.prog=.7;renderPhotos();try{const r=await readLocal(img);p.items=r.nums.map((n,k)=>({num:n,amount:r.amount||20,on:k===0}));ok=r.nums.length>0;track('ocr_result',{via:'movil',found:r.nums.length})}catch(e){}}
+      p.prog=1;p.msg=ok?(p.items.length>1?`¡Pillados ${p.items.length}! Revisa cuánto juegas en cada uno.`:'¡Pillado! Si no es este, toca y corrígelo.'):'No lo veo claro. Escríbelo aquí abajo:';
     }catch(e){p.prog=1;p.msg='La foto me ha salido borrosa (o yo sin gafas). Escríbelo aquí abajo:'}
     renderPhotos();
   }));
-  const sel=fresh.flatMap(p=>p.sel.map(num=>({num,amount:p.amount})));
+  const sel=fresh.flatMap(p=>(p.items||[]).filter(x=>x.on).map(x=>({num:x.num,amount:x.amount})));
   if(sel.length){toast(sel.length>1?`¡Leídos ${sel.length} décimos! Comprobando…`:`¡Leído el ${sel[0].num}! Comprobando…`);setTimeout(()=>check(sel,'photo'),700)}
 }
 /* ======================= PUBLICIDAD CON MINIATURAS ======================= */
@@ -1352,6 +1359,23 @@ try{$('#promoBand').innerHTML=['rebajon_lose','juego','zelaria'].map(k=>promoHTM
   const T=['¿Te ha tocado algo en la Lotería de Navidad? Aquí lo miras en un segundo, hasta con una foto del décimo 🍀','Yo ya tengo mis décimos guardados aquí, el día 22 me avisa si toca 🤞','Para no estar con el periódico y la lista: le haces foto al décimo y te dice si toca. Gratis 🎄'];
   const set=()=>{const u=new URL(CONFIG.SITE_URL);u.searchParams.set('v','2');u.searchParams.set('utm_source','whatsapp');u.searchParams.set('utm_medium','share');u.searchParams.set('utm_campaign','boton_arriba');a.href='https://wa.me/?text='+encodeURIComponent(T[Math.random()*T.length|0]+'\n'+u.toString())};
   set();a.addEventListener('click',()=>{track('share',{method:'whatsapp',slot:'nav'});setTimeout(set,500)});
+})();
+
+/* ======================= FOTOS: IMPORTE PROPIO PARA CADA DÉCIMO ======================= */
+(function(){
+  const old=$('#photoList'),pl=old.cloneNode(false);old.replaceWith(pl);
+  const opts=a=>{const l=AMOUNTS.includes(a)?AMOUNTS:[a,...AMOUNTS];return l.map(v=>`<option value="${v}" ${v===a?'selected':''}>${v===200?'Billete 200':String(v).replace('.',',')} €</option>`).join('')};
+  window.renderPhotos=renderPhotos=function(){
+    pl.innerHTML=photos.map((p,i)=>`<div class="ph"><img src="${p.url}" alt="Foto ${i+1}"><div><small>${esc(p.msg)}</small>${p.prog<1?`<div class="bar"><i style="width:${Math.round(p.prog*100)}%"></i></div>`:''}
+      <div class="pitems">${(p.items||[]).map((x,k)=>`<div class="pit${x.on?' on':''}"><button type="button" class="pk num" data-i="${i}" data-k="${k}" aria-pressed="${x.on}">${x.num}</button><select class="pa" data-i="${i}" data-k="${k}" aria-label="Importe del ${x.num}">${opts(x.amount)}</select></div>`).join('')}
+      <input inputmode="numeric" maxlength="5" placeholder="+ Añadir número" data-i="${i}" class="pn" aria-label="Añadir número a mano"></div></div></div>`).join('');
+    $('#photoActions').hidden=!photos.length;
+  };
+  pl.addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const x=photos[b.dataset.i].items[b.dataset.k];x.on=!x.on;b.setAttribute('aria-pressed',x.on);b.parentNode.classList.toggle('on',x.on)});
+  pl.addEventListener('change',e=>{const t=e.target,p=photos[t.dataset.i];if(!p)return;
+    if(t.classList.contains('pa')){p.items[t.dataset.k].amount=+t.value;track('ocr_amount_edit',{a:+t.value})}
+    if(t.classList.contains('pn')){const n=pad(t.value);if(n){p.items.push({num:n,amount:20,on:true});renderPhotos()}}});
+  $('#photoCheck').onclick=()=>{const l=photos.flatMap(p=>(p.items||[]).filter(x=>x.on).map(x=>({num:x.num,amount:x.amount})));if(!l.length){toast('Marca al menos un número');return}check(l,'photo')};
 })();
 
 /* ======================= ARRANQUE ======================= */

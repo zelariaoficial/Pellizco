@@ -681,7 +681,17 @@ dialog{border:0;border-radius:28px;padding:0;max-width:560px;width:calc(100% - 2
 @media(max-width:520px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
 /* bienvenida */
-#hello{max-width:440px;overflow:hidden}
+#hello{max-width:440px;overflow:hidden auto;max-height:92dvh;overscroll-behavior:contain}
+.hl-top p{max-width:330px;margin-inline:auto!important;line-height:1.45}
+.hl-more{margin:12px 18px 0;border:1px solid rgb(201 162 74/.45);border-radius:18px;background:linear-gradient(180deg,rgb(201 162 74/.08),transparent)}
+.hl-more summary:focus{outline:none}.hl-more summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:18px}.hl-more summary{list-style:none;cursor:pointer;padding:12px 44px 12px 16px;position:relative;display:block}.hl-more summary::-webkit-details-marker{display:none}
+.hl-more summary span{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:17px;display:block}.hl-more summary small{font-size:13px;color:var(--mute)}
+.hl-more summary::after{content:'+';position:absolute;right:14px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:50%;background:var(--foil);color:#3a2a08;display:grid;place-items:center;font-weight:700;transition:rotate .25s}
+.hl-more[open] summary::after{rotate:45deg}
+.hl-more ul{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:10px}
+.hl-more li{font-size:14px;line-height:1.45;color:var(--mute);padding-left:22px;position:relative;animation:pop .35s backwards}
+.hl-more li::before{content:'✦';position:absolute;left:0;top:0;color:var(--gold)}.hl-more li b{color:var(--ink,#1b1b1b)}
+.hl-more li:nth-child(2){animation-delay:.05s}.hl-more li:nth-child(3){animation-delay:.1s}.hl-more li:nth-child(4){animation-delay:.15s}.hl-more li:nth-child(5){animation-delay:.2s}.hl-more li:nth-child(6){animation-delay:.25s}
 .hl-top{background:radial-gradient(400px 200px at 90% 0,rgb(201 162 74/.3),transparent 70%),linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf;padding:26px 24px 34px;text-align:center;position:relative}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
@@ -700,12 +710,22 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
   <div class="acts"><button class="btn red" id="cOk">Aceptar</button><button class="btn ghost" id="cNo">Solo lo necesario</button></div>
 </div>
 
-<dialog id="hello" aria-labelledby="helloT"><div class="hl-top"><h3 id="helloT">¡Así de fácil!</h3><p>Tres pasos y sabrás si te ha tocado.</p></div>
+<dialog id="hello" aria-labelledby="helloT"><div class="hl-top"><h3 id="helloT">¿Te ha tocado?</h3><p>Pellizco te dice en un segundo si tu décimo de Navidad tiene premio y cuánto te llevas de verdad. Gratis y sin registrarte.</p></div>
   <ol class="hl-steps">
     <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e6efe6"/><rect x="14" y="22" width="36" height="26" rx="7" fill="#0f3b2e"/><path d="M25 22l3-5h8l3 5z" fill="#0a2a20"/><circle cx="32" cy="35" r="8" fill="#f7f2e7"/><circle cx="32" cy="35" r="4.5" fill="#c9a24a"/></svg><div><b>1. Foto o número</b><span>Haz una foto al décimo o escribe sus 5 cifras.</span></div></li>
     <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead2"/><circle cx="32" cy="32" r="16" fill="#b8913c"/><circle cx="32" cy="32" r="12" fill="#e6cd85"/><text x="32" y="38" font-family="Playfair Display,Georgia" font-weight="700" font-size="16" text-anchor="middle" fill="#5a4211">€</text></svg><div><b>2. ¿Cuánto juegas?</b><span>Décimo entero o tu participación. Nosotros hacemos las cuentas.</span></div></li>
     <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f2e2e4"/><path d="M24 20h16l-2 14a6 6 0 0 1-12 0z" fill="#7a1f2b"/><rect x="30.5" y="38" width="3" height="10" fill="#7a1f2b"/><rect x="25" y="47" width="14" height="3" rx="1.5" fill="#7a1f2b"/><path d="M46 14l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z" fill="#c9a24a"/></svg><div><b>3. ¡A celebrarlo!</b><span>Te lo decimos al momento. El día 22, en directo.</span></div></li>
   </ol>
+  <details class="hl-more"><summary><span>Para los más curiosos</span><small>Lo que solo te deja hacer Pellizco</small></summary>
+    <ul>
+      <li><b>Una foto, todos los décimos.</b> Fotografía tu montón de décimos o participaciones de una vez y los leemos todos.</li>
+      <li><b>No se escapa ningún premio.</b> Además del Gordo y la pedrea, miramos aproximaciones, centenas, terminaciones y reintegro, y los sumamos.</li>
+      <li><b>Lo que te queda limpio.</b> Restamos lo que se queda Hacienda y hacemos la cuenta de tu participación, aunque juegues 2 €.</li>
+      <li><b>Tu cartera de décimos.</b> Guarda los del trabajo, la familia o el bar con su nombre. Se quedan en tu móvil.</li>
+      <li><b>En directo, sin recargar.</b> El día 22, tus décimos se comprueban solos a medida que cantan los niños de San Ildefonso.</li>
+      <li><b>Te avisamos.</b> Activa el aviso, deja Pellizco abierto y te avisamos si toca. Sin estar pegado a la tele.</li>
+    </ul>
+  </details>
   <div class="hl-go"><button class="btn red" id="helloGo">¡A por el Gordo!</button></div>
 </dialog>
 
@@ -1181,10 +1201,11 @@ function suspense(done){
 /* ======================= BIENVENIDA ======================= */
 const hello=$('#hello');
 function openHello(){try{hello.showModal()}catch{hello.setAttribute('open','')}track('howto_open',{})}
-$('#helloGo').onclick=()=>{hello.close();LS.set('mht_hello',1);$('#numInput').focus();track('howto_done',{})};
-hello.addEventListener('click',e=>{if(e.target===hello){hello.close();LS.set('mht_hello',1)}});
+document.querySelector('.hl-more')?.addEventListener('toggle',e=>e.target.open&&track('howto_more',{}));
+$('#helloGo').onclick=()=>{hello.close();LS.set('pz_hello2',1);$('#numInput').focus();track('howto_done',{})};
+hello.addEventListener('click',e=>{if(e.target===hello){hello.close();LS.set('pz_hello2',1)}});
 $('#howBtn').onclick=openHello;
-if(!LS.get('mht_hello',0)&&!location.hash.includes('admin'))setTimeout(openHello,700);
+if(!LS.get('pz_hello2',0)&&!location.hash.includes('admin'))setTimeout(openHello,700);
 
 /* ======================= PREMIOS (barras) ======================= */
 const PZ=[['El Gordo',400000],['Segundo premio',125000],['Tercer premio',50000],['Cuarto premio (2)',20000],['Quinto premio (8)',6000],['Aproximación al Gordo',2000],['Aproximación al segundo',1250],['Aproximación al tercero',960],['Pedrea (1.794)',100],['Centenas',100],['Dos últimas cifras',100],['Reintegro',20]];

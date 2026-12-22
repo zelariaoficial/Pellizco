@@ -419,6 +419,16 @@ textarea.field{min-height:120px;resize:vertical}
 .promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.promos{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="sec adios" id="adios" hidden><div class="wrap">
+  <div class="adios-card">
+    <div class="adios-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c9a24a"/><circle cx="32" cy="32" r="25" fill="#0f3b2e"/><path d="M32 14l4.6 10.6 11.4 1-8.7 7.5 2.7 11.2L32 38.4l-10 5.9 2.7-11.2-8.7-7.5 11.4-1z" fill="#f3df9f"/></svg></div>
+    <h2>El sorteo de 2026 ya es historia</h2>
+    <p class="adios-lead">Los niños de San Ildefonso ya han guardado las bolas y el bombo se va a dormir hasta el año que viene. Gracias por pasar por Pellizco.</p>
+    <div class="adios-res" id="adiosRes"></div>
+    <p class="adios-lead">El comprobador sigue abierto: si aún tienes décimos en la cartera, el de la nevera o el que te dio tu cuñado, compruébalos arriba.</p>
+    <p class="adios-bye">Nos vemos el <b>22 de diciembre de 2027</b>. Con el bombo lleno y los polvorones a mano.</p>
+  </div>
+</div></section>
 <section class="sec" id="extras"><div class="wrap">
   <div class="sec-h"><div><h2>Toque o no toque…</h2><p>…aquí tienes tres sitios que sí dan alegrías todo el año.</p></div></div>
   <div class="promos" id="promoBand"></div>
@@ -709,6 +719,14 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .bell svg{width:21px;height:21px}.bell:active{transform:scale(.92)}.bell.off{color:#a8a291;opacity:.85}.bell[hidden]{display:none}
 @media(min-width:821px){.bell{right:22px;bottom:22px}}
 .pednote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgb(201 162 74/.14);border:1px solid rgb(201 162 74/.45);font-size:14px;line-height:1.45;color:var(--ink)}
+body.closed #directo,body.closed #mis-decimos,body.closed #premios,body.closed #countdown,body.closed nav ul,body.closed #howBtn,body.closed .bell,body.closed .pzt-wrap,body.closed #saveBtn{display:none!important}
+body.closed #adios{display:block}
+.adios{padding-bottom:10px}.adios-card{max-width:720px;margin:0 auto;text-align:center;background:linear-gradient(160deg,#12432f,#0a2a20);color:#f4eedf;border:1px solid rgb(201 162 74/.5);border-radius:28px;padding:34px 22px 30px;box-shadow:0 24px 60px rgb(0 0 0/.22);position:relative;overflow:hidden}
+.adios-card::before{content:"";position:absolute;inset:auto -60px -80px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgb(201 162 74/.18),transparent)}
+.adios-ic{width:64px;height:64px;margin:0 auto 12px;animation:bump 1.2s ease-out}.adios-card h2{color:#f4eedf;font-size:clamp(28px,6vw,40px);margin:0 0 10px}
+.adios-lead{color:#d9d3c2;font-size:16px;line-height:1.55;max-width:34em;margin:0 auto 14px}.adios-bye{margin:18px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(19px,4.4vw,23px);color:#ecd492}.adios-bye b{color:#fff3cf}
+.adios-res{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 18px}.adios-res span{display:inline-flex;flex-direction:column;align-items:center;min-width:92px;padding:9px 12px;border-radius:16px;background:rgb(255 255 255/.06);border:1px solid rgb(201 162 74/.35)}
+.adios-res small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#cfc4a0}.adios-res b{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;letter-spacing:.06em;color:#fff}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1597,6 +1615,19 @@ function chime(big){if(!ALSND)return;try{AC=AC||new (window.AudioContext||window
   const need=()=>phase()==='final'&&PED.size<1794;
   const _r=render;render=function(...a){_r(...a);try{if(need()){const c=$('#resultado .res .acts')||$('#resultado .res>*')||$('#resultado');if(c&&!$('#resultado .pednote'))c.insertAdjacentHTML(c.classList.contains('acts')?'beforebegin':'beforeend',NOTE)}}catch(e){}};
   const _s=renderStatus;renderStatus=function(){_s();try{if(need())$('#boardSub').textContent='Sorteo terminado. Ya están los 13 premios grandes; la pedrea la añadimos en cuanto haya una lista fiable.'}catch(e){}};
+})();
+
+/* ======================= MODO CERRADO: FIN DEL SORTEO 2026 ======================= */
+(function(){const CLOSE_AT=Date.parse('2026-12-22T22:00:00+01:00');let done=false;
+  const isClosed=()=>/cerrado/.test(location.hash)||Date.now()>=CLOSE_AT||R.cerrado===true;
+  function go(){if(done||!isClosed())return;done=true;document.body.classList.add('closed');$('#adios').hidden=false;
+    try{$('#heroLead').textContent='El sorteo de 2026 ya terminó, pero el comprobador sigue abierto: escribe tu número o hazle una foto al décimo y te decimos al momento si tiene premio.'}catch(e){}
+    try{const h=$('#extras .sec-h');h.innerHTML='<div><h2>Y mientras faltan 365 días…</h2><p>…estos tres sí reparten alegrías todo el año, sin bombo ni niños cantando.</p></div>'}catch(e){}
+    fillRes();const hc=()=>{try{if(hello.open)hello.close()}catch(e){}};hc();setTimeout(hc,800);setTimeout(hc,1600);track('closed_view',{})}
+  function fillRes(){try{const it=[['El Gordo',R.primero],['Segundo',R.segundo],['Tercero',R.tercero]].filter(x=>x[1]);$('#adiosRes').innerHTML=it.map(([l,n])=>`<span><small>${l}</small><b>${n}</b></span>`).join('')}catch(e){}}
+  const _oh=openHello;openHello=function(){if(isClosed())return;_oh()};
+  go();setInterval(go,60000);
+  const _s=renderStatus;renderStatus=function(){_s();go();if(done)fillRes()};
 })();
 
 /* ======================= ARRANQUE ======================= */

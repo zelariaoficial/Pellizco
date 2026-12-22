@@ -5,7 +5,7 @@ URL = "https://www.elespanol.com/resultados/loterias/loteria-navidad/"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 LIVE_AT = datetime.datetime(2026, 12, 22, 7, 58, tzinfo=datetime.timezone.utc)   # 8:58 en Madrid
 STOP_AT = datetime.datetime(2026, 12, 22, 13, 15, tzinfo=datetime.timezone.utc)  # 14:15 en Madrid
-SNAP = ["https://www.elespanol.com/resultados/loterias/loteria-navidad/", "https://www.rtve.es/loterias/loteria-navidad/",
+SNAP = ["https://www.elespanol.com/resultados/loterias/loteria-navidad/", "https://api.elpais.com/ws/LoteriaNavidadPremiados?n=resumen", "https://api.elpais.com/ws/LoteriaNavidadPremiados?n=79432", "https://www.elespanol.com/loterias/20261221/loteria-navidad-hoy-directo-sorteo-gordo-puedo-comprar-decimo-lista-premios/1003744501994_10.html", "https://www.rtve.es/loterias/loteria-navidad/",
         "https://www.que.es/loteria-de-navidad/", "https://okdiario.com/loteria-navidad/comprobar-numeros/",
         "https://rtvc.es/loteria-navidad/comprobar-numeros/"]
 KEYS = [("gordo", "primero"), ("2", "segundo"), ("3", "tercero"), ("4", "cuartos"), ("5", "quintos")]
@@ -66,7 +66,7 @@ while now() < STOP_AT:
         R["updatedAt"] = now().astimezone(datetime.timezone(datetime.timedelta(hours=1))).isoformat(timespec="seconds")
         json.dump(R, open("resultados.json", "w"), ensure_ascii=False)
         print("publica:", changed); push("Directo: " + ", ".join(changed), ["resultados.json"])
-    if time.time() - last_snap > 240 and now() >= LIVE_AT - datetime.timedelta(minutes=10):
+    if time.time() - last_snap > 240 and (SMOKE or now() >= LIVE_AT - datetime.timedelta(minutes=10)):
         last_snap = time.time(); os.makedirs("snap", exist_ok=True)
         for i, u in enumerate(SNAP):
             try: open(f"snap/{i}.html", "w").write(get(u))

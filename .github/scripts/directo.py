@@ -29,6 +29,26 @@ def parse(h):
         if key in ("cuartos", "quintos"): out[key] = nums[:2 if key == "cuartos" else 8]
         elif nums: out[key] = nums[0]
     return out
+ELPAIS = "https://api.elpais.com/ws/LoteriaNavidadPremiados?n=resumen"
+def parse_elpais(t):
+    m = re.search(r"\{.*\}", t, re.S)
+    if not m: return None
+    try: d = json.loads(m.group(0))
+    except Exception: return None
+    if "numero1" not in d: return None
+    g = lambda k: (str(int(d.get(k, -1))).zfill(5) if str(d.get(k, -1)).lstrip("-").isdigit() and int(d.get(k, -1)) >= 0 else "")
+    return {"primero": g("numero1"), "segundo": g("numero2"), "tercero": g("numero3"),
+            "cuartos": [x for x in (g("numero4"), g("numero5")) if x], "quintos": [x for x in (g(f"numero{i}") for i in range(6, 14)) if x]}
+def merge(a, b):
+    # junta dos fuentes; si discrepan en un premio único, ese premio se deja vacío (no se publica)
+    if not a: return b
+    if not b: return a
+    out = {}
+    for k in ("primero", "segundo", "tercero"):
+        out[k] = a[k] if (a[k] and (not b[k] or a[k] == b[k])) else (b[k] if (b[k] and not a[k]) else "")
+        if a[k] and b[k] and a[k] != b[k]: print("DISCREPANCIA", k, a[k], b[k], file=sys.stderr)
+    for k in ("cuartos", "quintos"): out[k] = list(dict.fromkeys(a[k] + b[k]))
+    return out
 def sh(*a): return subprocess.run(a, capture_output=True, text=True)
 def push(msg, files):
     for t in range(4):
@@ -45,13 +65,17 @@ prev = None; last_snap = 0; fails = 0
 SMOKE = now() < LIVE_AT - datetime.timedelta(minutes=40)   # prueba: una lectura y una foto de las fuentes, sin tocar resultados
 if SMOKE:
     print("prueba, lectura:", parse(get(URL)))
+    try: print("prueba, El País:", get(ELPAIS)[:200])
+    except Exception as e: print("El País falla", e)
     STOP_AT = now() + datetime.timedelta(seconds=40); LIVE_AT = now() + datetime.timedelta(minutes=10)
 while now() < STOP_AT:
     t0 = time.time()
     try:
         cur = parse(get(URL)); fails = 0
     except Exception as e:
-        cur = None; fails += 1; print("fallo lectura", e, file=sys.stderr)
+        cur = None; fails += 1; print("fallo El Español", e, file=sys.stderr)
+    try: cur = merge(cur, parse_elpais(get(ELPAIS)))
+    except Exception as e: print("fallo El País", e, file=sys.stderr)
     R = load(); changed = []
     if now() >= LIVE_AT and R.get("status") == "pre": R["status"] = "live"; changed.append("directo")
     if cur and prev:

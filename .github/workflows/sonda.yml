@@ -10,7 +10,7 @@ jobs:
       - run: |
           mkdir s && cd s
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          i=0; for u in "https://www.elespanol.com/resultados/loterias/loteria-navidad/" "https://okdiario.com/loteria-navidad/comprobar-pedrea/" "https://www.vozpopuli.com/loterias/loteria-navidad/comprobar-pedrea-loteria-navidad.html" "https://www.canarias7.es/loteria/navidad/comprobar-pedrea-loteria-navidad-2026-lista-premios-20261222074500-nt.html" "https://www.rtve.es/loterias/loteria-navidad/" "https://www.20minutos.es/loteria-navidad/" "https://www.democrata.es/sorteos/loteria-navidad/premios-loteria-navidad-2026-lista-numeros-premiados/"; do
+          i=0; for u in "https://www.eleconomista.es/actualidad/noticias/14036019/12/26/lista-oficial-de-la-pedrea-del-sorteo-de-la-loteria-de-navidad-de-hoy-martes-22-de-diciembre-2026-numeros-importe-y-terminaciones.html" "https://okdiario.com/loteria-navidad/lista-oficial-premios-loteria-navidad-2026-todos-numeros-premiados-terminaciones-reintegros-aproximaciones-21420210"; do
             curl -sL -A "$UA" -m 25 -o $i.html -w "$i %{http_code} $u\n" "$u" >> codes.txt || true; i=$((i+1)); done
           cat codes.txt
           cd .. && git init -q o && cp -r s/* o/ && cd o && git checkout -q -b sonda && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm sonda && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sonda

@@ -1564,7 +1564,7 @@ $('#bulkSave').onclick=()=>{const ns=parseNums($('#bulkInput').value),a=+$('#bul
   function show(k,n){const [t,a]=LAB[k],el=document.createElement('button');el.type='button';el.className='pzt'+(k==='primero'?' gordo':'');
     el.innerHTML=`<span class="pzt-k">Acaba de salir · ${t}</span><b class="pzt-n">${n}</b><span class="pzt-a">${a} al décimo · <u>¿Lo tienes?</u></span><i class="pzt-x" aria-label="Cerrar">×</i>`;
     el.onclick=e=>{if(e.target.closest('.pzt-x')){hide(el);return}hide(el);try{$('#numInput').value=n;slots();document.getElementById('comprobar').scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}track('prize_toast_click',{k})};
-    box.prepend(el);while(box.children.length>2)box.lastChild.remove();requestAnimationFrame(()=>el.classList.add('in'));el._t=setTimeout(()=>hide(el),9000);track('prize_toast',{k})}
+    box.prepend(el);while(box.children.length>2)box.lastChild.remove();requestAnimationFrame(()=>el.classList.add('in'));el._t=setTimeout(()=>hide(el),18000);track('prize_toast',{k})}
   function hide(el){clearTimeout(el._t);el.classList.remove('in');setTimeout(()=>el.remove(),400)}
   apply=function(next,silent){const old={...R,cuartos:[...(R.cuartos||[])],quintos:[...(R.quintos||[])]};_ap(next,silent);
     if(!seen||silent||demo){seen=true;return}

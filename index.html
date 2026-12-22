@@ -708,6 +708,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .bell{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:61;width:46px;height:46px;border-radius:50%;border:1px solid rgb(201 162 74/.6);background:rgb(10 40 30/.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ecd492;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgb(0 0 0/.22);transition:transform .15s,opacity .2s,color .2s}
 .bell svg{width:21px;height:21px}.bell:active{transform:scale(.92)}.bell.off{color:#a8a291;opacity:.85}.bell[hidden]{display:none}
 @media(min-width:821px){.bell{right:22px;bottom:22px}}
+.pednote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgb(201 162 74/.14);border:1px solid rgb(201 162 74/.45);font-size:14px;line-height:1.45;color:var(--ink)}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1589,6 +1590,13 @@ function chime(big){if(!ALSND)return;try{AC=AC||new (window.AudioContext||window
   const ui=()=>{b.innerHTML=ico(ALSND);b.classList.toggle('off',!ALSND);b.setAttribute('aria-label',ALSND?'Silenciar avisos de premios':'Activar sonido de avisos de premios');b.title=ALSND?'Avisos con sonido':'Avisos en silencio'};
   b.onclick=()=>{ALSND=!ALSND;try{localStorage.setItem('pz_alert_snd',ALSND?'1':'0')}catch(e){}ui();toast(ALSND?'🔔 Avisos de premios con sonido':'🔕 Avisos de premios en silencio',1800);if(ALSND)chime(false);track('alert_sound',{on:ALSND})};
   ui();const vis=()=>{const ph=phase();b.hidden=!(ph==='live'||ph==='final'&&Date.now()<END+3*36e5)};vis();setInterval(vis,30000);
+})();
+
+/* ======================= PEDREA PENDIENTE TRAS EL SORTEO ======================= */
+(function(){const NOTE='<p class="pednote"><b>Ojo:</b> la pedrea (1.794 números de 100 €) aún no está en Pellizco. Puede sumarse a lo que veas aquí: mírala también en la lista oficial de Loterías y Apuestas del Estado.</p>';
+  const need=()=>phase()==='final'&&PED.size<1794;
+  const _r=render;render=function(...a){_r(...a);try{if(need()){const c=$('#resultado .res .acts')||$('#resultado .res>*')||$('#resultado');if(c&&!$('#resultado .pednote'))c.insertAdjacentHTML(c.classList.contains('acts')?'beforebegin':'beforeend',NOTE)}}catch(e){}};
+  const _s=renderStatus;renderStatus=function(){_s();try{if(need())$('#boardSub').textContent='Sorteo terminado. Ya están los 13 premios grandes; la pedrea la añadimos en cuanto haya una lista fiable.'}catch(e){}};
 })();
 
 /* ======================= ARRANQUE ======================= */

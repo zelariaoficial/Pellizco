@@ -329,6 +329,8 @@ textarea.field{min-height:120px;resize:vertical}
         <span class="mute" style="font-size:14px">Uno o varios décimos a la vez. Leemos el número solos.</span>
       </label>
       <input type="file" id="fileInput" accept="image/*" capture="environment" multiple hidden>
+      <input type="file" id="galleryInput" accept="image/*" multiple hidden>
+      <label class="gal" for="galleryInput"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Elegir foto de la galería</label>
       <div id="photoList"></div>
       <div class="row" id="photoActions" hidden><button class="btn red" id="photoCheck">Comprobar seleccionados</button></div>
       <p class="hint">Haz la foto y nosotros leemos el número y lo comprobamos solos. La foto solo se usa para leer el número y no se guarda.</p>
@@ -702,6 +704,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%
 .pzt-x{position:absolute;top:6px;right:8px;width:24px;height:24px;display:grid;place-items:center;font-style:normal;font-size:18px;color:#cfc8b5;border-radius:50%}
 @media(max-width:820px){.pzt-wrap{bottom:calc(12px + env(safe-area-inset-bottom));left:10px;width:min(250px,calc(100vw - 20px))}.pzt{padding:8px 30px 8px 12px;border-radius:15px}.pzt-n{font-size:19px}.pzt-k{font-size:10px}.pzt-a{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.pzt{transition:none}}
+.gal{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border:2px solid var(--line);border-radius:16px;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;background:transparent}.gal svg{width:20px;height:20px;color:var(--gold)}.gal:active{transform:scale(.98)}
 .hl-top h3{font-size:32px;font-weight:600;color:#ecd492}.hl-top p{margin:6px 0 0;opacity:.9}
 .hl-steps{list-style:none;margin:-18px 18px 0;padding:0;display:grid;gap:10px;position:relative}
 .hl-steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--sh);animation:pop .5s backwards}
@@ -1571,6 +1574,8 @@ $('#bulkSave').onclick=()=>{const ns=parseNums($('#bulkInput').value),a=+$('#bul
     const add=[];['primero','segundo','tercero'].forEach(k=>{if(R[k]&&R[k]!==old[k])add.push([k,R[k]])});['cuartos','quintos'].forEach(k=>(R[k]||[]).forEach(n=>{if(!old[k].includes(n))add.push([k,n])}));
     add.slice(0,3).forEach((x,i)=>setTimeout(()=>show(...x),i*1200))};
 })();
+
+$('#galleryInput').addEventListener('change',e=>{readPhotos(e.target.files);track('ocr_upload_src',{src:'galeria'});e.target.value=''});
 
 /* ======================= ARRANQUE ======================= */
 function route(){

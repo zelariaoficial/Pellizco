@@ -1,9 +1,9 @@
 'use strict';
 /* La Sobremesa. La tele manda (guarda la partida); los móviles envían respuestas.
-   Se hablan por dos servidores públicos de mensajes a la vez, por si uno falla. */
+   Se hablan por varios servidores públicos de mensajes a la vez: con que funcione uno, basta. */
 const $app = document.getElementById('app');
 const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const BROKERS = LOCAL ? ['ws://localhost:9001'] : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const BROKERS = LOCAL ? ['ws://localhost:9001'] : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 const PRE = 'la-sobremesa-26/';
 const COL = ['#ff8a1f', '#37b0ff', '#8bd13f', '#ff6fae', '#ffd83d', '#b48bff', '#2fd6b5', '#ff5a4d', '#9be1ff', '#d7a36a', '#c6f04f', '#ffb3c7', '#6f8cff', '#e0e0e0', '#ff9e80', '#5ee07f'];
 const OPC = ['#c81e3e', '#1769c2', '#b86a00', '#187a46'];
@@ -38,7 +38,7 @@ const miles = (n, u) => u === '' ? String(n) : String(n).replace(/\B(?=(\d{3})+(
 function red(sub, alRecibir, alConectar) {
   const vistos = {}; let orden = [];
   const cs = BROKERS.map(u => {
-    const c = mqtt.connect(u, { clientId: 'ls_' + uid() + uid(), keepalive: 20, reconnectPeriod: 2000, connectTimeout: 8000, clean: true });
+    const c = mqtt.connect(u, { clientId: 'ls_' + uid() + uid(), keepalive: 20, reconnectPeriod: 4000, connectTimeout: 8000, clean: true });
     c.on('connect', () => c.subscribe(PRE + sub, () => alConectar()));
     c.on('error', () => {});
     c.on('message', (t, m) => {
@@ -334,7 +334,7 @@ function tele() {
       else h += '<div class="grupos">' + (G.rv.g.map(x => '<div class="gr' + (x.ok ? '' : ' mal') + (G.ph === 'reveal' && x.ok && x.top ? ' top' : '') + '">' + esc(x.w) + '<small>' + nms(x.ids) + '</small></div>').join('') || '<div class="gr">Nadie ha contestado</div>') + '</div>' + (G.ph === 'review' ? '<div class="dato">¿Alguna no vale? ' + nm(G.host) + ' tiene la última palabra.</div>' : '');
     } else if (G.ph === 'rank') h = '<div class="cab"><span>Así va la cosa</span><span>' + (G.qi + 1) + ' de ' + G.deck.length + '</span></div>' + tabla() + htmlPena('penaR');
     else if (G.ph === 'end') { const o = marcador(), g = o.filter(p => p.p === o[0].p); h = '<div class="fin' + (G.par ? ' dos' : '') + '"><div class="gana"><h1>' + (g.length > 1 || G.par ? 'Ganan ' : 'Gana ') + g.map(p => esc(p.nm)).join(' y ') + '</h1>' + htmlPena('pena') + '</div>' + tabla() + '</div>'; }
-    h = '<div class="tv">' + luces() + h + (N.vivo() ? '' : '<div class="aviso">Conectando…</div>') + '</div>';
+    h = '<div class="tv">' + luces() + h + (N.vivo() ? '' : '<div class="aviso">Conectando… Si esto no desaparece en 20 segundos, revisa el wifi o recarga.</div>') + '</div>';
     if (h !== ultHtml) { $app.innerHTML = ultHtml = h; document.body.style.backgroundColor = bg; }
     medir(); tictac();
   }

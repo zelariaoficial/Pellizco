@@ -52,7 +52,7 @@ h1,h2,p{margin:0}
 .penaR{margin-top:1rem;padding:1.2rem 2rem}
 .pena svg,.penaR svg{width:6.5rem;height:7.5rem;flex:none;margin-right:1.8rem}.penaR svg{width:4.4rem;height:5rem}
 .pena small,.penaR small{display:block;font-size:1.6rem;font-weight:700;margin-top:.3rem}
-.aviso{position:absolute;bottom:.9rem;right:4.5rem;font-size:1.3rem;opacity:.75}
+.aviso{position:absolute;bottom:.9rem;right:4.5rem;font-size:1.8rem;font-weight:700;color:#ffc94d}
 .fin .nom{width:15rem}.fin .pts{width:9rem}
 .gr.eqp{border-left:1.2rem solid;min-width:40rem;max-width:88rem}.gr.eqp:not(.top){opacity:.8}
 .duo .fila{font-size:3rem;margin:1.2rem 0}.duo .nom{width:36rem}.duo .tub,.duo .tub i{height:3.6rem;border-radius:2rem}

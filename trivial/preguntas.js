@@ -62,7 +62,32 @@ esp: `¿Cuántas comunidades autónomas tiene España?|17|15|19|21
 ¿Qué provincia es la mayor productora de aceite de oliva?|Jaén|Toledo|Lleida|Cáceres
 ¿En qué ciudad están los Amantes más famosos de España?|Teruel|Soria|Salamanca|Toledo
 ¿Qué ciudad es conocida por una rana en la fachada de su Universidad?|Salamanca|Alcalá de Henares|Valladolid|Santiago
-¿Qué mar baña Santander?|Cantábrico|Mediterráneo|Mar del Norte|Mar de Alborán`,
+¿Qué mar baña Santander?|Cantábrico|Mediterráneo|Mar del Norte|Mar de Alborán
+¿Qué se celebra el 12 de octubre?|Fiesta Nacional|Día de la Constitución|Día del Trabajo|San José
+¿Qué día es Sant Jordi, el del libro y la rosa?|23 de abril|1 de mayo|19 de marzo|24 de junio
+¿Qué se celebra la noche del 23 de junio con hogueras?|San Juan|San Fermín|San Isidro|San Antonio
+¿Quién es la patrona de Zaragoza?|La Virgen del Pilar|La Virgen del Rocío|La Virgen de Covadonga|La Virgen de Montserrat
+¿Quién es el patrón de Madrid?|San Isidro|San Lorenzo|San Mateo|San Fermín
+¿En qué ciudad se celebra la Feria de Abril más famosa?|Sevilla|Málaga|Córdoba|Jerez
+¿De qué comunidad es típica la muñeira?|Galicia|Aragón|Murcia|Canarias
+¿De qué comunidad es típica la jota más famosa?|Aragón|Canarias|Baleares|Madrid
+¿De dónde son típicas las sevillanas?|Andalucía|Castilla y León|Galicia|Navarra
+¿Qué son los «castells» catalanes?|Torres humanas|Fortalezas de piedra|Pasteles|Bailes en corro
+¿Qué animal aparece en la famosa silueta negra de las carreteras españolas?|Un toro|Un caballo|Un burro|Un lince
+¿Qué moneda había en España antes del euro?|La peseta|El escudo|El franco|El marco
+¿Cuántas pesetas tenía un duro?|5|10|25|1
+¿De qué colores es la bandera de España?|Rojo y amarillo|Rojo y blanco|Azul y amarillo|Rojo, amarillo y morado
+¿Quién es el rey de España desde 2014?|Felipe VI|Juan Carlos I|Alfonso XIII|Carlos III
+¿Quién fue el primer presidente del Gobierno tras aprobarse la Constitución de 1978?|Adolfo Suárez|Felipe González|Leopoldo Calvo-Sotelo|José María Aznar
+¿En qué ciudad está el Museo del Prado?|Madrid|Barcelona|Sevilla|Valencia
+¿Qué plaza de Madrid tiene la fuente donde celebra el Real Madrid?|Cibeles|Neptuno|Colón|Callao
+¿Cómo se llama el palacio y monasterio que mandó construir Felipe II?|El Escorial|La Granja|Aranjuez|La Zarzuela
+¿Qué ciudad es Patrimonio de la Humanidad y se conoce como «la ciudad de las tres culturas»?|Toledo|Bilbao|Vigo|Gijón
+¿Qué ciudad tiene la Ciudad de las Artes y las Ciencias?|Valencia|Zaragoza|Málaga|Alicante
+¿Qué cordillera separa España de Francia?|Los Pirineos|Los Picos de Europa|Sierra Morena|Sierra Nevada
+¿Qué vino espumoso es típico de Cataluña?|Cava|Jerez|Albariño|Moscatel
+¿Qué toma mucha gente con chocolate la mañana de Año Nuevo?|Churros|Croquetas|Tostadas|Torrijas
+¿Qué dulce es típico de Semana Santa?|Torrijas|Polvorones|Buñuelos de viento|Roscón`,
 his: `¿En qué año llegó Colón a América?|1492|1482|1512|1498
 ¿Quién fue el primer emperador romano?|Augusto|Julio César|Nerón|Trajano
 ¿En qué año cayó el Muro de Berlín?|1989|1991|1985|1979

@@ -8,22 +8,22 @@ const PRE = 'la-sobremesa-26/';
 const COL = ['#ff8a1f', '#37b0ff', '#8bd13f', '#ff6fae', '#ffd83d', '#b48bff', '#2fd6b5', '#ff5a4d', '#9be1ff', '#d7a36a', '#c6f04f', '#ffb3c7', '#6f8cff', '#e0e0e0', '#ff9e80', '#5ee07f'];
 const OPC = ['#c81e3e', '#1769c2', '#b86a00', '#187a46'];
 const CATS = {
-  geo: ['Geografía', '#0d5c8c'], esp: ['España', '#a8221c'], his: ['Historia', '#7a4a16'], cie: ['Ciencia', '#3b2f95'],
+  geo: ['Geografía', '#0d5c8c'], esp: ['Cultura de España', '#a8221c'], his: ['Historia', '#7a4a16'], cie: ['Ciencia', '#3b2f95'],
   nat: ['Naturaleza', '#1d6b35'], art: ['Arte y libros', '#8a2470'], cin: ['Cine y tele', '#22252e'], mus: ['Música', '#5b1f9c'],
   dep: ['Deportes', '#0b6e63'], com: ['Comida', '#b04310'], nav: ['Navidad', '#7d1028'], len: ['Refranes y palabras', '#34495e'],
   EMO: ['Emojis', '#0f4c81', 'Adivina la película, el cuento o la serie.'],
   VF: ['¿Verdad o trola?', '#006a75', '¿Verdadero o falso? Cuanto antes, más puntos.'],
-  NUM: ['A ojo', '#93480a', 'Escribe un número. Gana quien más se acerque.'],
-  MAS: ['La más dicha', '#a3164f', 'Escribe lo que crees que pondrán los demás. Solo puntúas si coincides.'],
-  MEN: ['La menos dicha', '#214b2f', 'Escribe algo correcto que no ponga nadie más. Si repites, pierdes puntos.'],
-  QUI: ['¿Quién de la mesa?', '#6a1b8a', 'Vota a alguien. Puntúas si votas lo que la mayoría.'],
-  TEL: ['Telepatía', '#8f1d6b', 'Solo parejas. Escribid los dos lo mismo sin hablar, sin gestos y sin patadas bajo la mesa.'],
-  CON: ['¿Cuánto os conocéis?', '#a33a1a', 'Solo parejas. Uno contesta sobre sí mismo y el otro adivina qué ha puesto.'],
-  DIM: ['Dímelo sin decirlo', '#14507a', 'Solo parejas, y todas a la vez. Uno describe la palabra en voz alta sin decirla; el otro la escribe.']
+  NUM: ['A ojo', '#93480a', 'Escribe un número. Gana quien se acerque más.'],
+  MAS: ['La más dicha', '#a3164f', 'Escribe lo mismo que los demás. Si coincides con alguien, puntúas.'],
+  MEN: ['La menos dicha', '#214b2f', 'Escribe algo que sea correcto y que no ponga nadie más.'],
+  QUI: ['¿Quién de la mesa?', '#6a1b8a', 'Vota a una persona. Puntúas si sale la más votada.'],
+  TEL: ['Telepatía', '#8f1d6b', 'Tu pareja y tú tenéis que escribir lo mismo. Sin hablar.'],
+  CON: ['¿Cuánto os conocéis?', '#a33a1a', 'Uno contesta sobre sí mismo. El otro adivina qué ha puesto.'],
+  DIM: ['Dímelo sin decirlo', '#14507a', 'Uno explica la palabra en voz alta sin decirla. Su pareja la escribe.']
 };
 const DUO = { TEL: 1, CON: 1, DIM: 1 };
 const ECOL = ['#ff8a1f', '#37b0ff', '#8bd13f'];
-const PESO = { TEL: 3, CON: 3, DIM: 3, MAS: 3, MEN: 3, QUI: 2, NUM: 2, VF: 1.3, EMO: 1.5 };
+const PESO = { esp: 3, TEL: 3, CON: 3, DIM: 3, MAS: 3, MEN: 3, QUI: 2, NUM: 2, VF: 1.3, EMO: 1.5 };
 const COPA = '<svg viewBox="0 0 60 70"><path d="M8 6h44l-6 56a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#fff"/><path d="M11 26h38l-4 34a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3z" fill="#c81e3e"/><ellipse cx="30" cy="26" rx="19" ry="3.5" fill="#e8506b"/></svg>';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -84,7 +84,7 @@ function tele() {
   if (!G || Date.now() - G.ts > 3 * 36e5) G = null;
   const usadas = lee('ls_usadas') || {};
   if (!G) {
-    const cfg = { cats: {}, n: 20, t: 20, pena: 'fin', par: 0 };
+    const cfg = { cats: {}, n: 20, t: 30, pena: 'fin', par: 0 };
     Object.keys(CATS).forEach(k => cfg.cats[k] = 1);
     const abc = 'ABCDEFGHJKLMNPRSTUVWXYZ'; let code = ''; for (let i = 0; i < 5; i++) code += abc[rnd(abc.length)];
     G = { code, s: uid(), n: 0, ph: 'lobby', pl: [], host: null, cfg, qi: -1, deck: [], ans: {}, rv: null };
@@ -316,7 +316,7 @@ function tele() {
     if (q && G.ph !== 'lobby' && G.ph !== 'end' && G.ph !== 'rank') bg = CATS[q.k][1];
     if (G.ph === 'lobby') {
       const r = qrcode(0, 'M'); r.addData(url); r.make();
-      h = '<div class="lobby"><div><h1>La<br>Sobremesa</h1><p>' + (G.pl.length ? (G.pl.length === 1 ? 'Ya hay 1 en la mesa. ' : 'Ya sois ' + G.pl.length + ' en la mesa. ') + 'Empieza ' + nm(G.host) + ' desde su móvil.' + (G.cfg.par ? '</p><p><b>' + (G.pl.length < 4 ? 'Para jugar por parejas hacen falta 4.' : [0, 1, 2].filter(e => eq(e).length).map(e => '<span style="color:' + ECOL[e] + '">' + eq(e).map(p => esc(p.nm)).join(' y ') + '</span>').join('<br>')) + '</b>' : '') : 'Escanead el código con la cámara del móvil y poned vuestro nombre.') + '</p><p class="dir">' + esc(url.replace(/^https?:\/\//, '').replace(/\?.*/, '')) + '</p></div><div class="qr">' + r.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) + '<strong>' + G.code + '</strong></div></div>';
+      h = '<div class="lobby"><div><h1>La<br>Sobremesa</h1><p>' + (G.pl.length ? (G.pl.length === 1 ? 'Ya hay 1 en la mesa. ' : 'Ya sois ' + G.pl.length + ' en la mesa. ') + 'Empieza ' + nm(G.host) + ' desde su móvil.' + (G.cfg.par ? '</p><p><b>' + (G.pl.length < 4 ? 'Para jugar por parejas hacen falta 4.' : [0, 1, 2].filter(e => eq(e).length).map(e => '<span style="color:' + ECOL[e] + '">' + eq(e).map(p => esc(p.nm)).join(' y ') + '</span>').join('<br>')) + '</b>' : '') : '1. Abre la cámara del móvil y apunta a este código.<br>2. Pon tu nombre.<br>3. El primero que entra es el líder y empieza la partida.') + '</p><p class="dir">' + esc(url.replace(/^https?:\/\//, '').replace(/\?.*/, '')) + '</p></div><div class="qr">' + r.createSvgTag({ cellSize: 4, margin: 0, scalable: true }) + '<strong>' + G.code + '</strong></div></div>';
     } else if (G.ph === 'intro') {
       h = '<div class="intro' + (q.x2 ? ' x2' : '') + '"><h1>' + CATS[q.k][0] + '</h1><p>' + (q.x2 ? 'Última pregunta: puntos dobles. ' : '') + (CATS[q.k][2] || 'Cuanto antes aciertes, más puntos.') + '</p></div>';
     } else if (G.ph === 'ask' || (G.ph === 'reveal' && q.o && q.k !== 'CON')) {
@@ -360,7 +360,7 @@ function tele() {
 /* ====================================================== MÓVIL */
 function movil(code) {
   let yo = lee('ls_yo') || {}; if (!yo.id) yo = { id: uid(), nm: '' };
-  let S = null, dentro = lee('ls_sala') === code && yo.nm, enviado = null, x2 = false, une = -1, fin = 0, ult = '', ultQ = '', oido = 0, lleno = false, cam = '', mal = '';
+  let S = null, dentro = lee('ls_sala') === code && yo.nm, enviado = null, x2 = false, une = -1, fin = 0, ult = '', ultQ = '', oido = 0, lleno = false, cam = '', mal = '', mas = false, ay = false;
   const N = red(code + '/st', d => {
     oido = Date.now();
     if (d.lleno) { if (d.lleno === yo.id) { lleno = true; pinta(); } return; } lleno = lleno && !(d.pl || []).some(p => p.id === yo.id);
@@ -387,15 +387,17 @@ function movil(code) {
       if (S.ph === 'lobby') {
         if (host) {
           const c = S.cfg;
-          h += '<h2 style="margin-top:8px">Tienes el mando</h2><p>' + (S.pl.length === 1 ? 'Estás tú solo de momento.' : 'Sois ' + S.pl.length + ' en la mesa.') + ' Cuando estéis todos, dale a empezar.</p>' + (c.par && S.pl.length < 4 ? '<p><b>Para parejas hacen falta 4 jugadores.</b></p>' : b('b c or', 'sig', 'Empezar')) +
+          h += '<h2 style="margin-top:8px">Eres el líder</h2><p>' + (S.pl.length === 1 ? 'Estás tú solo de momento.' : 'Sois ' + S.pl.length + ' en la mesa.') + ' Cuando salgan todos en la tele, pulsa Empezar.</p>' + (c.par && S.pl.length < 4 ? '<p><b>Para parejas hacen falta 4 jugadores.</b></p>' : b('b c or', 'sig', 'Empezar')) +
             '<label>Puntuación</label><div class="chips">' + b(c.par ? '' : 'on', 'par:0', 'Individual') + b(c.par ? 'on' : '', 'par:1', 'Por parejas') + '</div>' +
             (c.par && S.pl.length >= 4 ? '<p class="chico">' + (cam ? 'Toca a la persona con la que se cambia.' : 'Las parejas van por colores. Toca a dos personas para intercambiarlas.') + '</p>' + S.pl.map(x => b('b sec' + (cam === x.id ? ' on' : ''), 'cam:' + x.id, '<em style="background:' + x.c + '">&nbsp;</em>' + esc(x.nm))).join('') + b('b sec c', 'mez', 'Barajar parejas') : '') +
+            b('b sec c', 'ay', ay ? 'Ocultar ayuda' : '¿Qué hace el líder?') + (ay ? '<ol class="pasos"><li>Elige Individual o Por parejas.</li><li>Pulsa Empezar cuando estén todos.</li><li>Tú también juegas: contesta como los demás.</li><li>Después de cada pregunta, pulsa Siguiente.</li><li>En las de escribir, decides si una respuesta vale o no.</li></ol>' : '') +
+            b('b sec c', 'mas', mas ? 'Ocultar opciones' : 'Más opciones (temas, tiempo, chupito)') + (!mas ? '' :
             '<label>Pruebas</label><div class="chips">' + Object.keys(CATS).reverse().filter(k => c.par || !DUO[k]).map(k => b(c.cats[k] ? 'on' : '', 'cat:' + k, CATS[k][0])).join('') + '</div>' +
             '<label>Preguntas</label><div class="chips">' + [10, 20, 30].map(n => b(c.n === n ? 'on' : '', 'n:' + n, n)).join('') + '</div>' +
             '<label>Tiempo para contestar</label><div class="chips">' + [[12, 'Rápido'], [20, 'Normal'], [30, 'Con calma']].map(x => b(c.t === x[0] ? 'on' : '', 'tm:' + x[0], x[1])).join('') + '</div>' +
-            '<label>El que pierde</label><div class="chips">' + [['fin', 'Chupito al final'], ['cada', 'Chupito cada 5']].map(x => b(c.pena === x[0] ? 'on' : '', 'pena:' + x[0], x[1])).join('') + '</div>';
+            '<label>El que pierde</label><div class="chips">' + [['fin', 'Chupito al final'], ['cada', 'Chupito cada 5']].map(x => b(c.pena === x[0] ? 'on' : '', 'pena:' + x[0], x[1])).join('') + '</div>');
         } else h += '<div class="cen"><h1>Ya estás en la mesa</h1><p>Mira la tele. ' + nm(S.host) + ' empieza la partida.</p>' + (S.cfg.par && S.pl.length >= 4 ? '<p>Vas con <b>' + comp + '</b>.</p>' : '') + '</div>';
-      } else if (S.ph === 'intro') h += '<div class="cen"><h1>' + CATS[q.k][0] + '</h1><p>' + (CATS[q.k][2] || 'Cuanto antes aciertes, más puntos.') + '</p>' + (q.pr ? '<p><b>' + (q.pr[p.e] === yo.id ? (q.k === 'DIM' ? 'Te toca describir.' : 'Te toca contestar sobre ti.') : (q.k === 'DIM' ? 'Te toca escribir.' : 'Te toca adivinar a ' + nm(q.pr[p.e]) + '.')) + '</b></p>' : '') + '</div>';
+      } else if (S.ph === 'intro') h += '<div class="cen"><h1>' + CATS[q.k][0] + '</h1><p>' + (CATS[q.k][2] || 'Cuanto antes aciertes, más puntos.') + '</p>' + (q.pr ? '<p><b>' + (q.pr[p.e] === yo.id ? (q.k === 'DIM' ? 'Te toca describir.' : 'Te toca contestar sobre ti.') : (q.k === 'DIM' ? 'Te toca escribir.' : 'Te toca adivinar a ' + nm(q.pr[p.e]) + '.')) + '</b></p>' : '') + '</div>' + sig('Entendido, vamos');
       else if (S.ph === 'ask') {
         h += '<div class="bar"><i id="br"></i></div>';
         if (S.si.indexOf(yo.id) >= 0) h += '<div class="cen"><h1>Enviado</h1><p>A ver qué ponen los demás.</p></div>' + (host ? b('b sec c', 'sig', 'Cerrar ya la pregunta') : '');
@@ -439,6 +441,7 @@ function movil(code) {
     else if (k === 'x2') { if (!enviado) { const r = document.getElementById('rs'), w = r ? r.value : ''; x2 = !x2; pinta(); const r2 = document.getElementById('rs'); if (r2) r2.value = w; } }
     else if (k === 'val') manda({ t: 'cmd', c: 'val', i: +v }); else if (k === 'une') { une = +v; pinta(); }
     else if (k === 'con') { const d = une; une = -1; manda({ t: 'cmd', c: 'une', a: d, b: +v }); }
+    else if (k === 'mas') { mas = !mas; pinta(); } else if (k === 'ay') { ay = !ay; pinta(); }
     else if (k === 'par') manda({ t: 'cmd', c: 'cfg', par: +v }); else if (k === 'mez') manda({ t: 'cmd', c: 'cfg', mez: 1 });
     else if (k === 'cam') { if (!cam) cam = v; else { if (cam !== v) manda({ t: 'cmd', c: 'cfg', ca: cam, cb: v }); cam = ''; } pinta(); }
     else if (k === 'mando') manda({ t: 'mando' }); else if (k === 'otro') location.href = location.pathname;
@@ -460,7 +463,15 @@ const sala = (/[?&]sala=([A-Za-z]{5})/.exec(location.search) || [])[1];
 if (sala) movil(sala.toUpperCase());
 else if (/[?&]tele/.test(location.search)) tele();
 else {
-  $app.innerHTML = '<div class="elige"><h1>La Sobremesa</h1><p>El trivial de la familia: se ve en la tele y se contesta desde el móvil.</p><button id="btv">Esta es la tele<small>Muestra las preguntas y el código para entrar</small></button><button id="bmv">Esto es un móvil<small>Entrar con el código de la tele</small></button></div>';
+  const dir = (location.host + location.pathname).replace(/index\.html$/, '');
+  $app.innerHTML = '<div class="elige"><h1>La Sobremesa</h1><p>El juego se ve en la tele y cada uno contesta con su móvil. De 2 a 6 jugadores.</p>' +
+    '<button id="btv">Esta es la tele<small>Pulsa aquí en la pantalla grande</small></button><button id="bmv">Esto es un móvil<small>Entrar con el código de la tele</small></button><button id="bgu">Cómo ponerlo en la tele<small>Paso a paso para el líder</small></button>' +
+    '<div id="guia" hidden><h2>Elige lo que tengáis en casa</h2>' +
+    '<h3>La tele tiene internet</h3><ol class="pasos"><li>Abre el navegador de la tele. Suele llamarse Internet o Navegador web.</li><li>Escribe esta dirección, con la P mayúscula:<b class="dirg">' + esc(dir) + '</b></li><li>Pulsa «Esta es la tele».</li></ol>' +
+    '<h3>Con un portátil y un cable HDMI</h3><ol class="pasos"><li>Conecta el portátil a la tele y elige esa entrada HDMI con el mando.</li><li>Abre esa misma dirección en el portátil.</li><li>Pulsa «Esta es la tele» y pon la pantalla completa con la tecla F11.</li></ol>' +
+    '<h3>Con un móvil o una tableta que os sobre</h3><ol class="pasos"><li>Android: abre los ajustes rápidos y pulsa «Enviar pantalla» o «Smart View». iPhone: abre el centro de control y pulsa «Duplicar pantalla».</li><li>Elige la tele. Tienen que estar en el mismo wifi.</li><li>Abre esta página, pulsa «Esta es la tele» y gira el móvil en horizontal.</li><li>Ese móvil hace de tele: para jugar hace falta otro.</li></ol>' +
+    '<h3>Y después</h3><ol class="pasos"><li>En la tele sale un código. Cada uno lo escanea con la cámara de su móvil y pone su nombre.</li><li>El primero que entra es el líder. Pulsa Empezar cuando estén todos.</li><li>Ya no hace falta el mando de la tele.</li></ol></div></div>';
+  document.getElementById('bgu').onclick = () => { const g = document.getElementById('guia'); g.hidden = !g.hidden; if (!g.hidden) g.scrollIntoView({ behavior: 'smooth' }); };
   const t = document.getElementById('btv'); t.focus(); t.onclick = () => { $app.innerHTML = ''; tele(); };
   document.getElementById('bmv').onclick = () => {
     $app.innerHTML = '<div class="mv"><div class="cen"><h2>Código que sale en la tele</h2><form id="fc"><input id="cd" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="b c or">Entrar</button></form></div></div>';

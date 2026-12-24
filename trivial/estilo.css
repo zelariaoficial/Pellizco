@@ -92,3 +92,12 @@ h1,h2,p{margin:0}
 .pasos{margin:8px 0 0;padding-left:24px;font-size:18px}.pasos li{margin:9px 0;padding-left:4px}
 .elige h2{font-size:28px;font-weight:900;margin:34px 0 0}.elige h3{font-size:21px;font-weight:900;margin:24px 0 0;color:#ffc94d}
 .dirg{display:block;background:#fff;color:#241015;border-radius:12px;padding:12px 14px;margin-top:8px;overflow-wrap:anywhere}
+.tb{background:rgba(255,255,255,.18);border-radius:1rem;font-weight:700;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:1.2rem 2.4rem;font-size:2.3rem;margin:.4rem}
+.tb.or{background:#ffc94d;color:#241015}.tb.peq{display:inline-block;font-size:1.9rem;padding:.8rem 1.8rem;margin:0 1.6rem 0 0}
+.conloc{user-select:none;-webkit-user-select:none}.bl{display:flex;margin-top:2rem}.pie{position:absolute;right:3rem;bottom:2rem}
+.votos{display:grid;grid-template-columns:1fr 1fr 1fr;grid-gap:.6rem;margin-top:1rem}.votos .tb{padding:2rem 1rem}
+.tec{margin-top:.6rem}.tec>div{display:flex;align-items:stretch}.tec .tb{flex:1;margin:.3rem;padding:1rem 0;font-size:2.4rem;min-width:0}.tec .esp{flex:2}.tec .med{flex:1.6}
+.pun{flex:4;display:flex;align-items:center;padding:0 1.6rem;font-size:2rem;font-weight:700;overflow:hidden}
+.conloc .preg.loc{font-size:3.2rem}.conloc .preg.loc.e{font-size:11rem}.conloc .barra{margin-top:1rem}
+.gira{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#7d1028;align-items:center;justify-content:center;text-align:center;padding:30px}.gira p{font-size:26px;font-weight:900}
+@media(orientation:portrait){.conloc .gira{display:flex}}
